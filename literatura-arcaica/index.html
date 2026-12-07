@@ -74,7 +74,7 @@ a,.lnk{color:var(--acc);cursor:pointer}
 h3{margin:22px 0 8px}
 @font-face{font-family:"NAU incrustada";font-weight:400;font-display:swap;src:url(fuentes/newathu5_8.ttf) format("truetype")}
 @font-face{font-family:"NAU incrustada";font-weight:700;font-display:swap;src:url(fuentes/newathuBold5_8.ttf) format("truetype")}</style>
-<style>.cm{display:block !important;background:none !important;border:0 !important;min-height:0 !important;height:auto !important;padding:0 !important;margin:2px 0 0 !important;color:var(--spk) !important;font-size:1.15em;line-height:1;cursor:pointer}
+<style>.v{position:relative;padding-right:1.5em}.cm{position:absolute !important;right:.2em;top:.62em;display:block !important;width:.8em !important;min-width:0 !important;height:.8em !important;min-height:0 !important;padding:0 !important;margin:0 !important;border:0 !important;border-radius:50% !important;background:#f28c28 !important;cursor:pointer}.cm:hover{outline:2px solid var(--line)}
 .v.verse{grid-template-columns:minmax(0,1fr) 4.4em !important}.ref{white-space:nowrap}
 #ced{min-height:11em;border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--card);line-height:1.7;outline:none;max-width:44em}
 #ced:focus{box-shadow:0 0 0 2px var(--np)}#ced:empty:before{content:attr(data-ph);color:var(--mut)}
@@ -246,7 +246,7 @@ async function renderRead(){const key=cur;M.innerHTML='<p class="mut">Cargando�
  let h=`<div class="bar"><select id="work" aria-label="Obra">${workOpts()}</select><input id="jump" size="9" placeholder="${'p. ej. '+esc(d.words[Math.min(5,d.words.length-1)].r)}" aria-label="Ir a"><button id="jumpb">Ir</button>${key==='smp'?`<select id="guide"><option value="">Discursos (aprox.)</option>${GUIDE.map(g=>`<option value="${g[0]}">${g[1]} · ${g[0]}</option>`).join('')}</select>`:''}</div>
 <div class="bar mut">Resaltar notas: ${CATS.map(c=>`<label><input type="checkbox" data-cat="${c}" ${store.hidden.includes(c)?'':'checked'}> ${c}</label>`).join(' ')}</div>${pager}<div class="txt">`;
  let ref=null,spk=null,buf='',lastGrp=null;const shown=new Set();
- const cmi=r=>store.com[key+':'+r]?`<button class="cm" data-com="${esc(key+':'+r)}" title="Comentario" aria-label="Comentario">✎</button>`:'';
+ const cmi=r=>store.com[key+':'+r]?`<button class="cm" data-com="${esc(key+':'+r)}" title="Comentario" aria-label="Comentario"></button>`:'';
  const flush=()=>{if(ref!==null){if(verse){const pp=ref.split('.'),last=pp.pop(),grp=pp.join('.'),first=pp.length&&grp!==lastGrp;lastGrp=grp;const n5=/^\d+$/.test(last)&&+last%5===0&&!shown.has(ref);if(n5)shown.add(ref);const lab=first?ref:n5?last:'';h+=`<div class="v verse" data-ref="${esc(ref)}"><div>${buf}</div><span class="ref">${esc(lab)}${cmi(ref)}</span></div>`}else h+=`<div class="v" data-ref="${esc(ref)}"><span class="ref">${esc(ref)}${cmi(ref)}</span><div>${buf}</div></div>`}buf=''};
  for(const t of toks){if(t.a&&(t.r!==ref||t.s!==spk)){const newS=t.s!==spk;flush();if(newS&&t.s)h+=`<div class="spk${verse?' vs':''}">${esc(t.s)}</div>`;ref=t.r;spk=t.s}
   if(t.q===1)buf+=' "';else if(t.a)buf+=`${d.list[t.i-1]&&d.list[t.i-1].q===1?'':' '}<span class="${noted(t)}" data-k="${t.w}:${t.id}">${esc(t.f)}</span>`;else buf+=(t.f==='—'?' ':'')+esc(t.f)}

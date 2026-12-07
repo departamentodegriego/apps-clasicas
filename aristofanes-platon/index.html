@@ -178,7 +178,7 @@ const W={},byId={},PACK={},waiting={};
 function status(m){const e=$('#status');e.textContent=m||'';e.style.display=m?'block':'none'}
 function getPack(name){if(waiting[name])return waiting[name];
  return waiting[name]=(async()=>{try{const ck=VER+'/'+name;let buf=await cget(ck);
-  if(!buf){if(name.startsWith('b-')){const r=await fetch('bailly/'+name+'.gz?v='+VER,{credentials:'omit'});if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e}buf=await r.arrayBuffer()}else buf=await ghRaw('datos/'+name+'.gz');cput(ck,buf)}
+  if(!buf){buf=await ghRaw('datos/'+name+'.gz');cput(ck,buf)}
   const u=new Uint8Array(buf);if(u[0]!==0x1f||u[1]!==0x8b)return JSON.parse(new TextDecoder().decode(buf));
   return JSON.parse(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}catch(e){delete waiting[name];throw e}})()}
 function build(k,d){const m=META[k],w=W[k]=Object.assign({},m,{speakers:d.speakers});let open=false;

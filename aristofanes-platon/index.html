@@ -375,7 +375,8 @@ $('#back').addEventListener('click',e=>{const b=e.target.closest('[data-back]');
 const CLEANOK={B:1,STRONG:1,I:1,EM:1,U:1,UL:1,OL:1,LI:1,P:1,BR:1,DIV:1,HR:1,BLOCKQUOTE:1};
 function cleanHtml(s){const d=new DOMParser().parseFromString('<body>'+String(s||'')+'</body>','text/html');
  const walk=n=>{let o='';for(const c of n.childNodes){if(c.nodeType===3)o+=c.textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  else if(c.nodeType===1){const t=c.tagName,l=t.toLowerCase(),inner=walk(c);o+=!CLEANOK[t]?inner:(t==='BR'||t==='HR')?'<'+l+'>':'<'+l+'>'+inner+'</'+l+'>'}}return o};
+  else if(c.nodeType===1){const t=c.tagName,l=t.toLowerCase(),inner=walk(c);if(t==='A'){const hr=(c.getAttribute('href')||'').trim();o+=/^https?:\/\//i.test(hr)?'<a href="'+hr.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'" target="_blank" rel="noopener noreferrer">'+inner+'</a>':inner;continue}
+  o+=!CLEANOK[t]?inner:(t==='BR'||t==='HR')?'<'+l+'>':'<'+l+'>'+inner+'</'+l+'>'}}return o};
  return walk(d.body)}
 const plain=s=>new DOMParser().parseFromString('<body>'+cleanHtml(s)+'</body>','text/html').body.textContent.trim();
 const comBtn=t=>{const k=t.w+':'+t.r;return `<div class="box"><button data-com="${esc(k)}">${store.com[k]?'Abrir comentario':'Comentario'} · ${esc(cite(t))}</button></div>`};
@@ -384,12 +385,12 @@ async function openCom(key){const i=key.indexOf(':'),w=key.slice(0,i),ref=key.sl
  const text=join(W[w].list.filter(t=>t.r===ref));
  M.innerHTML=`<div class="bar"><button id="cback">‹ Volver al texto</button><span class="mut">${esc(META[w].title)} · ${esc(META[w].abbr+' '+ref)}</span><span class="mut" id="csv"></span></div>
 <div class="txt cpass" lang="grc">${esc(text)}</div>
-<div class="bar"><button data-ec="bold" aria-label="Negrita"><b>N</b></button><button data-ec="italic" aria-label="Cursiva"><i>C</i></button><button data-ec="underline" aria-label="Subrayado"><u>S</u></button><button data-ec="insertUnorderedList">• Lista</button><button data-ec="insertOrderedList">1. Lista</button><button data-ec="removeFormat">Quitar formato</button><button id="cdel">Borrar comentario</button></div>
+<div class="bar"><button data-ec="bold" aria-label="Negrita"><b>N</b></button><button data-ec="italic" aria-label="Cursiva"><i>C</i></button><button data-ec="underline" aria-label="Subrayado"><u>S</u></button><button data-ec="insertUnorderedList">• Lista</button><button data-ec="insertOrderedList">1. Lista</button><button data-ec="link">Enlace</button><button data-ec="unlink">Quitar enlace</button><button data-ec="removeFormat">Quitar formato</button><button id="cdel">Borrar comentario</button></div>
 <div id="ced" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Comentario" lang="es" data-ph="Escribe tu comentario…"></div>`;
  const ed=$('#ced');ed.innerHTML=cleanHtml((store.com[key]||{}).text);window.scrollTo(0,0);
  const keep=()=>{const html=cleanHtml(ed.innerHTML);if(plain(html))store.com[key]={text:html};else delete store.com[key];stamp('com',key);save();$('#csv').textContent='Guardado'};
- ed.oninput=keep;
- M.querySelectorAll('[data-ec]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{ed.focus();document.execCommand(b.dataset.ec);keep()}});
+ ed.oninput=keep;ed.onclick=e=>{const a=e.target.closest('a');if(a&&/^https?:/i.test(a.href)){e.preventDefault();window.open(a.href,'_blank','noopener,noreferrer')}};
+ M.querySelectorAll('[data-ec]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{ed.focus();const c=b.dataset.ec;if(c==='link'){const u=(prompt('Dirección del enlace (empieza por https://)')||'').trim();if(!u)return;if(!/^https?:\/\//i.test(u))return alert('El enlace debe empezar por http:// o https://');const e=u.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');if(getSelection().isCollapsed)document.execCommand('insertHTML',false,'<a href="'+e+'">'+e+'</a>');else document.execCommand('createLink',false,u)}else document.execCommand(c);keep()}});
  const back=async()=>{if(ed.isConnected&&comKey===key)keep();comKey=null;const t=W[w].words.find(x=>x.r===ref);cur=w;if(t)page=pageOfIndex(W[w],t.i);await show('leer');const el=[...M.querySelectorAll('.v')].find(x=>x.dataset.ref===ref);if(el)el.scrollIntoView({block:'center'})};
  $('#cback').onclick=back;
  $('#cdel').onclick=()=>{if(!store.com[key]&&!plain(ed.innerHTML)){back();return}if(!confirm('¿Borrar este comentario?'))return;ed.innerHTML='';keep();back()}}

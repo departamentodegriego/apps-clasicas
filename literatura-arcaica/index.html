@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Literatura Arcaica</title>
+<link rel="icon" type="image/png" sizes="32x32" href="iconos/icono-32.png?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="iconos/icono-180.png?v=1">
+<meta name="apple-mobile-web-app-title" content="Literatura Arcaica">
+<style>
+:root{--bg:#fbfaf7;--fg:#222;--mut:#6b6b6b;--line:#ddd8cc;--card:#fff;--acc:#7a2e2e;--nl:#cfe3ff;--np:#8fbdf7;--spk:#1d4ed8}
+@media(prefers-color-scheme:dark){:root{--bg:#17171a;--fg:#e8e6e1;--mut:#9c9a94;--line:#35343a;--card:#202024;--acc:#e39a8c;--nl:#1c3358;--np:#2a5da8;--spk:#8ab4ff}}
+*{box-sizing:border-box}
+input,textarea,.note{font-family:"NAU incrustada",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.5 "NAU incrustada",system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;position:sticky;top:0;z-index:3;background:var(--card);border-bottom:1px solid var(--line)}
+nav{display:flex;gap:4px;overflow-x:auto;padding:6px 8px;flex:1;min-width:0}
+#zoom{order:1;display:flex;flex-direction:column-reverse;justify-content:center;gap:2px;padding:3px 8px;border-left:1px solid var(--line)}
+#zoom button{white-space:nowrap;padding:0 10px;font-size:.85rem;line-height:1.4;border-radius:6px}
+#zoom button:disabled{opacity:.45;cursor:default}
+nav button{white-space:nowrap}
+nav button{background:#f28c28;border-color:#f28c28;color:#1a1a1a}
+@media(min-width:701px){body.panel header{padding-right:clamp(340px,22.5rem,46vw)}body:has(aside.open.wide) header{padding-right:max(min(520px,100%),min(32.5rem,60vw))}}
+#back{order:2;flex-basis:100%;display:flex;gap:6px;padding:0 8px 6px;overflow-x:auto}
+#back[hidden]{display:none}
+#back button{white-space:nowrap;background:#f28c28;border-color:#f28c28;color:#1a1a1a}
+body.hasback .v{scroll-margin-top:7.5em}
+nav button.on{background:#a84b00;border-color:#a84b00;color:#fff;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;max-width:100%}
+button{cursor:pointer}
+#status{position:fixed;left:8px;bottom:8px;z-index:9;background:var(--acc);color:var(--bg);padding:6px 12px;border-radius:8px;display:none}
+main{max-width:900px;margin:0 auto;padding:12px 14px 30px}
+footer{max-width:900px;margin:0 auto;padding:10px 14px 60vh;font-size:.86rem;color:var(--mut)}
+.sec{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 14px;background:var(--card)}
+.sec[open]>summary{margin-bottom:10px}
+.txt{overflow-wrap:anywhere}
+.bar>label{max-width:100%;min-width:0}
+input[type=file]{width:100%;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.mut{color:var(--mut);font-size:.86rem}
+.txt{font-family:"NAU incrustada","New Athena Unicode","Gentium Plus","GFS Didot",Cambria,"Noto Serif",serif;font-size:1.2rem}
+.v{display:grid;grid-template-columns:3.4em 1fr;gap:6px;scroll-margin-top:4.5em}
+.ref{color:var(--mut);font:.78rem/2.3 "NAU incrustada",system-ui,sans-serif}
+
+.v.verse{grid-template-columns:minmax(0,1fr) 4.2em;max-width:36em;min-height:1.5em}
+.verse .ref{text-align:right}
+.spk{margin:12px 0 2px 3.9em;color:var(--spk);font-weight:600}
+.spk.vs{margin-left:0}
+.w{cursor:pointer;border-radius:3px}
+.w:hover{text-decoration:underline}
+.w.nl{background:var(--nl)}
+.w.np{background:var(--np)}
+.w.nl.np{background:linear-gradient(var(--nl) 50%,var(--np) 50%)}
+.w.sel,.hit{outline:2px solid var(--acc)}
+aside{position:fixed;z-index:5;right:0;top:0;bottom:0;width:clamp(340px,22.5rem,46vw);background:var(--card);border-left:1px solid var(--line);padding:14px;overflow:auto;display:none}
+aside.open{display:block}
+@media(min-width:1000px){body.panel main,body.panel footer{margin-right:calc(clamp(340px,22.5rem,46vw) + 10px)}}
+@media(max-width:700px){aside{top:auto;left:0;width:auto;max-height:62vh;border-left:0;border-top:2px solid var(--acc)}}
+aside.wide{width:max(min(520px,100%),min(32.5rem,60vw))}
+@media(max-width:700px){aside.wide{width:auto;max-height:85vh}}
+.entry{background:#fff;color:#111;border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0;overflow-wrap:anywhere}
+aside h2{margin:0;font-size:1.4rem}#gate{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}#gate form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:28em;width:100%}#gate label{display:block;margin:10px 0}#gate input{display:block;width:100%;box-sizing:border-box;margin-top:4px;font-size:1rem;padding:8px}#gate button{font-size:1rem;padding:8px 18px}.err{color:#b00020}#htit{flex:1 1 8em;min-width:0;align-self:center;text-align:center;padding:2px 10px;font-family:"NAU incrustada","New Athena Unicode","Gentium Plus","GFS Didot",Cambria,"Noto Serif",serif;font-size:1.5rem;font-weight:700;overflow-wrap:anywhere}#htit[hidden]{display:none}#htit{color:var(--spk)}@media(min-width:1301px),(min-width:701px) and (max-width:1300px){body:not(.panel) #htit{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);flex:none;pointer-events:none;padding:0 28%}}@media(min-width:1301px){body.panel #htit{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);flex:none;pointer-events:none;padding:0 28%}}@media(max-width:700px){#nav{flex:1 1 0;min-width:0}#htit{order:2;flex-basis:100%;font-size:1.25rem;border-top:1px solid var(--line)}}@media(max-width:1300px){body.panel #nav{flex:1 1 0}body.panel #htit{order:2;flex-basis:100%;font-size:1.25rem;border-top:1px solid var(--line)}}
+aside textarea{width:100%;min-height:90px}
+aside input,aside select{width:100%;margin:3px 0}
+.box{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.note{white-space:pre-wrap;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+aside table{font-size:.88rem;margin:6px 0}aside td,aside th{padding:3px 6px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+a,.lnk{color:var(--acc);cursor:pointer}
+h3{margin:22px 0 8px}
+@font-face{font-family:"NAU incrustada";font-weight:400;font-display:swap;src:url(fuentes/newathu5_8.ttf) format("truetype")}
+@font-face{font-family:"NAU incrustada";font-weight:700;font-display:swap;src:url(fuentes/newathuBold5_8.ttf) format("truetype")}</style>
+</head>
+<body>
+<header><div id="zoom"><button data-zoom="-1" aria-label="Disminuir la letra">A−</button><button data-zoom="1" aria-label="Aumentar la letra">A+</button></div><nav id="nav"></nav><div id="htit" lang="grc" hidden></div><div id="back" hidden></div></header>
+<main id="main"></main>
+<footer><details><summary class="lnk">Fuentes, licencias y avisos · versión 2</summary><p>Las búsquedas ignoran acentos y espíritus salvo que marques la casilla; un asterisco final busca por comienzo de palabra. «Atribución dudosa» marca textos cuya autoría o cuya forma transmitida son discutidas (epigramas de la Antología atribuidos a poetas arcaicos, fragmentos de Hesíodo reunidos por tradición indirecta, <i>El escudo</i>, <i>Versos de oro</i>, etc.); es una clasificación orientativa y editorial mía, no un dato de la fuente.</p><h3>Qué contiene y qué no</h3><p>Solo el material que ofrece GLAUx: Homero (<i>Ilíada</i>, <i>Odisea</i>), 32 de los 33 himnos homéricos (falta el 8), Hesíodo, parte de la lírica (Arquíloco, Teognis, Píndaro, Baquílides y epigramas de la Antología) y los presocráticos Heráclito, Jenófanes, Tales y Ferécides. No incluye a Safo, Alceo, Alcmán, Estesícoro, Ibico, Solón, Tirteo ni Calino (salvo epigramas), ni a Parménides, Anaximandro, Empédocles ni Anaxágoras. Tampoco hay historiografía anterior al siglo V a. C. en este corpus.</p><h3>Fiabilidad</h3><p>Lemas y análisis proceden de GLAUx y son en su mayoría automáticos (en el panel se indica). El texto no tiene aparato crítico: coteja una edición crítica antes de citar. Las citas siguen la numeración de la fuente: libro.verso en Homero, número de verso en Hesíodo, oda.verso en Píndaro y Baquílides, fragmento.verso o número de fragmento en los fragmentarios. En los fragmentos de Hesíodo, Arquíloco, Heráclito, Jenófanes, Demódoco o Terpandro la numeración puede no coincidir con la de Diels–Kranz ni con la de las ediciones de uso habitual.</p><h3>Fuentes y licencia</h3><p>Diccionario: A. Bailly, <i>Dictionnaire grec-français</i>, edición Bailly 2020 Hugo Chávez, versión StarDict 4.8. © Gérard Gréco, André Charbonnet, Mark De Wilde y Bernard Maréchal. Licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>: sin uso comercial ni modificaciones. Se incluyen, con su texto íntegro, solo las entradas correspondientes a los lemas de estas obras. <a href="http://gerardgreco.free.fr/spip.php?article24" target="_blank" rel="noopener">Proyecto original</a>. Esta licencia es distinta de la de los textos.</p><p>Tipografía New Athena Unicode 5.008, de la Society for Classical Studies, bajo SIL Open Font License.</p><p>Datos: <a href="https://github.com/alekkeersmaekers/glaux" target="_blank" rel="noopener">GLAUx</a> (A. Keersmaekers, 2021), licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Los textos proceden, según GLAUx, de la Perseus Digital Library (Homero, Hesíodo <i>Teogonía</i>, <i>Trabajos y días</i> y <i>Escudo</i>, himnos, Teognis, Píndaro, Baquílides y los epigramas), de Augustana (fragmentos de Hesíodo), aoidoi.org (Arquíloco), ediciones antiguas digitalizadas en archive.org (Demódoco, Terpandro, Heráclito), Zenodo (Jenófanes), remacle.org (Tales) y fysis.cz (<i>Versos de oro</i>); GLAUx no indica la licencia concreta de varios de estos últimos componentes. Modificaciones: normalización a NFC, reunión de palabras divididas y supresión de elementos sintácticos artificiales.</p></details></footer>
+<div id="status" role="status"></div>
+<aside id="side" aria-label="Palabra"></aside>
+<script>
+"use strict";
+const CATALOG={"cat":[["il","Ilíada","Il.","H","v",0,111860,"Ἰλιάς"],["od","Odisea","Od.","H","v",0,87188,"Ὀδύσσεια"],["hepigr","Epigramas atribuidos a Homero","Epigr. Hom.","H","v",1,22,"Ἐπιγράμματα"],["hh1","Himno homérico 1, a Dioniso","H. Hom. 1","Y","v",0,144,"Εἰς Διόνυσον"],["hh2","Himno homérico 2, a Deméter","H. Hom. 2","Y","v",0,3373,"Εἰς Δήμητραν"],["hh3","Himno homérico 3, a Apolo","H. Hom. 3","Y","v",0,3813,"Εἰς Ἀπόλλωνα"],["hh4","Himno homérico 4, a Hermes","H. Hom. 4","Y","v",0,4029,"Εἰς Ἑρμῆν"],["hh5","Himno homérico 5, a Afrodita","H. Hom. 5","Y","v",0,2047,"Εἰς Ἀφροδίτην"],["hh6","Himno homérico 6, a Afrodita","H. Hom. 6","Y","v",0,131,"Εἰς Ἀφροδίτην"],["hh7","Himno homérico 7, a Dioniso","H. Hom. 7","Y","v",0,425,"Εἰς Διόνυσον"],["hh9","Himno homérico 9, a Ártemis","H. Hom. 9","Y","v",0,57,"Εἰς Ἄρτεμιν"],["hh10","Himno homérico 10, a Afrodita","H. Hom. 10","Y","v",0,39,"Εἰς Ἀφροδίτην"],["hh11","Himno homérico 11, a Atenea","H. Hom. 11","Y","v",0,35,"Εἰς Ἀθηνᾶν"],["hh12","Himno homérico 12, a Hera","H. Hom. 12","Y","v",0,28,"Εἰς Ἥραν"],["hh13","Himno homérico 13, a Deméter","H. Hom. 13","Y","v",0,20,"Εἰς Δήμητραν"],["hh14","Himno homérico 14, a la Madre de los dioses","H. Hom. 14","Y","v",0,46,"Εἰς Μητέρα θεῶν"],["hh15","Himno homérico 15, a Heracles","H. Hom. 15","Y","v",0,61,"Εἰς Ἡρακλέα"],["hh16","Himno homérico 16, a Asclepio","H. Hom. 16","Y","v",0,33,"Εἰς Ἀσκληπιόν"],["hh17","Himno homérico 17, a los Dioscuros","H. Hom. 17","Y","v",0,27,"Εἰς Διοσκούρους"],["hh18","Himno homérico 18, a Hermes","H. Hom. 18","Y","v",0,69,"Εἰς Ἑρμῆν"],["hh19","Himno homérico 19, a Pan","H. Hom. 19","Y","v",0,336,"Εἰς Πᾶνα"],["hh20","Himno homérico 20, a Hefesto","H. Hom. 20","Y","v",0,51,"Εἰς Ἥφαιστον"],["hh21","Himno homérico 21, a Apolo","H. Hom. 21","Y","v",0,38,"Εἰς Ἀπόλλωνα"],["hh22","Himno homérico 22, a Posidón","H. Hom. 22","Y","v",0,42,"Εἰς Ποσειδῶνα"],["hh23","Himno homérico 23, a Zeus","H. Hom. 23","Y","v",0,22,"Εἰς Δία"],["hh24","Himno homérico 24, a Hestia","H. Hom. 24","Y","v",0,33,"Εἰς Ἑστίαν"],["hh25","Himno homérico 25, a las Musas y Apolo","H. Hom. 25","Y","v",0,51,"Εἰς Μούσας καὶ Ἀπόλλωνα"],["hh26","Himno homérico 26, a Dioniso","H. Hom. 26","Y","v",0,89,"Εἰς Διόνυσον"],["hh27","Himno homérico 27, a Ártemis","H. Hom. 27","Y","v",0,132,"Εἰς Ἄρτεμιν"],["hh28","Himno homérico 28, a Atenea","H. Hom. 28","Y","v",0,111,"Εἰς Ἀθηνᾶν"],["hh29","Himno homérico 29, a Hestia","H. Hom. 29","Y","v",0,96,"Εἰς Ἑστίαν"],["hh30","Himno homérico 30, a la Tierra, madre de todos","H. Hom. 30","Y","v",0,133,"Εἰς Γῆν μητέρα πάντων"],["hh31","Himno homérico 31, a Helio","H. Hom. 31","Y","v",0,131,"Εἰς Ἥλιον"],["hh32","Himno homérico 32, a Selene","H. Hom. 32","Y","v",0,123,"Εἰς Σελήνην"],["hh33","Himno homérico 33, a los Dioscuros","H. Hom. 33","Y","v",0,116,"Εἰς Διοσκούρους"],["th","Teogonía","Th.","E","v",0,7028,"Θεογονία"],["op","Trabajos y días","Op.","E","v",0,5856,"Ἔργα καὶ Ἡμέραι"],["sc","El escudo de Heracles","Sc.","E","v",1,3298,"Ἀσπὶς Ἡρακλέους"],["hfr1","Fragmentos (colección 1)","Fr. 1","E","v",1,7999,"Ἀποσπάσματα"],["hfr2","Fragmentos (colección 2)","Fr. 2","E","v",1,454,"Ἀποσπάσματα"],["hastr","Astronomía (fragmentos)","Astr.","E","v",1,33,"Ἀστρονομία"],["arch","Arquíloco: fragmentos","Archil.","L","v",0,268,"Ἀρχίλοχος — ἀποσπάσματα"],["theog","Elegías de Teognis","Thgn.","L","v",0,9513,"Θέογνις — Ἐλεγεῖαι"],["pO","Olímpicas","Pind. O.","L","v",0,5874,"Ὀλυμπιονῖκαι"],["pP","Píticas","Pind. P.","L","v",0,7415,"Πυθιονῖκαι"],["pN","Nemeas","Pind. N.","L","v",0,4929,"Νεμεονῖκαι"],["pI","Ístmicas","Pind. I.","L","v",0,2889,"Ἰσθμιονῖκαι"],["bE","Epinicios de Baquílides","Bacch. Ep.","L","v",0,3501,"Ἐπινίκια"],["bD","Ditirambos de Baquílides","Bacch. Dith.","L","v",0,1217,"Διθύραμβοι"],["simep","Epigramas de Simónides","Simon. Epigr.","L","v",1,1552,"Σιμωνίδου ἐπιγράμματα"],["anep","Epigramas de Anacreonte","Anacr. Epigr.","L","v",1,372,"Ἀνακρέοντος ἐπιγράμματα"],["sapep","Epigramas de Safo","Sapph. Epigr.","L","v",1,68,"Σαπφοῦς ἐπιγράμματα"],["demo","Demódoco: fragmentos","Demod.","L","v",1,96,"Δημόδοκος — ἀποσπάσματα"],["terp","Terpandro: fragmentos","Terp.","L","v",1,60,"Τέρπανδρος — ἀποσπάσματα"],["her","Heráclito: fragmentos","Heraclit.","F","s",0,1744,"Ἡράκλειτος — ἀποσπάσματα"],["xen","Jenófanes: fragmentos","Xenoph.","F","v",0,364,"Ξενοφάνης — ἀποσπάσματα"],["thal","Tales: fragmentos","Thal.","F","s",1,36,"Θαλῆς — ἀποσπάσματα"],["pher","Ferécides de Siros: fragmentos","Pherec.","F","s",1,19,"Φερεκύδης — ἀποσπάσματα"],["carm","Versos de oro (pitagóricos)","Carm. aur.","F","v",1,542,"Χρυσᾶ ἔπη"]],"bchunks":["03b1","03b2","03b3","03b4","03b5","03b6","03b7","03b8","03b9","03ba","03bb","03bc","03bd","03be","03bf","03c0","03c1","03c3","03c4","03c5","03c6","03c7","03c8","03c9","otros"]};
+const VER='a2';const GHDIR='literatura-arcaica';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bare=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/ς/g,'σ').replace(/[’ʼ᾽']/g,'’');
+const exact=s=>s.normalize('NFC').toLowerCase();
+const KEY='literatura-arcaica-v1';
+let store={lemma:{},pass:{},fix:{},hidden:[],ts:{}},saveOk=true;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s)}catch(e){saveOk=false}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));saveOk=true}catch(e){saveOk=false;alert('Este navegador no permite guardar. Exporta las notas antes de cerrar.')}}
+function save(){persist();if(cfg&&sig(store)!==lastSig)syncSoon()}
+const SYNCK=['lemma','pass','fix'],stamp=(k,key)=>{store.ts[k+'|'+key]=Date.now()};
+const CATS=['léxico','métrica','realia','otra'];
+/* las notas de categorías retiradas pasan a «otra» */
+const migrate=()=>{for(const k of['lemma','pass'])for(const n of Object.values(store[k]))if(!CATS.includes(n.cat))n.cat='otra'};
+migrate();
+/* acceso a los datos privados (GitHub) y sincronización de notas */
+window.__csp=[];document.addEventListener('securitypolicyviolation',e=>window.__csp.push(e.violatedDirective+' '+e.blockedURI));
+const GHK=KEY+'-gh';let cfg=null;try{cfg=JSON.parse(localStorage.getItem(GHK))}catch(e){}
+if(cfg&&!(cfg.repo&&cfg.token))cfg=null;
+const GHAPI='https://api.github.com/repos/';
+async function ghFetch(path,accept,method,body){
+ const hd={'Authorization':'Bearer '+cfg.token,'Accept':accept};if(body)hd['Content-Type']='application/json';
+ const r=await fetch(GHAPI+cfg.repo+'/contents/'+GHDIR+'/'+path.split('/').map(encodeURIComponent).join('/'),{method:method||'GET',headers:hd,body,cache:'no-store',credentials:'omit'});
+ if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}return r}
+const ghRaw=async p=>(await ghFetch(p,'application/vnd.github.raw+json')).arrayBuffer();
+/* caché local de los datos (IndexedDB) */
+const idb=()=>new Promise((ok,ko)=>{try{const q=indexedDB.open(KEY+'-datos',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error)}catch(e){ko(e)}});
+async function kv(mode,f){const db=await idb();return new Promise((ok,ko)=>{const t=db.transaction('kv',mode),q=f(t.objectStore('kv'));t.oncomplete=()=>{db.close();ok(q&&q.result)};t.onerror=t.onabort=()=>{db.close();ko(t.error)}})}
+const cget=k=>kv('readonly',s=>s.get(k)).catch(()=>null);
+const cput=(k,v)=>kv('readwrite',s=>s.put(v,k)).catch(()=>{});
+const cclear=()=>kv('readwrite',s=>s.clear()).catch(()=>{});
+async function cprune(){try{const ks=await kv('readonly',s=>s.getAllKeys());for(const k of ks||[])if(!String(k).startsWith(VER+'/'))await kv('readwrite',s=>s.delete(k))}catch(e){}}
+/* sincronización de notas: notas.json en el repositorio, fusión por nota y fecha */
+const b64u=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(o)};
+const unb64=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const canon=(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(x=>[x,v[x]])):v;
+const sig=o=>JSON.stringify([o.lemma,o.pass,o.fix,o.ts],canon);
+function merge(a,b){const out={lemma:{},pass:{},fix:{},ts:{}};
+ for(const k of SYNCK){const keys=new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})]);
+  for(const T of [a.ts,b.ts])for(const id in T||{})if(id.startsWith(k+'|'))keys.add(id.slice(k.length+1));
+  for(const key of keys){const id=k+'|'+key,ta=(a.ts||{})[id]||0,tb=(b.ts||{})[id]||0,ea=(a[k]||{})[key],eb=(b[k]||{})[key];let e,t=Math.max(ta,tb);
+   if(ea&&eb&&JSON.stringify(ea)===JSON.stringify(eb))e=ea;
+   else if(ta>tb)e=ea;else if(tb>ta)e=eb;
+   else if(ea&&eb){e=k==='fix'?ea:Object.assign({},ea,{text:ea.text+'\n— otra copia —\n'+eb.text});t=Date.now()}
+   else e=ea||eb;
+   if(e)out[k][key]=e;if(t)out.ts[id]=t}}
+ return out}
+let lastSig=sig(store),busy=false,again=false,tmr=0,lastSync=0,synMsg='';
+function setSyn(m){synMsg=m;const e=$('#syn');if(e)e.textContent=m}
+const syncSoon=()=>{clearTimeout(tmr);tmr=setTimeout(syncNow,2500)};
+async function pullNotes(){let r;try{r=await ghFetch('notas.json','application/vnd.github+json')}catch(e){if(e.status===404)return{sha:null,data:null};throw e}
+ const j=await r.json();const txt=j.content?unb64(j.content):new TextDecoder().decode(await ghRaw('notas.json'));
+ let d;try{d=JSON.parse(txt)}catch(e){throw new Error('notas.json ilegible')}
+ if(!d||typeof d!=='object')throw new Error('notas.json ilegible');return{sha:j.sha,data:d}}
+async function syncNow(){if(!cfg)return;if(busy){again=true;return}busy=true;clearTimeout(tmr);setSyn('Sincronizando…');
+ try{for(let i=0;i<4;i++){
+   const r=await pullNotes(),m=r.data?merge(store,r.data):{lemma:store.lemma,pass:store.pass,fix:store.fix,ts:store.ts};
+   if(sig(m)!==sig(store)){Object.assign(store,m);migrate();persist();applyFixes();paint();if(view==='notas')show('notas')}
+   if(r.data&&sig(m)===sig(r.data)){break}
+   try{await ghFetch('notas.json','application/vnd.github+json','PUT',JSON.stringify(Object.assign({message:'notas '+new Date().toISOString(),content:b64u(JSON.stringify(Object.assign({v:1,app:GHDIR},m)))},r.sha?{sha:r.sha}:{})));break}
+   catch(e){if((e.status===409||e.status===422)&&i<3)continue;throw e}}
+  lastSig=sig(store);lastSync=Date.now();setSyn('Sincronizado a las '+new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})+'.')}
+ catch(e){const m=e.status===401||e.status===403?'El token no es válido o ha caducado: no se pueden sincronizar las notas.':e.status===404?'No se encuentra el repositorio de notas.':'Sin conexión o sin respuesta: las notas se guardan aquí y se sincronizarán más tarde.';setSyn(m);if(e.status===401||e.status===403||e.status===404)status(m),setTimeout(()=>status(''),6000)}
+ finally{busy=false;if(again){again=false;syncSoon()}}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cfg&&Date.now()-lastSync>60000)syncNow()});
+window.addEventListener('online',()=>{if(cfg)syncNow()});
+
+const POS={n:'sustantivo',v:'verbo',a:'adjetivo',d:'adverbio',l:'artículo',g:'partícula',c:'conjunción',r:'preposición',p:'pronombre',m:'numeral',i:'interjección',x:'otra'};
+const F=[null,
+ ['Persona',{1:'1.ª',2:'2.ª',3:'3.ª'}],
+ ['Número',{s:'singular',p:'plural',d:'dual'}],
+ ['Tiempo',{p:'presente',i:'imperfecto',f:'futuro',a:'aoristo',r:'perfecto',l:'pluscuamperfecto',t:'futuro perfecto'}],
+ ['Modo',{i:'indicativo',s:'subjuntivo',o:'optativo',m:'imperativo',n:'infinitivo',p:'participio'}],
+ ['Voz',{a:'activa',m:'media',p:'pasiva',e:'medio-pasiva'}],
+ ['Género',{m:'masculino',f:'femenino',n:'neutro'}],
+ ['Caso',{n:'nominativo',g:'genitivo',d:'dativo',a:'acusativo',v:'vocativo'}],
+ ['Grado',{c:'comparativo',s:'superlativo'}]];
+const morph=t=>[POS[t[0]]||t[0]||'sin análisis'].concat(F.slice(1).map((f,i)=>f[1][t[i+1]]).filter(Boolean)).join(', ');
+const FUNC=new Set(['l','g','c','r','p']);
+/* carga de datos por obra */
+const META={},ORDER=[];
+for(const [key,title,abbr,au,kind,disp,n] of CATALOG.cat){META[key]={key,title,abbr,au,kind,disp,n};ORDER.push(key)}
+const AUTH={H:'Homero',Y:'Himnos homéricos',E:'Hesíodo',L:'Lírica arcaica',F:'Presocráticos'},AU=Object.keys(AUTH),AUSH={H:'Homero',Y:'Himnos',E:'Hesíodo',L:'Lírica',F:'Presocr.'};
+const W={},byId={},PACK={},waiting={};
+function status(m){const e=$('#status');e.textContent=m||'';e.style.display=m?'block':'none'}
+function getPack(name){if(waiting[name])return waiting[name];
+ return waiting[name]=(async()=>{try{const ck=VER+'/'+name;let buf=await cget(ck);
+  if(!buf){if(name.startsWith('b-')){const r=await fetch('bailly/'+name+'.gz?v='+VER,{credentials:'omit'});if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e}buf=await r.arrayBuffer()}else buf=await ghRaw('datos/'+name+'.gz');cput(ck,buf)}
+  const u=new Uint8Array(buf);if(u[0]!==0x1f||u[1]!==0x8b)return JSON.parse(new TextDecoder().decode(buf));
+  return JSON.parse(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}catch(e){delete waiting[name];throw e}})()}
+function build(k,d){const m=META[k],w=W[k]=Object.assign({},m,{speakers:d.speakers});let open=false;
+ w.list=d.tokens.map((r,i)=>{const a=r[4]?[]:null;if(a)for(let j=0;j<r[4].length;j+=2)a.push([d.lemmas[r[4][j]],d.tags[r[4][j+1]]]);
+  const t={w:k,i,id:r[0],f:r[1],r:d.refs[r[2]],s:d.speakers[r[3]],a,auto:r[5],q:0};
+  if(!a&&t.f==='"'){open=!open;t.q=open?1:2}
+  if(a){t.orig=a;const key=k+':'+t.id;byId[key]=t;if(store.fix[key])t.a=store.fix[key].map(x=>x.slice())}return t});
+ w.words=w.list.filter(t=>t.a)}
+let FREQ={},BYWORK={};
+const UNITS={},AUNITS=Object.fromEntries(AU.map(a=>[a,0]));
+function setFreq(raw){BYWORK=raw;for(const l in raw){const x=raw[l],s=AU.map(()=>0);for(let i=0;i<x.length;i+=2){const k=ORDER[x[i]],a=META[k].au;s[AU.indexOf(a)]+=x[i+1];UNITS[k]=(UNITS[k]||0)+x[i+1];AUNITS[a]+=x[i+1]}FREQ[l]=s}}
+const per=(n,total)=>total?(n*10000/total).toLocaleString('es',{minimumFractionDigits:1,maximumFractionDigits:1}):'—';
+function lemmaStats(l){const has=Object.prototype.hasOwnProperty.call(BYWORK,l),x=has?BYWORK[l]:[],n={};for(let i=0;i<x.length;i+=2)n[ORDER[x[i]]]=x[i+1];
+ const f=has?FREQ[l]:AU.map(()=>0),au=AU,tot=a=>ORDER.filter(k=>META[k].au===a).length,inw=a=>Object.keys(n).filter(k=>META[k].au===a).length;
+ const link=(scope,text)=>`<span class="lnk" data-lemma="${esc(l)}" data-scope="${scope}">${text}</span>`;
+ const works=a=>{const keys=Object.keys(n).filter(k=>META[k].au===a).sort((p,q)=>n[q]-n[p]);return keys.length?table([AUTH[a],'Veces','por 10 000'],keys.map(k=>[link(k,esc(META[k].title)),n[k],per(n[k],UNITS[k])])):`<p class="mut">No aparece en ${AUTH[a]}.</p>`};
+ return table(['',...au.map(a=>AUSH[a])],[['Apariciones',...f],['por 10 000',...au.map((a,i)=>per(f[i],AUNITS[a]))],['Obras',...au.map(a=>inw(a)+' de '+tot(a))],['Pasajes',...au.map((a,i)=>f[i]?link(a,'ver'):'—')]])
+ +`<details><summary class="lnk">Por obra</summary>${au.map(works).join('')}</details>`}
+async function ensure(keys){const todo=keys.filter(k=>!W[k]);let i=0;
+ try{for(const k of todo){status(`Cargando ${++i}/${todo.length}: ${META[k].title}…`);const d=await getPack(k);if(!W[k])build(k,d);await new Promise(r=>setTimeout(r))}}
+ catch(e){alert(e.message+'. Comprueba la conexión. Se necesita un navegador reciente.');throw e}finally{status('')}}
+function applyFixes(){for(const key in byId){const t=byId[key];t.a=store.fix[key]?store.fix[key].map(x=>x.slice()):t.orig}}
+const words=keys=>keys.flatMap(k=>W[k].words);
+/* ambitos */
+const SCOPES=Object.assign({all:['Todo',()=>ORDER]},Object.fromEntries(AU.map(a=>[a,[AUTH[a]+' (todo)',()=>ORDER.filter(k=>META[k].au===a)]])),{Ps:['Todo sin obras de atribución dudosa',()=>ORDER.filter(k=>!META[k].disp)]});
+const keysOf=v=>SCOPES[v]?SCOPES[v][1]():[v];
+const scopeName=v=>SCOPES[v]?SCOPES[v][0]:META[v].title;
+const workOpts=()=>AU.map(a=>`<optgroup label="${AUTH[a]}">${ORDER.filter(k=>META[k].au===a).map(k=>`<option value="${k}">${META[k].title}${META[k].disp?' (atribución dudosa)':''}</option>`).join('')}</optgroup>`).join('');
+const scopeSel=(id,val)=>`<select id="${id}" data-val="${val}" aria-label="Ámbito">${Object.entries(SCOPES).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}${workOpts()}</select>`;
+const initSel=()=>document.querySelectorAll('#main select[data-val]').forEach(e=>e.value=e.dataset.val);
+/* diccionario */
+const bkey=l=>l.replace(/[0-9]+$/,'').normalize('NFC');
+const bonline=l=>`<a href="https://bailly.app/forme/${encodeURIComponent(bkey(l))}" target="_blank" rel="noopener noreferrer">Buscar en Bailly.app ↗</a>`;
+async function bentry(l){const k=bkey(l);let c='otros';for(const ch of k.toLowerCase().normalize('NFD'))if(ch>='α'&&ch<='ω'){c=(ch==='ς'?'σ':ch).charCodeAt(0).toString(16).padStart(4,'0');break}
+ let B=null;if(CATALOG.bchunks.includes(c)){try{B=await getPack('b-'+c)}catch(e){return `<p class="mut">No se pudo cargar el diccionario. ${bonline(l)}</p>`}}
+ if(!B||!Object.prototype.hasOwnProperty.call(B.index,k))return `<p class="mut">Sin entrada incluida para este lema. ${bonline(l)}</p>`;
+ return (B.approx.includes(k)?'<p class="mut">Coincidencia aproximada: comprueba que es la palabra.</p>':'')
+ +B.index[k].map(w=>`<div class="entry"><b>${esc(w)}</b> ${B.entries[w]}</div>`).join('')
+ +`<p class="mut">Bailly 2020 Hugo Chávez, v. 4.8 · © Gérard Gréco et al. · CC BY-NC-ND 4.0 · ${bonline(l)}</p>`}
+const cite=t=>META[t.w].abbr+' '+t.r;
+const join=ts=>ts.reduce((s,t)=>s+(t.a||t.f==='—'?' ':'')+t.f,'').trim();
+const context=(t,n=7)=>{const L=W[t.w].list;return [join(L.slice(Math.max(0,t.i-n),t.i)),join(L.slice(t.i+1,t.i+1+n))]};
+const kwic=(t,n)=>{const[a,b]=context(t,n);return `<span class="txt">${esc(a)} <b>${esc(t.f)}</b> ${esc(b)}</span>`};
+const go=t=>`<span class="lnk" data-go="${t.w}:${t.id}">${esc(cite(t))}</span>`;
+const table=(head,rows)=>`<div class="scroll"><table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+const csv=rows=>'﻿'+rows.map(r=>r.map(c=>'"'+String(c).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"').join(';')).join('\r\n');
+/* vistas */
+let view='leer',cur='il',sel=null,page=0,searchScope=null;
+const VIEWS={leer:'Leer',buscar:'Buscar',vocab:'Estadísticas',notas:'Notas'};
+const M=$('#main');
+new MutationObserver(()=>{const e=$('#htit'),t=view==='leer'?GTIT[cur]||'':'';e.textContent=t;e.hidden=!t}).observe(M,{childList:true});
+async function show(v){view=v;closeSide();$('#nav').innerHTML=Object.entries(VIEWS).map(([k,n])=>`<button data-view="${k}" class="${k===v?'on':''}">${n}</button>`).join('');window.scrollTo(0,0);await R[v]();window.scrollTo(0,0)}
+const GUIDE=[['172a','Prólogo'],['178a','Fedro'],['180c','Pausanias'],['185e','Erixímaco'],['189c','Aristófanes'],['194e','Agatón'],['199c','Sócrates'],['201d','Diotima'],['215a','Alcibíades']];
+const noted=t=>{const c=['w'];if(t.a.some(x=>{const n=store.lemma[x[0]];return n&&!store.hidden.includes(n.cat)}))c.push('nl');const p=store.pass[t.w+':'+t.id];if(p&&!store.hidden.includes(p.cat))c.push('np');return c.join(' ')};
+function paint(){document.querySelectorAll('.w[data-k]').forEach(e=>{const t=byId[e.dataset.k];e.className=noted(t)+(sel===t?' sel':'')})}
+/* paginas de lectura */
+function pagesOf(w){if(w.pages)return w.pages;const P=[0];let n=0;w.list.forEach((t,i)=>{if(!t.a)return;if(n>=3000&&i&&t.r!==w.lastRef){P.push(i);n=0}n++;w.lastRef=t.r});return w.pages=P}
+const pageOfIndex=(w,i)=>{const P=pagesOf(w);let p=0;while(p+1<P.length&&P[p+1]<=i)p++;return p};
+const pageSlice=(w,p)=>{const P=pagesOf(w);return w.list.slice(P[p],P[p+1]===undefined?w.list.length:P[p+1])};
+const GTIT=Object.fromEntries(CATALOG.cat.map(c=>[c[0],c[7]]));
+async function renderRead(){const key=cur;M.innerHTML='<p class="mut">Cargando…</p>';await ensure([key]);if(view!=='leer'||cur!==key)return;
+ const d=W[key],P=pagesOf(d);page=Math.min(page,P.length-1);const toks=pageSlice(d,page),verse=d.kind==='v';
+ const label=p=>{const s=pageSlice(d,p).filter(t=>t.a);return s[0].r+'–'+s[s.length-1].r};
+ const pager=P.length>1?`<div class="bar"><button data-page="${page-1}" ${page?'':'disabled'}>‹ Anterior</button><select class="pages" aria-label="Tramo">${P.map((x,p)=>`<option value="${p}" ${p===page?'selected':''}>${esc(label(p))}</option>`).join('')}</select><button data-page="${page+1}" ${page<P.length-1?'':'disabled'}>Siguiente ›</button></div>`:'';
+ let h=`<div class="bar"><select id="work" aria-label="Obra">${workOpts()}</select><input id="jump" size="9" placeholder="${'p. ej. '+esc(d.words[Math.min(5,d.words.length-1)].r)}" aria-label="Ir a"><button id="jumpb">Ir</button>${key==='smp'?`<select id="guide"><option value="">Discursos (aprox.)</option>${GUIDE.map(g=>`<option value="${g[0]}">${g[1]} · ${g[0]}</option>`).join('')}</select>`:''}</div>
+<div class="bar mut">Resaltar notas: ${CATS.map(c=>`<label><input type="checkbox" data-cat="${c}" ${store.hidden.includes(c)?'':'checked'}> ${c}</label>`).join(' ')}</div>${pager}<div class="txt">`;
+ let ref=null,spk=null,buf='',lastGrp=null;const shown=new Set();
+ const flush=()=>{if(ref!==null){if(verse){const pp=ref.split('.'),last=pp.pop(),grp=pp.join('.'),first=pp.length&&grp!==lastGrp;lastGrp=grp;const n5=/^\d+$/.test(last)&&+last%5===0&&!shown.has(ref);if(n5)shown.add(ref);const lab=first?ref:n5?last:'';h+=`<div class="v verse" data-ref="${esc(ref)}"><div>${buf}</div><span class="ref">${esc(lab)}</span></div>`}else h+=`<div class="v" data-ref="${esc(ref)}"><span class="ref">${esc(ref)}</span><div>${buf}</div></div>`}buf=''};
+ for(const t of toks){if(t.a&&(t.r!==ref||t.s!==spk)){const newS=t.s!==spk;flush();if(newS&&t.s)h+=`<div class="spk${verse?' vs':''}">${esc(t.s)}</div>`;ref=t.r;spk=t.s}
+  if(t.q===1)buf+=' "';else if(t.a)buf+=`${d.list[t.i-1]&&d.list[t.i-1].q===1?'':' '}<span class="${noted(t)}" data-k="${t.w}:${t.id}">${esc(t.f)}</span>`;else buf+=(t.f==='—'?' ':'')+esc(t.f)}
+ flush();M.innerHTML=h+'</div>'+pager;$('#work').value=key;
+ $('#work').onchange=e=>{cur=e.target.value;page=0;show('leer')};
+ M.querySelectorAll('.pages').forEach(e=>e.onchange=()=>{page=+e.value;show('leer')});
+ const jump=async v=>{v=v.trim();if(!v)return;let t=d.words.find(t=>t.r===v)||d.words.find(t=>t.r.startsWith(v));if(!t)return alert('No encuentro esa cita.');
+  const p=pageOfIndex(d,t.i);if(p!==page){page=p;await show('leer')}const el=[...M.querySelectorAll('.v')].find(e=>e.dataset.ref===t.r);if(el)el.scrollIntoView()};
+ $('#jumpb').onclick=()=>jump($('#jump').value);$('#jump').onkeydown=e=>{if(e.key==='Enter')jump(e.target.value)};
+ if($('#guide'))$('#guide').onchange=e=>jump(e.target.value);
+ M.querySelectorAll('[data-cat]').forEach(c=>c.onchange=()=>{store.hidden=CATS.filter(x=>!M.querySelector(`[data-cat="${x}"]`).checked);save();paint()})}
+function paralelos(box){box.innerHTML=`<h3>Dos lemas cercanos</h3><div class="bar">${scopeSel('s0',cur)}<input id="a" placeholder="primer lema"><input id="b" placeholder="segundo lema"><label>a un máximo de <input id="n" type="number" value="8" min="1" max="100" style="width:5em"> palabras</label><button id="prun">Buscar</button></div><div id="pout"></div>
+<h3>Parejas de lemas comunes a dos ámbitos</h3><p class="mut">Dos palabras léxicas (sustantivo, verbo, adjetivo) a una distancia máxima de cuatro, presentes en ambos. Son candidatas, no <i>loci communes</i> demostrados: el juicio es tuyo. Con ámbitos grandes puede tardar.</p><div class="bar">${scopeSel('s1','H')} y ${scopeSel('s2','E')}<button id="auto">Calcular</button></div><div id="out2"></div>`;initSel();
+ $('#prun').onclick=async()=>{const a=bare($('#a').value.trim()),b=bare($('#b').value.trim()),n=+$('#n').value||8,scope=$('#s0').value;if(!a||!b)return;await ensure(keysOf(scope));if(view!=='buscar')return;const res=[];
+  for(const k of keysOf(scope)){const L=W[k].words,has=(t,x)=>t.a.some(y=>bare(y[0])===x);L.forEach((t,i)=>{if(!has(t,a))return;for(let j=Math.max(0,i-n);j<=Math.min(L.length-1,i+n);j++)if(j!==i&&has(L[j],b)){if(a===b&&j<i)continue;res.push([t,L[j],Math.min(i,j),Math.max(i,j),L])}})}
+  $('#pout').innerHTML=`<p class="mut">${res.length} coincidencias${res.length>300?' (se muestran 300)':''}</p>`+table(['Cita','Pasaje'],res.slice(0,300).map(([t,u,i,j,L])=>{const all=W[t.w].list,from=Math.max(0,L[i].i-4),to=L[j].i+5;return [go(t),'<span class="txt">'+all.slice(from,to).map(x=>x===t||x===u?'<b>'+esc(x.f)+'</b>':esc(x.f)).join(' ')+'</span>']}))};
+ $('#auto').onclick=async()=>{const s1=$('#s1').value,s2=$('#s2').value,k1=keysOf(s1),k2=keysOf(s2);if(k1.some(k=>k2.includes(k)))return alert('Los dos ámbitos no deben compartir obras.');await ensure(k1.concat(k2));if(view!=='buscar')return;
+  status('Calculando…');await new Promise(r=>setTimeout(r,30));
+  const scan=(keys,fn)=>{for(const k of keys){const L=W[k].words,c=L.map(t=>t.a.find(x=>'nva'.includes(x[1][0])));for(let i=0;i<L.length;i++){const x=c[i];if(!x)continue;for(let j=i+1;j<=i+4&&j<L.length;j++){const y=c[j];if(y&&y[0]!==x[0])fn(x[0]<y[0]?x[0]+' · '+y[0]:y[0]+' · '+x[0],L[i])}}}};
+  const one=new Map(),both=new Map();
+  scan(k1,(key,t)=>{let v=one.get(key);if(!v)one.set(key,v=[]);if(v.length<6)v.push(t)});
+  scan(k2,(key,t)=>{if(!one.has(key))return;let v=both.get(key);if(!v)both.set(key,v=[]);if(v.length<6)v.push(t)});
+  const score=key=>key.split(' · ').reduce((s,l)=>{const f=FREQ[l]||[1,0];return s+Math.log(f[0]+f[1]||1)},0);
+  const rows=[...both.keys()].map(k=>[k,score(k)]).sort((a,b)=>a[1]-b[1]).slice(0,200);status('');
+  $('#out2').innerHTML=`<p class="mut">${both.size} parejas comunes; primero las formadas por palabras menos frecuentes (máximo 200).</p>`+table(['Lemas',esc(scopeName(s1)),esc(scopeName(s2))],rows.map(([key])=>[`<span class="txt">${esc(key)}</span>`,one.get(key).map(go).join(', '),both.get(key).map(go).join(', ')]))};
+}
+function estad(box){box.innerHTML=`<p class="mut">Compara dos obras o conjuntos. «Todo» y los ámbitos grandes (Homero) tardan en cargar la primera vez.</p><div class="bar">${scopeSel('e1','H')} frente a ${scopeSel('e2','E')}<button id="srun">Calcular</button></div><div id="sout"></div>`;initSel();
+ $('#srun').onclick=async()=>{const s=[$('#e1').value,$('#e2').value],K=s.map(keysOf);if(K[0].some(k=>K[1].includes(k)))return alert('Los dos ámbitos no deben compartir obras.');await ensure(K[0].concat(K[1]));if(view!=='vocab')return;
+  status('Calculando…');await new Promise(r=>setTimeout(r,30));
+  const c=new Map(),tot=[0,0],pos={},nw=[0,0];
+  K.forEach((keys,x)=>{for(const k of keys)for(const t of W[k].words){nw[x]++;for(const a of t.a){tot[x]++;let e=c.get(a[0]);if(!e)c.set(a[0],e={n:[0,0],pos:a[1][0]});e.n[x]++;(pos[a[1][0]]=pos[a[1][0]]||[0,0])[x]++}}});
+  const L=[...c],name=s.map(x=>esc(scopeName(x))),rate=(n,x)=>(n*10000/tot[x]).toFixed(1);
+  const head=['Lema',name[0],'por 10 000',name[1],'por 10 000'],row=([l,e])=>[`<span class="lnk txt" data-lemma="${esc(l)}">${esc(l)}</span>`,e.n[0],rate(e.n[0],0),e.n[1],rate(e.n[1],1)];
+  const top=f=>L.filter(f).sort((a,b)=>b[1].n[0]+b[1].n[1]-a[1].n[0]-a[1].n[1]).slice(0,50),lex=([,e])=>'nvad'.includes(e.pos);
+  const spk=Object.entries(words(K[0]).reduce((m,t)=>(t.s&&(m[t.s]=(m[t.s]||0)+1),m),{})).sort((a,b)=>b[1]-a[1]).slice(0,40);
+  status('');$('#sout').innerHTML=table(['',name[0],name[1]],[['Palabras en el texto',...nw],['Unidades analizadas',...tot],['Lemas distintos',...[0,1].map(x=>L.filter(([,e])=>e.n[x]).length)],['Lemas con una sola aparición en la comparación',...[0,1].map(x=>L.filter(([,e])=>e.n[x]===1&&e.n[0]+e.n[1]===1).length)]])
+  +'<p class="mut">οὐδέ o una crasis cuentan por dos unidades. Lematización automática: cifras aproximadas.</p><h3>Categorías (%)</h3>'+table(['Categoría',...name],Object.entries(pos).map(([p,v])=>[POS[p]||p,(v[0]*100/tot[0]).toFixed(1),(v[1]*100/tot[1]).toFixed(1)]))
+  +'<h3>Léxico más frecuente</h3>'+table(head,top(lex).map(row))
+  +`<h3>Solo en ${name[0]}</h3>`+table(head,top(x=>lex(x)&&!x[1].n[1]).map(row))
+  +`<h3>Solo en ${name[1]}</h3>`+table(head,top(x=>lex(x)&&!x[1].n[0]).map(row))
+  +(spk.length?`<h3>Palabras por hablante en ${name[0]}</h3>`+table(['Hablante','Palabras'],spk.map(([s,n])=>[esc(s),n])):'')};
+}
+function addSection(title,fill){M.insertAdjacentHTML('afterbegin',`<details class="sec"><summary class="lnk">${title}</summary><div></div></details>`);fill(M.firstElementChild.lastElementChild);initSel()}
+const R={
+leer:renderRead,
+buscar(){const def=searchScope||cur;M.innerHTML=`<div class="bar">${scopeSel('sw',def)}<select id="by"><option value="lemma">Lema</option><option value="form">Forma</option></select><input id="q" placeholder="φροντιζω o φροντ*" autocapitalize="off" autocorrect="off"><label><input type="checkbox" id="acc"> distinguir acentos y espíritus</label></div>
+<div class="bar"><input id="sp" hidden>
+<select id="pos"><option value="">Cualquier categoría</option>${Object.entries(POS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+${F.slice(1).map((f,i)=>`<select data-f="${i+1}"><option value="">${f[0]}</option>${Object.entries(f[1]).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>`).join('')}
+<button id="run">Buscar</button><button id="csv">Exportar CSV</button></div><div id="out"></div>`;initSel();
+ let hits=[];
+ const run=async()=>{const scope=$('#sw').value;searchScope=scope;await ensure(keysOf(scope));if(view!=='buscar')return;
+  const q=$('#q').value.trim(),norm=$('#acc').checked?exact:bare,star=q.endsWith('*'),n=norm(star?q.slice(0,-1):q),cache=new Map();
+  const nm=x=>{let v=cache.get(x);if(v===undefined)cache.set(x,v=norm(x));return v};
+  const sp=bare($('#sp').value.trim()),pos=$('#pos').value,fs=[...M.querySelectorAll('[data-f]')].filter(s=>s.value).map(s=>[+s.dataset.f,s.value]),byL=$('#by').value==='lemma';
+  const m=x=>!n||(star?nm(x).startsWith(n):nm(x)===n);
+  hits=[];for(const k of keysOf(scope))for(const t of W[k].words)if((!sp||bare(t.s).includes(sp))&&(byL||m(t.f))&&t.a.some(a=>(!byL||m(a[0]))&&(!pos||a[1][0]===pos)&&fs.every(([i,v])=>a[1][i]===v)))hits.push(t);
+  $('#out').innerHTML=`<p class="mut">${hits.length} apariciones en: ${esc(scopeName(scope))}${hits.length>500?' (se muestran 500; el CSV las incluye todas)':''}</p>`+table(['Cita','Contexto','Lema'],hits.slice(0,500).map(t=>[go(t),kwic(t),esc(t.a.map(a=>a[0]).join(' + '))]))};
+ $('#run').onclick=run;$('#q').onkeydown=e=>{if(e.key==='Enter')run()};
+ $('#csv').onclick=async()=>{await run();download('concordancia.csv',csv([['obra','cita','hablante','antes','forma','después','lema','análisis']].concat(hits.map(t=>{const c=context(t);return [META[t.w].title,t.r,t.s,c[0],t.f,c[1],t.a.map(a=>a[0]).join(' + '),t.a.map(a=>morph(a[1])).join(' + ')]}))),'text/csv')};
+ addSection('Paralelos: lemas cercanos y parejas comunes',paralelos);
+},
+vocab(){M.innerHTML=`<div class="bar">${scopeSel('vw',cur)}<input id="from" size="8" placeholder="desde"><input id="to" size="8" placeholder="hasta"><label>frecuencia mínima <input id="min" type="number" value="1" min="1" style="width:5em"></label><label><input type="checkbox" id="fn" checked> sin artículos, partículas, preposiciones, conjunciones ni pronombres</label><select id="ord"><option value="freq">Por frecuencia</option><option value="alfa">Alfabético</option></select><button id="run">Generar</button><button id="csv">Exportar CSV</button></div><p class="mut">«desde» y «hasta» son versos o secciones y solo valen para una obra. La columna Nota recoge tus notas de lema.</p><div id="out"></div>`;initSel();
+ let rows=[];
+ const run=async()=>{const sc=$('#vw').value;await ensure(keysOf(sc));if(view!=='vocab')return;let L=words(keysOf(sc));const from=$('#from').value.trim(),to=$('#to').value.trim();
+  if((from||to)&&SCOPES[sc]){$('#out').textContent='Para un intervalo, elige una sola obra.';rows=[];return}
+  let i=0,j=L.length-1;if(from)i=L.findIndex(t=>t.r===from);if(to){j=-1;L.forEach((t,x)=>{if(t.r===to)j=x})}
+  if(i<0||j<i){$('#out').textContent='No encuentro ese intervalo.';rows=[];return}
+  const m=new Map();for(let x=i;x<=j;x++){const t=L[x];for(const a of t.a){if($('#fn').checked&&FUNC.has(a[1][0]))continue;let e=m.get(a[0]);if(!e)m.set(a[0],e={n:0,pos:a[1][0],first:t});e.n++}}
+  const abc=new Intl.Collator('el').compare;
+  rows=[...m].filter(([,e])=>e.n>=(+$('#min').value||1)).sort($('#ord').value==='freq'?(a,b)=>b[1].n-a[1].n||abc(a[0],b[0]):(a,b)=>abc(a[0],b[0]));
+  $('#out').innerHTML=`<p class="mut">${rows.length} lemas${rows.length>1000?' (se muestran 1000; el CSV los incluye todos)':''}</p>`+table(['Lema','Categoría','Veces','Primera','Nota'],rows.slice(0,1000).map(([l,e])=>[`<span class="lnk txt" data-lemma="${esc(l)}">${esc(l)}</span>`,POS[e.pos]||'',e.n,go(e.first),esc((store.lemma[l]||{}).text||'')]))};
+ $('#run').onclick=run;
+ $('#csv').onclick=async()=>{await run();download('vocabulario.csv',csv([['lema','categoría','veces','primera cita','nota']].concat(rows.map(([l,e])=>[l,POS[e.pos]||'',e.n,cite(e.first),(store.lemma[l]||{}).text||'']))),'text/csv')};
+ addSection('Comparar obras o autores',estad);
+},
+async notas(){const home=([l,n])=>n.at&&META[n.at.split(':')[0]]?n.at.split(':')[0]:Object.prototype.hasOwnProperty.call(BYWORK,l)?ORDER[BYWORK[l][0]]:null;
+ await ensure([...new Set(Object.keys(store.pass).map(k=>k.split(':')[0]).concat(Object.entries(store.lemma).map(home)))].filter(k=>META[k]));if(view!=='notas')return;
+M.innerHTML=`<div class="bar"><input id="f" placeholder="filtrar notas"><button id="exp">Exportar copia</button><label class="lnk">Importar copia <input id="imp" type="file" accept=".json,application/json"></label></div>
+<p class="mut">Las notas se guardan en este dispositivo y se sincronizan con tu repositorio privado de GitHub. <span id="syn"></span>${saveOk?'':' <b>Este navegador no está permitiendo guardar.</b>'}</p><div class="bar"><button id="syncb">Sincronizar ahora</button><button id="forget">Olvidar el acceso en este dispositivo</button></div><div id="out"></div>`;setSyn(synMsg);$('#syncb').onclick=syncNow;$('#forget').onclick=async()=>{if(!confirm('Se olvidarán el token y los datos guardados en este dispositivo. Tus notas locales no se borran. ¿Continuar?'))return;try{localStorage.removeItem(GHK)}catch(e){}await cclear();location.reload()};
+ const list=()=>{const q=bare($('#f').value);const rows=[];
+  for(const[l,n]of Object.entries(store.lemma)){let t=n.at&&byId[n.at],first=false;const k=home([l,n]);if(!t&&k&&W[k]){t=W[k].words.find(x=>x.a.some(a=>a[0]===l));first=!!t}rows.push(['lema',l,n,t,first])}
+  for(const[key,n]of Object.entries(store.pass)){const t=byId[key];if(t)rows.push(['pasaje',t.f,n,t])}
+  const f=rows.filter(r=>bare(r[1]+' '+r[2].text+' '+r[2].cat).includes(q));
+  $('#out').innerHTML=table(['Tipo','Palabra','Categoría','Nota','Texto'],f.map(([ty,w,n,t,first])=>[ty,ty==='lema'?`<span class="lnk txt" data-lemma="${esc(w)}">${esc(w)}</span>`:`<span class="txt">${esc(w)}</span>`,esc(n.cat),`<div class="note">${linkify(n.text)}</div>`,t?go(t)+(first?' <span class="mut">(primera aparición)</span>':''):'']))+`<p class="mut">${f.length} notas · ${Object.keys(store.fix).length} correcciones</p>`};
+ $('#f').oninput=list;list();
+ $('#exp').onclick=()=>download('notas-aristofanes-platon.json',JSON.stringify(store,null,1),'application/json');
+ $('#imp').onchange=async e=>{try{const s=JSON.parse(await e.target.files[0].text());const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);if(!obj(s.lemma)||!obj(s.pass)||!obj(s.fix))throw 0;
+   if(!confirm('Se añadirán las notas de la copia. Si una palabra ya tiene nota, prevalece la de la copia. ¿Continuar?'))return;
+   for(const k of['lemma','pass','fix']){Object.assign(store[k],s[k]);for(const key in s[k])stamp(k,key)}migrate();save();applyFixes();show('notas')}catch(x){alert('El archivo no es una copia válida.')}};
+}
+};
+const linkify=s=>esc(s).replace(/https?:\/\/[^\s<]+?(?=[.,;)]?(\s|$|&quot;|&lt;))/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
+/* panel */
+function closeSide(){$('#side').classList.remove('open');document.body.classList.remove('panel');sel=null;paint()}
+function noteBox(kind,key,title){const n=store[kind][key]||{text:'',cat:CATS[0]};return `<div class="box" data-kind="${kind}" data-key="${esc(key)}"><b>${title}</b>${n.text?`<div class="note">${linkify(n.text)}</div>`:''}<details><summary class="lnk">${n.text?'Editar nota':'Añadir nota'}</summary><textarea aria-label="Nota">${esc(n.text)}</textarea><select aria-label="Categoría">${CATS.map(c=>`<option ${c===n.cat?'selected':''}>${c}</option>`).join('')}</select><button data-act="save">Guardar</button> ${n.text?'<button data-act="del">Borrar</button>':''}</details></div>`}
+/* tamaño de letra, recordado en este dispositivo */
+const ZKEY='literatura-arcaica-letra',ZMIN=70,ZMAX=200;
+let zoom=100;try{zoom=Math.min(ZMAX,Math.max(ZMIN,+localStorage.getItem(ZKEY)||100))}catch(e){}
+function applyZoom(){document.documentElement.style.fontSize=zoom+'%';const[a,b]=$('#zoom').children;a.disabled=zoom<=ZMIN;b.disabled=zoom>=ZMAX}
+$('#zoom').addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(!b)return;
+ const bottom=document.querySelector('header').getBoundingClientRect().bottom,at=window.scrollY>0&&[...M.querySelectorAll('.v,tr')].find(x=>x.getBoundingClientRect().bottom>bottom+4),off=at&&at.getBoundingClientRect().top-bottom;
+ zoom=Math.min(ZMAX,Math.max(ZMIN,zoom+10*+b.dataset.zoom));applyZoom();try{localStorage.setItem(ZKEY,zoom)}catch(x){}
+ if(at)window.scrollBy(0,at.getBoundingClientRect().top-document.querySelector('header').getBoundingClientRect().bottom-off)});
+applyZoom();
+/* volver: se guardan los nodos de la vista, con sus resultados y controles */
+const trail=[];
+function snapshot(){const open=$('#side').classList.contains('open')&&sel;
+ return {view,cur,page,searchScope,y:window.scrollY,sel:open?sel:null,nodes:[...M.childNodes],
+  label:view==='leer'?(open?cite(sel):META[cur].title):view==='buscar'?'los resultados':VIEWS[view]}}
+function paintBack(){const B=$('#back'),n=trail.length;B.hidden=!n;document.body.classList.toggle('hasback',!!n);
+ B.innerHTML=n?`<button data-back="1">‹ Volver a ${esc(trail[n-1].label)}</button>${n>1?`<button data-back="all">« Punto de partida: ${esc(trail[0].label)}</button>`:''}<button data-back="no" aria-label="Quitar los botones de volver">✕</button>`:''}
+function remember(s){trail.push(s);if(trail.length>30)trail.splice(1,1);paintBack()}
+async function goBack(how){if(how==='no'){trail.length=0;return paintBack()}
+ const s=how==='all'?trail[0]:trail[trail.length-1];if(!s)return;
+ if(how==='all')trail.length=0;else trail.pop();
+ closeSide();view=s.view;cur=s.cur;page=s.page;searchScope=s.searchScope;
+ $('#nav').innerHTML=Object.entries(VIEWS).map(([k,n])=>`<button data-view="${k}" class="${k===view?'on':''}">${n}</button>`).join('');
+ paintBack();
+ if(view==='notas')await R.notas();else M.replaceChildren(...s.nodes);
+ sel=s.sel;paint();window.scrollTo(0,s.y)}
+$('#back').addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(b){e.stopPropagation();goBack(b.dataset.back)}});
+function openWord(t){const anchor=M.querySelector(`.w[data-k="${t.w}:${t.id}"]`),was=anchor&&anchor.getBoundingClientRect().top;sel=t;const key=t.w+':'+t.id,S=$('#side');
+ S.innerHTML=`<div style="float:right"><button data-act="close" aria-label="Cerrar">✕</button></div><h2 class="txt">${esc(t.f)}</h2><div class="mut">${esc(cite(t))}${t.s?' · '+esc(t.s):''}</div>`
+ +t.a.map(a=>`<div class="box"><span class="txt"><b>${esc(a[0])}</b></span><br>${esc(morph(a[1]))}<br><button data-act="bailly" data-lem="${esc(a[0])}">Bailly</button><div class="bailly"></div>${lemmaStats(a[0])}</div>`+noteBox('lemma',a[0],'Nota del lema '+esc(a[0]))).join('')
+ +noteBox('pass',key,'Nota de este pasaje')
+ +`<div class="box"><p class="mut">${store.fix[key]?'Análisis corregido por ti (las cifras usan el original). <button data-act="unfix">Restaurar original</button>':t.auto?'Análisis automático, sin revisar.':'Análisis con anotación manual en GLAUx.'}</p></div>`;
+ S.classList.remove('wide');S.classList.add('open');S.scrollTop=0;document.body.classList.add('panel');paint();if(anchor)window.scrollBy(0,anchor.getBoundingClientRect().top-was)}
+document.addEventListener('click',async e=>{const el=e.target.closest('[data-view],[data-k],[data-go],[data-lemma],[data-act],[data-page]');if(!el)return;
+ if(el.dataset.view)return show(el.dataset.view);
+ if(el.dataset.page!==undefined){page=+el.dataset.page;return show('leer')}
+ if(el.dataset.k)return openWord(byId[el.dataset.k]);
+ if(el.dataset.go){const from=snapshot(),k=el.dataset.go,w=k.split(':')[0];await ensure([w]);remember(from);const t=byId[k];cur=w;page=pageOfIndex(W[w],t.i);await show('leer');const x=M.querySelector(`[data-k="${k}"]`);openWord(t);if(x)x.scrollIntoView({block:'center'});return}
+ if(el.dataset.lemma!==undefined){remember(snapshot());const l=el.dataset.lemma,inSide=!!el.closest('#side');if(inSide)searchScope=el.dataset.scope||META[sel.w].au;else if(view!=='buscar')searchScope=searchScope||META[cur].au;await show('buscar');$('#q').value=l;$('#acc').checked=true;$('#run').click();return}
+ const act=el.dataset.act;if(act==='close')return closeSide();
+ if(act==='bailly'){const d=el.nextElementSibling;if(d.innerHTML){d.innerHTML='';$('#side').classList.remove('wide')}else{d.innerHTML='<p class="mut">Cargando…</p>';$('#side').classList.add('wide');bentry(el.dataset.lem).then(h=>d.innerHTML=h)}return}
+ const t=sel,key=t.w+':'+t.id,box=el.closest('[data-kind]');
+ if(act==='save'){const text=box.querySelector('textarea').value.trim();if(text){const old=store[box.dataset.kind][box.dataset.key],note={text,cat:box.querySelector('select').value};if(box.dataset.kind==='lemma')note.at=(old&&old.at)||key;store[box.dataset.kind][box.dataset.key]=note}else delete store[box.dataset.kind][box.dataset.key]}
+ if(act==='del'){if(!confirm('¿Borrar esta nota?'))return;delete store[box.dataset.kind][box.dataset.key]}
+ if(act==='unfix')delete store.fix[key];
+ if(box&&(act==='save'||act==='del'))stamp(box.dataset.kind,box.dataset.key);if(act==='unfix')stamp('fix',key);
+ save();applyFixes();openWord(t);if(view==='notas')R.notas()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSide()});
+function gate(msg){return new Promise(ok=>{let g=$('#gate');if(!g){g=document.createElement('div');g.id='gate';document.body.appendChild(g)}
+ g.innerHTML=`<form><h2>Acceso a los datos</h2><p class="mut">Los textos y las notas están en un repositorio privado de GitHub. Escribe su nombre y pega el token de acceso. Solo se guardan en este navegador.</p>${msg?`<p class="err">${esc(msg)}</p>`:''}<label>Repositorio<input name="repo" placeholder="usuario/datos-clasicos" autocomplete="off" autocapitalize="off" spellcheck="false" required></label><label>Token<input name="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required></label><button>Entrar</button></form>`;
+ const f=g.firstChild;try{f.repo.value=localStorage.getItem(GHK+'-repo')||''}catch(e){}
+ f.onsubmit=e=>{e.preventDefault();const repo=f.repo.value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,'');cfg={repo,token:f.tok.value.trim()};try{localStorage.setItem(GHK,JSON.stringify(cfg));localStorage.setItem(GHK+'-repo',repo)}catch(x){}g.remove();ok()}})}
+(async()=>{let msg='';
+ for(;;){if(!cfg)await gate(msg);
+  try{setFreq(await getPack('freq'));break}
+  catch(e){if(e.status===401||e.status===403||e.status===404){cfg=null;try{localStorage.removeItem(GHK)}catch(x){}msg=e.status===404?'No se encuentra el repositorio o la carpeta de datos. Comprueba el nombre del repositorio y que el token tenga acceso a él.':'El token no es válido, ha caducado o no tiene permiso de lectura.';continue}
+   M.innerHTML='<p>No se pudieron cargar los datos. La primera vez en cada dispositivo hace falta conexión.</p><p class="mut">Detalle técnico: '+esc(e.name+': '+(e.message||'')+' · DecompressionStream '+(typeof DecompressionStream)+' · '+location.origin)+'</p><pre id="dx" class="mut" style="white-space:pre-wrap">Probando conexión…</pre><p><button id="again">Reintentar</button> <button id="forget0">Olvidar el acceso</button></p>';$('#again').onclick=()=>location.reload();
+ (async()=>{const out=[],H={'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github.raw+json'};
+  const t=async(n,u,o)=>{try{const r=await fetch(u,o);out.push(n+': '+r.status+' '+(r.headers.get('content-type')||'')+' '+((await r.arrayBuffer()).byteLength)+' B')}catch(x){out.push(n+': ERROR '+x.name+': '+x.message)}};
+  await t('1 sin cabeceras','https://api.github.com/zen');
+  await t('2 con Authorization','https://api.github.com/rate_limit',{headers:{'Authorization':'Bearer '+cfg.token}});
+  await t('3 archivo de datos','https://api.github.com/repos/'+cfg.repo+'/contents/'+GHDIR+'/datos/freq.gz',{headers:H});
+  await t('4 igual con cache/credentials','https://api.github.com/repos/'+cfg.repo+'/contents/'+GHDIR+'/datos/freq.gz',{headers:H,cache:'no-store',credentials:'omit'});
+  out.push('CSP: '+(window.__csp&&window.__csp.length?window.__csp.join(' | '):'sin avisos'));
+  const d=$('#dx');if(d)d.textContent=out.join('\n')})();$('#forget0').onclick=()=>{try{localStorage.removeItem(GHK)}catch(x){}location.reload()};return}}
+ cprune();show('leer');syncNow()})();
+</script>
+</body>
+</html>

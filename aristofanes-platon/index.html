@@ -89,11 +89,12 @@ h3{margin:22px 0 8px}
 .mkr .txt{font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mkr button[data-mkgo]{background:#f28c28;border-color:#f28c28;color:#1a1a1a;white-space:nowrap}
 .mkr button[data-mkdel]{padding:4px 10px}.mkr .mkn{grid-column:1/-1}.mknote{white-space:pre-wrap;font-size:.95rem;margin:2px 0 4px}.mkn summary{font-size:.85rem}.mkn textarea{width:100%;min-height:5em;margin-top:4px}
 nav button[data-view] svg{width:1.25em;height:1.25em;vertical-align:-.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav button[data-ic]{padding:7px 12px}.mkh{max-width:44em;color:var(--mut)}</style>
+<style>.v.cur{background:rgba(242,140,40,.25);border-radius:4px}</style>
 </head>
 <body>
 <header><div id="zoom"><button data-zoom="-1" aria-label="Disminuir la letra">A−</button><button data-zoom="1" aria-label="Aumentar la letra">A+</button></div><nav id="nav"></nav><div id="htit" lang="grc" hidden></div><div id="back" hidden></div></header>
 <main id="main"></main>
-<footer><details><summary class="lnk">Fuentes, licencias y avisos · versión 32</summary><p>Las búsquedas ignoran acentos y espíritus salvo que marques la casilla; un asterisco final busca por comienzo de palabra. «Discutida» marca las obras de Platón de autenticidad dudosa o rechazada; es una clasificación orientativa.</p><h3>Fiabilidad</h3><p>Lemas y análisis proceden de GLAUx y son en su mayoría automáticos; en el panel se indica. El texto no tiene aparato crítico: coteja una edición crítica antes de citar. La numeración de versos es la de GLAUx y puede diferir de la de otras ediciones.</p><p>La división en discursos de <i>El banquete</i> es una ayuda aproximada añadida a la aplicación; GLAUx solo marca como hablantes al narrador y a su interlocutor (lo mismo ocurre en otros diálogos narrados).</p>
+<footer><details><summary class="lnk">Fuentes, licencias y avisos · versión 34</summary><p>Las búsquedas ignoran acentos y espíritus salvo que marques la casilla; un asterisco final busca por comienzo de palabra. «Discutida» marca las obras de Platón de autenticidad dudosa o rechazada; es una clasificación orientativa.</p><h3>Fiabilidad</h3><p>Lemas y análisis proceden de GLAUx y son en su mayoría automáticos; en el panel se indica. El texto no tiene aparato crítico: coteja una edición crítica antes de citar. La numeración de versos es la de GLAUx y puede diferir de la de otras ediciones.</p><p>La división en discursos de <i>El banquete</i> es una ayuda aproximada añadida a la aplicación; GLAUx solo marca como hablantes al narrador y a su interlocutor (lo mismo ocurre en otros diálogos narrados).</p>
 <h3>Fuentes y licencia</h3><p>Diccionario: A. Bailly, <i>Dictionnaire grec-français</i>, edición Bailly 2020 Hugo Chávez, versión StarDict 4.8. © Gérard Gréco, André Charbonnet, Mark De Wilde y Bernard Maréchal. Licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>: sin uso comercial ni modificaciones. Se incluyen, con su texto íntegro, solo las entradas correspondientes a los lemas de estas obras. <a href="http://gerardgreco.free.fr/spip.php?article24" target="_blank" rel="noopener">Proyecto original</a>. Esta licencia es distinta de la de los textos.</p><p>Tipografía New Athena Unicode 5.008, de la Society for Classical Studies, bajo SIL Open Font License.</p><p>Datos: <a href="https://github.com/alekkeersmaekers/glaux" target="_blank" rel="noopener">GLAUx</a> (A. Keersmaekers, 2021), con textos de la Perseus Digital Library (Aristófanes, Platón y Tucídides; <i>Definiciones</i>, de First1KGreek). Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Modificaciones: normalización a NFC, reunión de palabras divididas y supresión de elementos sintácticos artificiales.</p></details></footer>
 <div id="status" role="status"></div>
 <aside id="side" aria-label="Palabra"></aside>
@@ -355,7 +356,19 @@ M.innerHTML=`<div class="bar"><input id="f" placeholder="filtrar notas"><select 
 };
 const linkify=s=>esc(s).replace(/https?:\/\/[^\s<]+?(?=[.,;)]?(\s|$|&quot;|&lt;))/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
 /* panel */
-function closeSide(){$('#side').classList.remove('open');document.body.classList.remove('panel');sel=null;paint()}
+
+let curV=null,curT=0,curOff=null;const CUREV=['pointerdown','touchstart','wheel','keydown','scroll'];
+function curClear(){if(curV){curV.classList.remove('cur');curV=null}if(curOff){for(const ev of CUREV)removeEventListener(ev,curOff,{capture:true});curOff=null}}
+function curMark(v){curClear();curV=v;v.classList.add('cur');curT=Date.now();
+ curOff=e=>{if(e.type==='scroll'&&Date.now()-curT<500)return;if(e.type==='keydown'&&Date.now()-curT<150)return;curClear()};
+ for(const ev of CUREV)addEventListener(ev,curOff,{capture:true,passive:true})}
+function closeSide(shade){const k=sel&&sel.w+':'+sel.id,s0=k&&M.querySelector('.w[data-k="'+k+'"]');let e=s0;
+ const hb=document.querySelector('header').getBoundingClientRect().bottom,vis=x=>{const r=x.getBoundingClientRect();return r.bottom>hb&&r.top<innerHeight};
+ if(!e||!vis(e))e=[...M.querySelectorAll('.v,.w[data-k]')].find(vis)||null;const was=e&&e.getBoundingClientRect().top;
+ $('#side').classList.remove('open');document.body.classList.remove('panel');sel=null;paint();
+ if(e&&e.isConnected)window.scrollBy(0,e.getBoundingClientRect().top-was);
+ const v=shade&&view==='leer'&&s0&&s0.isConnected&&s0.closest('.v');if(v)curMark(v)}
+
 function noteBox(kind,key,title){const n=store[kind][key]||{text:'',cat:CATS[0]};return `<div class="box" data-kind="${kind}" data-key="${esc(key)}"><b>${title}</b>${n.text?`<div class="note">${linkify(n.text)}</div>`:''}<details><summary class="lnk">${n.text?'Editar nota':'Añadir nota'}</summary><textarea aria-label="Nota">${esc(n.text)}</textarea><select aria-label="Categoría">${CATS.map(c=>`<option ${c===n.cat?'selected':''}>${c}</option>`).join('')}</select><button data-act="save">Guardar</button> ${n.text?'<button data-act="del">Borrar</button>':''}</details></div>`}
 /* tamaño de letra, recordado en este dispositivo */
 const ZKEY='arist-plat-letra',ZMIN=70,ZMAX=200;
@@ -484,7 +497,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-mk]
  if(el.dataset.k)return openWord(byId[el.dataset.k]);
  if(el.dataset.go){const from=snapshot(),k=el.dataset.go,w=k.split(':')[0];await ensure([w]);remember(from);const t=byId[k];cur=w;page=pageOfIndex(W[w],t.i);await show('leer');const x=M.querySelector(`[data-k="${k}"]`);openWord(t);if(x)x.scrollIntoView({block:'center'});return}
  if(el.dataset.lemma!==undefined){remember(snapshot());const l=el.dataset.lemma,inSide=!!el.closest('#side');if(inSide)searchScope=el.dataset.scope||META[sel.w].au;else if(view!=='buscar')searchScope=searchScope||META[cur].au;await show('buscar');$('#q').value=l;$('#acc').checked=true;$('#run').click();return}
- const act=el.dataset.act;if(act==='close')return closeSide();
+ const act=el.dataset.act;if(act==='close')return closeSide(true);
  if(act==='bailly'){const d=el.nextElementSibling;if(d.innerHTML){d.innerHTML='';$('#side').classList.remove('wide')}else{d.innerHTML='<p class="mut">Cargando…</p>';$('#side').classList.add('wide');bentry(el.dataset.lem).then(h=>d.innerHTML=h)}return}
  const t=sel,key=t.w+':'+t.id,box=el.closest('[data-kind]');
  if(act==='save'){const text=box.querySelector('textarea').value.trim();if(text){const old=store[box.dataset.kind][box.dataset.key],note={text,cat:box.querySelector('select').value};if(box.dataset.kind==='lemma')note.at=(old&&old.at)||key;store[box.dataset.kind][box.dataset.key]=note}else delete store[box.dataset.kind][box.dataset.key]}
@@ -492,7 +505,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-mk]
  if(act==='unfix')delete store.fix[key];
  if(box&&(act==='save'||act==='del'))stamp(box.dataset.kind,box.dataset.key);if(act==='unfix')stamp('fix',key);
  save();applyFixes();openWord(t);if(view==='notas')R.notas()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSide()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSide(true)});
 function gate(msg){return new Promise(ok=>{let g=$('#gate');if(!g){g=document.createElement('div');g.id='gate';document.body.appendChild(g)}
  g.innerHTML=`<form><h2>Acceso a los datos</h2><p class="mut">Los textos y las notas están en un repositorio privado de GitHub. Escribe su nombre y pega el token de acceso. Solo se guardan en este navegador.</p>${msg?`<p class="err">${esc(msg)}</p>`:''}<label>Repositorio<input name="repo" placeholder="usuario/datos-clasicos" autocomplete="off" autocapitalize="off" spellcheck="false" required></label><label>Token<input name="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required></label><button>Entrar</button></form>`;
  const f=g.firstChild;try{f.repo.value=localStorage.getItem(GHK+'-repo')||''}catch(e){}

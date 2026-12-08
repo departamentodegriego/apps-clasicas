@@ -79,6 +79,7 @@ h3{margin:22px 0 8px}
 #ced{min-height:11em;border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--card);line-height:1.7;outline:none;max-width:44em}
 #ced:focus{box-shadow:0 0 0 2px var(--np)}#ced:empty:before{content:attr(data-ph);color:var(--mut)}
 #ced ul,#ced ol{margin:.4em 0 .4em 1.4em}.cpass{max-width:44em;margin:0 0 14px;padding:10px 14px;border-left:3px solid var(--np);font-size:1.15rem;line-height:1.8}
+.nt td:nth-child(1),.nt td:nth-child(2),.nt td:nth-child(3),.nt td:nth-child(5){white-space:nowrap}.nt td:nth-child(4){min-width:14em}
 .cnote ul,.cnote ol{margin:.3em 0 .3em 1.3em}.cnote p{margin:.3em 0}</style>
 </head>
 <body>
@@ -223,6 +224,7 @@ const join=ts=>ts.reduce((s,t)=>s+(t.a||t.f==='—'?' ':'')+t.f,'').trim();
 const context=(t,n=7)=>{const L=W[t.w].list;return [join(L.slice(Math.max(0,t.i-n),t.i)),join(L.slice(t.i+1,t.i+1+n))]};
 const kwic=(t,n)=>{const[a,b]=context(t,n);return `<span class="txt">${esc(a)} <b>${esc(t.f)}</b> ${esc(b)}</span>`};
 const go=t=>`<span class="lnk" data-go="${t.w}:${t.id}">${esc(cite(t))}</span>`;
+const ntable=(a,b)=>table(a,b).replace('<table>','<table class="nt">');
 const table=(head,rows)=>`<div class="scroll"><table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 const csv=rows=>'﻿'+rows.map(r=>r.map(c=>'"'+String(c).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"').join(';')).join('\r\n');
@@ -333,7 +335,7 @@ M.innerHTML=`<div class="bar"><input id="f" placeholder="filtrar notas"><button 
   for(const[key,n]of Object.entries(store.pass)){const t=byId[key];if(t)rows.push(['pasaje',t.f,n,t])}
   for(const[key,n]of Object.entries(store.com)){const i=key.indexOf(':'),w=key.slice(0,i);if(META[w])rows.push(['comentario',META[w].abbr+' '+key.slice(i+1),{text:plain(n.text),cat:'',html:cleanHtml(n.text)},null,key])}
   const f=rows.filter(r=>bare(r[1]+' '+r[2].text+' '+r[2].cat).includes(q));
-  $('#out').innerHTML=table(['Tipo','Palabra','Categoría','Nota','Texto'],f.map(([ty,w,n,t,first])=>ty==='comentario'?[ty,esc(w),'—',`<div class="note cnote">${n.html}</div>`,`<span class="lnk" data-com="${esc(first)}">abrir</span>`]:[ty,ty==='lema'?`<span class="lnk txt" data-lemma="${esc(w)}">${esc(w)}</span>`:`<span class="txt">${esc(w)}</span>`,esc(n.cat),`<div class="note">${linkify(n.text)}</div>`,t?go(t)+(first?' <span class="mut">(primera aparición)</span>':''):'']))+`<p class="mut">${f.length} notas · ${Object.keys(store.fix).length} correcciones</p>`};
+  $('#out').innerHTML=ntable(['Tipo','Palabra','Categoría','Nota','Texto'],f.map(([ty,w,n,t,first])=>ty==='comentario'?[ty,esc(w),'—',`<div class="note cnote">${n.html}</div>`,`<span class="lnk" data-com="${esc(first)}">abrir</span>`]:[ty,ty==='lema'?`<span class="lnk txt" data-lemma="${esc(w)}">${esc(w)}</span>`:`<span class="txt">${esc(w)}</span>`,esc(n.cat),`<div class="note">${linkify(n.text)}</div>`,t?go(t)+(first?' <span class="mut">(primera aparición)</span>':''):'']))+`<p class="mut">${f.length} notas · ${Object.keys(store.fix).length} correcciones</p>`};
  $('#f').oninput=list;list();
  $('#exp').onclick=()=>download('notas-aristofanes-platon.json',JSON.stringify(store,null,1),'application/json');
  $('#imp').onchange=async e=>{try{const s=JSON.parse(await e.target.files[0].text());const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);if(!obj(s.lemma)||!obj(s.pass)||!obj(s.fix))throw 0;

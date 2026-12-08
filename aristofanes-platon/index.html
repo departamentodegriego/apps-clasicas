@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>PlaTucAris</title>
-<link rel="icon" type="image/png" sizes="32x32" href="iconos/icono-32.png?v=15">
-<link rel="apple-touch-icon" sizes="180x180" href="iconos/icono-180.png?v=15">
+<link rel="icon" type="image/png" sizes="32x32" href="iconos/icono-32.png?v=17">
+<link rel="apple-touch-icon" sizes="180x180" href="iconos/icono-180.png?v=17">
 <meta name="apple-mobile-web-app-title" content="PlaTucAris">
 <style>
 :root{--bg:#fbfaf7;--fg:#222;--mut:#6b6b6b;--line:#ddd8cc;--card:#fff;--acc:#7a2e2e;--nl:#cfe3ff;--np:#8fbdf7;--spk:#1d4ed8}
@@ -81,11 +81,18 @@ h3{margin:22px 0 8px}
 #ced ul,#ced ol{margin:.4em 0 .4em 1.4em}.cpass{max-width:44em;margin:0 0 14px;padding:10px 14px;border-left:3px solid var(--np);font-size:1.15rem;line-height:1.8}
 .nt td:nth-child(1),.nt td:nth-child(2),.nt td:nth-child(3),.nt td:nth-child(5){white-space:nowrap}.nt td:nth-child(4){min-width:14em}
 .cnote ul,.cnote ol{margin:.3em 0 .3em 1.3em}.cnote p{margin:.3em 0}</style>
+<style>.ref{cursor:pointer;-webkit-tap-highlight-color:transparent}.ref .n{display:inline-block;border-radius:5px;min-width:1.6em;text-align:center}
+.ref:hover .n{outline:1px dashed var(--mut)}.ref.mk .n{background:#a84b00;color:#fff;padding:0 .45em;font-weight:700}.ref.mk:hover .n{outline:0}
+.v.flash{background:var(--nl);transition:background 1.2s}
+#mktoast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9;background:#a84b00;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:92vw;font-size:.95rem}
+.mkw{margin:18px 0 6px;font-size:1.1rem}.mkr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);max-width:44em}
+.mkr .txt{font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mkr button[data-mkgo]{background:#f28c28;border-color:#f28c28;color:#1a1a1a;white-space:nowrap}
+.mkr button[data-mkdel]{padding:4px 10px}.mkh{max-width:44em;color:var(--mut)}</style>
 </head>
 <body>
 <header><div id="zoom"><button data-zoom="-1" aria-label="Disminuir la letra">A−</button><button data-zoom="1" aria-label="Aumentar la letra">A+</button></div><nav id="nav"></nav><div id="htit" lang="grc" hidden></div><div id="back" hidden></div></header>
 <main id="main"></main>
-<footer><details><summary class="lnk">Fuentes, licencias y avisos · versión 25</summary><p>Las búsquedas ignoran acentos y espíritus salvo que marques la casilla; un asterisco final busca por comienzo de palabra. «Discutida» marca las obras de Platón de autenticidad dudosa o rechazada; es una clasificación orientativa.</p><h3>Fiabilidad</h3><p>Lemas y análisis proceden de GLAUx y son en su mayoría automáticos; en el panel se indica. El texto no tiene aparato crítico: coteja una edición crítica antes de citar. La numeración de versos es la de GLAUx y puede diferir de la de otras ediciones.</p><p>La división en discursos de <i>El banquete</i> es una ayuda aproximada añadida a la aplicación; GLAUx solo marca como hablantes al narrador y a su interlocutor (lo mismo ocurre en otros diálogos narrados).</p>
+<footer><details><summary class="lnk">Fuentes, licencias y avisos · versión 26</summary><p>Las búsquedas ignoran acentos y espíritus salvo que marques la casilla; un asterisco final busca por comienzo de palabra. «Discutida» marca las obras de Platón de autenticidad dudosa o rechazada; es una clasificación orientativa.</p><h3>Fiabilidad</h3><p>Lemas y análisis proceden de GLAUx y son en su mayoría automáticos; en el panel se indica. El texto no tiene aparato crítico: coteja una edición crítica antes de citar. La numeración de versos es la de GLAUx y puede diferir de la de otras ediciones.</p><p>La división en discursos de <i>El banquete</i> es una ayuda aproximada añadida a la aplicación; GLAUx solo marca como hablantes al narrador y a su interlocutor (lo mismo ocurre en otros diálogos narrados).</p>
 <h3>Fuentes y licencia</h3><p>Diccionario: A. Bailly, <i>Dictionnaire grec-français</i>, edición Bailly 2020 Hugo Chávez, versión StarDict 4.8. © Gérard Gréco, André Charbonnet, Mark De Wilde y Bernard Maréchal. Licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>: sin uso comercial ni modificaciones. Se incluyen, con su texto íntegro, solo las entradas correspondientes a los lemas de estas obras. <a href="http://gerardgreco.free.fr/spip.php?article24" target="_blank" rel="noopener">Proyecto original</a>. Esta licencia es distinta de la de los textos.</p><p>Tipografía New Athena Unicode 5.008, de la Society for Classical Studies, bajo SIL Open Font License.</p><p>Datos: <a href="https://github.com/alekkeersmaekers/glaux" target="_blank" rel="noopener">GLAUx</a> (A. Keersmaekers, 2021), con textos de la Perseus Digital Library (Aristófanes, Platón y Tucídides; <i>Definiciones</i>, de First1KGreek). Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Modificaciones: normalización a NFC, reunión de palabras divididas y supresión de elementos sintácticos artificiales.</p></details></footer>
 <div id="status" role="status"></div>
 <aside id="side" aria-label="Palabra"></aside>
@@ -98,11 +105,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const bare=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/ς/g,'σ').replace(/[’ʼ᾽']/g,'’');
 const exact=s=>s.normalize('NFC').toLowerCase();
 const KEY='nubes-banquete-v1';
-let store={lemma:{},pass:{},fix:{},com:{},hidden:[],ts:{}},saveOk=true;
+let store={lemma:{},pass:{},fix:{},com:{},mk:{},hidden:[],ts:{}},saveOk=true;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s)}catch(e){saveOk=false}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));saveOk=true}catch(e){saveOk=false;alert('Este navegador no permite guardar. Exporta las notas antes de cerrar.')}}
 function save(){persist();if(cfg&&sig(store)!==lastSig)syncSoon()}
-const SYNCK=['lemma','pass','fix','com'],stamp=(k,key)=>{store.ts[k+'|'+key]=Date.now()};
+const SYNCK=['lemma','pass','fix','com','mk'],stamp=(k,key)=>{store.ts[k+'|'+key]=Date.now()};
 const CATS=['léxico','métrica','realia','otra'];
 /* las notas de categorías retiradas pasan a «otra» */
 const migrate=()=>{for(const k of['lemma','pass'])for(const n of Object.values(store[k]))if(!CATS.includes(n.cat))n.cat='otra'};
@@ -128,14 +135,14 @@ async function cprune(){try{const ks=await kv('readonly',s=>s.getAllKeys());for(
 const b64u=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(o)};
 const unb64=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 const canon=(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(x=>[x,v[x]])):v;
-const sig=o=>JSON.stringify([o.lemma,o.pass,o.fix,o.com,o.ts],canon);
-function merge(a,b){const out={lemma:{},pass:{},fix:{},com:{},ts:{}};
+const sig=o=>JSON.stringify([o.lemma,o.pass,o.fix,o.com,o.mk,o.ts],canon);
+function merge(a,b){const out={lemma:{},pass:{},fix:{},com:{},mk:{},ts:{}};
  for(const k of SYNCK){const keys=new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})]);
   for(const T of [a.ts,b.ts])for(const id in T||{})if(id.startsWith(k+'|'))keys.add(id.slice(k.length+1));
   for(const key of keys){const id=k+'|'+key,ta=(a.ts||{})[id]||0,tb=(b.ts||{})[id]||0,ea=(a[k]||{})[key],eb=(b[k]||{})[key];let e,t=Math.max(ta,tb);
    if(ea&&eb&&JSON.stringify(ea)===JSON.stringify(eb))e=ea;
    else if(ta>tb)e=ea;else if(tb>ta)e=eb;
-   else if(ea&&eb){e=k==='fix'?ea:Object.assign({},ea,{text:ea.text+(k==='com'?'<hr>':'\n— otra copia —\n')+eb.text});t=Date.now()}
+   else if(ea&&eb){e=(k==='fix'||k==='mk')?ea:Object.assign({},ea,{text:ea.text+(k==='com'?'<hr>':'\n— otra copia —\n')+eb.text});t=Date.now()}
    else e=ea||eb;
    if(e)out[k][key]=e;if(t)out.ts[id]=t}}
  return out}
@@ -148,7 +155,7 @@ async function pullNotes(){let r;try{r=await ghFetch('notas.json','application/v
  if(!d||typeof d!=='object')throw new Error('notas.json ilegible');return{sha:j.sha,data:d}}
 async function syncNow(){if(!cfg)return;if(busy){again=true;return}busy=true;clearTimeout(tmr);setSyn('Sincronizando…');
  try{for(let i=0;i<4;i++){
-   const r=await pullNotes(),m=r.data?merge(store,r.data):{lemma:store.lemma,pass:store.pass,fix:store.fix,com:store.com,ts:store.ts};
+   const r=await pullNotes(),m=r.data?merge(store,r.data):{lemma:store.lemma,pass:store.pass,fix:store.fix,com:store.com,mk:store.mk,ts:store.ts};
    if(sig(m)!==sig(store)){Object.assign(store,m);migrate();persist();applyFixes();paint();if(view==='notas')show('notas')}
    if(r.data&&sig(m)===sig(r.data)){break}
    try{await ghFetch('notas.json','application/vnd.github+json','PUT',JSON.stringify(Object.assign({message:'notas '+new Date().toISOString(),content:b64u(JSON.stringify(Object.assign({v:1,app:GHDIR},m)))},r.sha?{sha:r.sha}:{})));break}
@@ -230,7 +237,7 @@ function download(name,text,type){const a=document.createElement('a');a.href=URL
 const csv=rows=>'﻿'+rows.map(r=>r.map(c=>'"'+String(c).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"').join(';')).join('\r\n');
 /* vistas */
 let view='leer',cur='nu',sel=null,page=0,searchScope=null;
-const VIEWS={leer:'Leer',buscar:'Buscar',vocab:'Estadísticas',notas:'Notas'};
+const VIEWS={leer:'Leer',buscar:'Buscar',vocab:'Estadísticas',notas:'Notas',marc:'Marcadores'};
 const M=$('#main');
 new MutationObserver(()=>{const e=$('#htit'),t=view==='leer'?GTIT[cur]||'':'';e.textContent=t;e.hidden=!t}).observe(M,{childList:true});
 async function show(v){view=v;closeSide();$('#nav').innerHTML=Object.entries(VIEWS).map(([k,n])=>`<button data-view="${k}" class="${k===v?'on':''}">${n}</button>`).join('');window.scrollTo(0,0);await R[v]();window.scrollTo(0,0)}
@@ -249,8 +256,9 @@ async function renderRead(){const key=cur;M.innerHTML='<p class="mut">Cargando�
  let h=`<div class="bar"><select id="work" aria-label="Obra">${workOpts()}</select><input id="jump" size="9" placeholder="${verse?'verso':'p. ej. '+esc(d.words[0].r)}" aria-label="Ir a"><button id="jumpb">Ir</button>${key==='smp'?`<select id="guide"><option value="">Discursos (aprox.)</option>${GUIDE.map(g=>`<option value="${g[0]}">${g[1]} · ${g[0]}</option>`).join('')}</select>`:''}</div>
 <div class="bar mut">Resaltar notas: ${CATS.map(c=>`<label><input type="checkbox" data-cat="${c}" ${store.hidden.includes(c)?'':'checked'}> ${c}</label>`).join(' ')}</div>${pager}<div class="txt">`;
  let ref=null,spk=null,buf='';const shown=new Set();
+ const mkd=r=>!!store.mk[key+':'+r],mka=r=>` data-mk="${esc(key+':'+r)}"${mkd(r)?'':''}`;
  const cmi=r=>store.com[key+':'+r]?`<button class="cm" data-com="${esc(key+':'+r)}" title="Comentario" aria-label="Comentario"></button>`:'';
- const flush=()=>{if(ref!==null){if(verse){const num=/^\d+$/.test(ref)&&+ref%5===0&&!shown.has(ref);if(num)shown.add(ref);h+=`<div class="v verse" data-ref="${esc(ref)}"><div>${buf}</div><span class="ref">${num?esc(ref):''}${cmi(ref)}</span></div>`}else h+=`<div class="v" data-ref="${esc(ref)}"><span class="ref">${esc(ref)}${cmi(ref)}</span><div>${buf}</div></div>`}buf=''};
+ const flush=()=>{if(ref!==null){if(verse){const num=/^\d+$/.test(ref)&&+ref%5===0&&!shown.has(ref);if(num)shown.add(ref);h+=`<div class="v verse" data-ref="${esc(ref)}"><div>${buf}</div><span class="ref${mkd(ref)?' mk':''}"${mka(ref)} data-l="${num?esc(ref):''}" data-s="${esc(ref)}"><i class="n">${mkd(ref)?esc(ref):num?esc(ref):''}</i>${cmi(ref)}</span></div>`}else h+=`<div class="v" data-ref="${esc(ref)}"><span class="ref${mkd(ref)?' mk':''}"${mka(ref)} data-l="${esc(ref)}" data-s="${esc(ref)}"><i class="n">${mkd(ref)?esc(ref):esc(ref)}</i>${cmi(ref)}</span><div>${buf}</div></div>`}buf=''};
  for(const t of toks){if(t.a&&(t.r!==ref||t.s!==spk)){const newS=t.s!==spk;flush();if(newS&&t.s)h+=`<div class="spk${verse?' vs':''}">${esc(t.s)}</div>`;ref=t.r;spk=t.s}
   if(t.q===1)buf+=' "';else if(t.a)buf+=`${d.list[t.i-1]&&d.list[t.i-1].q===1?'':' '}<span class="${noted(t)}" data-k="${t.w}:${t.id}">${esc(t.f)}</span>`;else buf+=(t.f==='—'?' ':'')+esc(t.f)}
  flush();M.innerHTML=h+'</div>'+pager;$('#work').value=key;
@@ -340,7 +348,7 @@ M.innerHTML=`<div class="bar"><input id="f" placeholder="filtrar notas"><button 
  $('#exp').onclick=()=>download('notas-aristofanes-platon.json',JSON.stringify(store,null,1),'application/json');
  $('#imp').onchange=async e=>{try{const s=JSON.parse(await e.target.files[0].text());const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);if(!obj(s.lemma)||!obj(s.pass)||!obj(s.fix))throw 0;
    if(!confirm('Se añadirán las notas de la copia. Si una palabra ya tiene nota, prevalece la de la copia. ¿Continuar?'))return;
-   for(const k of['lemma','pass','fix','com']){Object.assign(store[k],s[k]||{});for(const key in s[k]||{})stamp(k,key)}migrate();save();applyFixes();show('notas')}catch(x){alert('El archivo no es una copia válida.')}};
+   for(const k of['lemma','pass','fix','com','mk']){Object.assign(store[k],s[k]||{});for(const key in s[k]||{})stamp(k,key)}migrate();save();applyFixes();show('notas')}catch(x){alert('El archivo no es una copia válida.')}};
 }
 };
 const linkify=s=>esc(s).replace(/https?:\/\/[^\s<]+?(?=[.,;)]?(\s|$|&quot;|&lt;))/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
@@ -396,6 +404,26 @@ async function openCom(key){const i=key.indexOf(':'),w=key.slice(0,i),ref=key.sl
  const back=async()=>{if(ed.isConnected&&comKey===key)keep();comKey=null;const t=W[w].words.find(x=>x.r===ref);cur=w;if(t)page=pageOfIndex(W[w],t.i);await show('leer');const el=[...M.querySelectorAll('.v')].find(x=>x.dataset.ref===ref);if(el)el.scrollIntoView({block:'center'})};
  $('#cback').onclick=back;
  $('#cdel').onclick=()=>{if(!store.com[key]&&!plain(ed.innerHTML)){back();return}if(!confirm('¿Borrar este comentario?'))return;ed.innerHTML='';keep();back()}}
+
+let mkTm=0;
+function mkToast(s){let t=$('#mktoast');if(!t){t=document.createElement('div');t.id='mktoast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=s;t.style.display='block';clearTimeout(mkTm);mkTm=setTimeout(()=>t.style.display='none',2200)}
+function mkSplit(key){const i=key.indexOf(':');return [key.slice(0,i),key.slice(i+1)]}
+function mkToggle(sp){const key=sp.dataset.mk,[w,ref]=mkSplit(key);if(!META[w])return;const lab=META[w].abbr+' '+ref;
+ if(store.mk[key]){delete store.mk[key];mkToast('Marcador quitado · '+lab)}
+ else{const text=join(W[w].list.filter(t=>t.r===ref)).slice(0,90);store.mk[key]={text};mkToast('Marcador añadido · '+lab)}
+ stamp('mk',key);save();
+ const on=!!store.mk[key],n=sp.querySelector('.n');
+ sp.classList.toggle('mk',on);if(n)n.textContent=on?sp.dataset.s:sp.dataset.l}
+async function mkGo(key){const[w,ref]=mkSplit(key);if(!META[w])return;const from=snapshot();await ensure([w]);remember(from);
+ const t=W[w].words.find(x=>x.r===ref);cur=w;if(t)page=pageOfIndex(W[w],t.i);await show('leer');
+ const el=[...M.querySelectorAll('.v')].find(x=>x.dataset.ref===ref);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2500)}}
+R.marc=async()=>{const order=Object.keys(META),items=Object.entries(store.mk).filter(([k])=>META[mkSplit(k)[0]]);
+ items.sort((a,b)=>{const[wa,ra]=mkSplit(a[0]),[wb,rb]=mkSplit(b[0]);return order.indexOf(wa)-order.indexOf(wb)||ra.localeCompare(rb,undefined,{numeric:true})});
+ let h=`<div class="bar"><b>Marcadores</b><span class="mut">${items.length}</span></div>`;
+ if(!items.length)h+=`<p class="mkh">Aún no hay marcadores. En el texto, pulsa el número del verso o del párrafo (en los versos sin número, el espacio del margen derecho) para marcarlo; vuelve a pulsarlo para quitarlo.</p>`;
+ let last='';for(const[k,v]of items){const[w,ref]=mkSplit(k);if(w!==last){last=w;h+=`<h3 class="mkw">${esc(META[w].title)}</h3>`}
+  h+=`<div class="mkr"><button data-mkgo="${esc(k)}">${esc(META[w].abbr+' '+ref)}</button><span class="txt" lang="grc">${esc(v.text||'')}</span><button data-mkdel="${esc(k)}" aria-label="Quitar marcador">×</button></div>`}
+ M.innerHTML=h}
 function openWord(t){const anchor=M.querySelector(`.w[data-k="${t.w}:${t.id}"]`),was=anchor&&anchor.getBoundingClientRect().top;sel=t;const key=t.w+':'+t.id,S=$('#side');
  S.innerHTML=`<div style="float:right"><button data-act="close" aria-label="Cerrar">✕</button></div><h2 class="txt">${esc(t.f)}</h2><div class="mut">${esc(cite(t))} · ${esc(t.s)}</div>`
  +comBtn(t)
@@ -403,8 +431,11 @@ function openWord(t){const anchor=M.querySelector(`.w[data-k="${t.w}:${t.id}"]`)
  +noteBox('pass',key,'Nota de este pasaje')
  +`<div class="box"><p class="mut">${store.fix[key]?'Análisis corregido por ti (las cifras usan el original). <button data-act="unfix">Restaurar original</button>':t.auto?'Análisis automático, sin revisar.':'Análisis con anotación manual en GLAUx.'}</p></div>`;
  S.classList.remove('wide');S.classList.add('open');S.scrollTop=0;document.body.classList.add('panel');paint();if(anchor)window.scrollBy(0,anchor.getBoundingClientRect().top-was)}
-document.addEventListener('click',async e=>{const el=e.target.closest('[data-com],[data-view],[data-k],[data-go],[data-lemma],[data-act],[data-page]');if(!el)return;
+document.addEventListener('click',async e=>{const el=e.target.closest('[data-mk],[data-mkgo],[data-mkdel],[data-com],[data-view],[data-k],[data-go],[data-lemma],[data-act],[data-page]');if(!el)return;
  if(el.dataset.com)return openCom(el.dataset.com);
+ if(el.dataset.mk)return mkToggle(el);
+ if(el.dataset.mkgo)return mkGo(el.dataset.mkgo);
+ if(el.dataset.mkdel){const k=el.dataset.mkdel;delete store.mk[k];stamp('mk',k);save();return R.marc()}
  if(el.dataset.view)return show(el.dataset.view);
  if(el.dataset.page!==undefined){page=+el.dataset.page;return show('leer')}
  if(el.dataset.k)return openWord(byId[el.dataset.k]);

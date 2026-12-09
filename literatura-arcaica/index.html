@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; frame-src https://bailly.app">
 <title>Literatura Arcaica</title>
 <link rel="icon" type="image/png" sizes="32x32" href="iconos/icono-32.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="iconos/icono-180.png?v=3">
@@ -82,17 +82,30 @@ a.pl{color:#12808f;text-decoration:underline dotted;text-underline-offset:3px;cu
 #plp #plq{display:flex;flex-wrap:wrap;gap:6px}#plp #plh{font-size:.85rem;min-height:1.2em}#plp .er{color:#b3261e}
 #cbl h3{margin:1.2em 0 .4em}
 #htit{color:#d9730d}
-.bar.pg{justify-content:center}.bar.pg button{min-width:2.6em;font-size:1.1rem}.cats{display:inline-flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.bar.pg{justify-content:center}.bar.pg button{min-width:2.6em;font-size:1.1rem}.cats{display:inline-flex;flex-wrap:wrap;gap:4px 10px;align-items:center}#htit{text-align:right !important}@media(min-width:701px){body:not(.panel) #htit{position:static !important;transform:none !important;flex:0 1 auto !important;max-width:40%;padding:2px 12px !important;pointer-events:auto !important}}@media(min-width:1301px){body.panel #htit{position:static !important;transform:none !important;flex:0 1 auto !important;max-width:40%;padding:2px 12px !important;pointer-events:auto !important}}
 
 #trp{position:fixed;left:0;right:0;bottom:0;z-index:4;height:var(--trh,50vh);background:var(--card);border-top:3px solid #f28c28;display:none;flex-direction:column;box-shadow:0 -4px 14px rgba(0,0,0,.12)}
 body.trop #trp{display:flex}body.trop{padding-bottom:var(--trh,50vh)}
 #trh{display:flex;align-items:center;gap:8px;padding:2px 8px 4px;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none;border-bottom:1px solid var(--line)}
-#trg{flex:0 0 auto;width:44px;height:5px;border-radius:3px;background:var(--line);margin-right:4px}
+#trg{flex:0 0 auto;width:26px;height:5px;border-radius:3px;background:var(--line);margin-right:4px}
 #trw{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#trh button{touch-action:manipulation;cursor:pointer}
-#trt{flex:1;width:100%;max-width:50em;margin:0 auto;border:0;resize:none;padding:12px 16px;font:inherit;font-size:1.08rem;line-height:1.7;background:var(--card);color:inherit;outline:none;box-sizing:border-box}
+#trh button{touch-action:manipulation;cursor:pointer;padding:4px 10px}#trzm,#trzp{font-size:.85rem;padding:4px 8px !important}#trh button:disabled{opacity:.45;cursor:default}
+@media(max-width:520px){#trh{gap:5px;padding:2px 5px 4px}#trh button{padding:4px 7px}#trzm,#trzp{padding:4px 6px !important}#trg{display:none}}
+.ref{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#trt,#trn{flex:1;width:100%;max-width:50em;margin:0 auto;border:0;resize:none;padding:12px 16px;font:inherit;font-size:calc(1.08rem*var(--trz,1));line-height:1.7;background:var(--card);color:inherit;outline:none;box-sizing:border-box}
+#trn{overflow:auto;white-space:pre-wrap;overflow-wrap:break-word;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:text}#trn.ed{padding-bottom:55%}
+#trn mark.tn{background:rgba(46,160,67,.3);color:inherit;border-bottom:2px solid #2ea043;border-radius:2px;cursor:pointer}#trn mark.tn.pend{background:rgba(46,160,67,.12);border-bottom-style:dashed}
+#trn .orf{margin-top:1.5em;border-top:1px solid var(--line);padding-top:.6em;font-size:.9rem}#trn .orf div{cursor:pointer;padding:3px 0}
+body.trnm #trt{display:none}body.trnm #trmk,body.trnm #trdn,body.trnm #trup{display:none}body.trnm #trnm{background:#2ea043;border-color:#2ea043;color:#fff}
+#trnb{position:absolute;left:0;right:0;bottom:0;max-height:58%;background:var(--card);border-top:2px solid #2ea043;padding:8px 14px 10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 -3px 10px rgba(0,0,0,.12)}#trnb[hidden]{display:none}
+#trnb .hd{display:flex;align-items:center;gap:8px}#trnb .sp{flex:1}#trnb textarea{width:100%;min-height:5em;font:inherit;font-size:1rem;box-sizing:border-box;padding:8px;resize:vertical;max-width:50em;margin:0 auto}
 body.trop nav [data-view=tr]{background:#a84b00;border-color:#a84b00;color:#fff}
 @media(min-width:701px){body.panel #trp{right:clamp(340px,22.5rem,46vw)}body:has(aside.open.wide) #trp{right:max(min(520px,100%),min(32.5rem,60vw))}}
+
+#bxo{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:2vh 2vw}
+#bxo .bxc{background:var(--card);border:1px solid var(--line);border-radius:12px;width:min(920px,100%);height:100%;display:flex;flex-direction:column;overflow:hidden}
+#bxo .bxh{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line)}#bxo .sp{flex:1}
+#bxo iframe{flex:1;border:0;width:100%;background:#fff}#bxo p{margin:4px 12px;font-size:.8rem}
 </style>
 <style>.v{position:relative;padding-right:1.5em}.cm{position:absolute !important;right:.2em;top:.62em;display:block !important;width:.8em !important;min-width:0 !important;height:.8em !important;min-height:0 !important;padding:0 !important;margin:0 !important;border:0 !important;border-radius:50% !important;background:#f28c28 !important;cursor:pointer}.cm:hover{outline:2px solid var(--line)}
 .v.verse{grid-template-columns:minmax(0,1fr) 4.4em !important}.ref{white-space:nowrap}
@@ -114,7 +127,7 @@ nav button[data-view] svg{width:1.25em;height:1.25em;vertical-align:-.25em;fill:
 <body>
 <header><div id="zoom"><button data-zoom="-1" aria-label="Disminuir la letra">A−</button><button data-zoom="1" aria-label="Aumentar la letra">A+</button></div><nav id="nav"></nav><div id="htit" lang="grc" hidden></div><div id="back" hidden></div></header>
 <main id="main"></main>
-<footer><details><summary class="lnk">Fuentes, licencias y avisos · versión 18</summary><p>Las búsquedas ignoran acentos y espíritus salvo que marques la casilla; un asterisco final busca por comienzo de palabra. «Atribución dudosa» marca textos cuya autoría o cuya forma transmitida son discutidas (epigramas de la Antología atribuidos a poetas arcaicos, fragmentos de Hesíodo reunidos por tradición indirecta, <i>El escudo</i>, <i>Versos de oro</i>, etc.); es una clasificación orientativa y editorial mía, no un dato de la fuente.</p><h3>Qué contiene y qué no</h3><p>Solo el material que ofrece GLAUx: Homero (<i>Ilíada</i>, <i>Odisea</i>), 32 de los 33 himnos homéricos (falta el 8), Hesíodo, parte de la lírica (Arquíloco, Teognis, Píndaro, Baquílides y epigramas de la Antología) y los presocráticos Heráclito, Jenófanes, Tales y Ferécides. No incluye a Safo, Alceo, Alcmán, Estesícoro, Ibico, Solón, Tirteo ni Calino (salvo epigramas), ni a Parménides, Anaximandro, Empédocles ni Anaxágoras. Tampoco hay historiografía anterior al siglo V a. C. en este corpus.</p><h3>Fiabilidad</h3><p>Lemas y análisis proceden de GLAUx y son en su mayoría automáticos (en el panel se indica). El texto no tiene aparato crítico: coteja una edición crítica antes de citar. Las citas siguen la numeración de la fuente: libro.verso en Homero, número de verso en Hesíodo, oda.verso en Píndaro y Baquílides, fragmento.verso o número de fragmento en los fragmentarios. En los fragmentos de Hesíodo, Arquíloco, Heráclito, Jenófanes, Demódoco o Terpandro la numeración puede no coincidir con la de Diels–Kranz ni con la de las ediciones de uso habitual.</p><h3>Fuentes y licencia</h3><p>Diccionario: A. Bailly, <i>Dictionnaire grec-français</i>, edición Bailly 2020 Hugo Chávez, versión StarDict 4.8. © Gérard Gréco, André Charbonnet, Mark De Wilde y Bernard Maréchal. Licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>: sin uso comercial ni modificaciones. Se incluyen, con su texto íntegro, solo las entradas correspondientes a los lemas de estas obras. <a href="http://gerardgreco.free.fr/spip.php?article24" target="_blank" rel="noopener">Proyecto original</a>. Esta licencia es distinta de la de los textos.</p><p>Tipografía New Athena Unicode 5.008, de la Society for Classical Studies, bajo SIL Open Font License.</p><p>Datos: <a href="https://github.com/alekkeersmaekers/glaux" target="_blank" rel="noopener">GLAUx</a> (A. Keersmaekers, 2021), licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Los textos proceden, según GLAUx, de la Perseus Digital Library (Homero, Hesíodo <i>Teogonía</i>, <i>Trabajos y días</i> y <i>Escudo</i>, himnos, Teognis, Píndaro, Baquílides y los epigramas), de Augustana (fragmentos de Hesíodo), aoidoi.org (Arquíloco), ediciones antiguas digitalizadas en archive.org (Demódoco, Terpandro, Heráclito), Zenodo (Jenófanes), remacle.org (Tales) y fysis.cz (<i>Versos de oro</i>); GLAUx no indica la licencia concreta de varios de estos últimos componentes. Modificaciones: normalización a NFC, reunión de palabras divididas y supresión de elementos sintácticos artificiales.</p></details></footer>
+<footer><details><summary class="lnk">Fuentes, licencias y avisos · versión 23</summary><p>Las búsquedas ignoran acentos y espíritus salvo que marques la casilla; un asterisco final busca por comienzo de palabra. «Atribución dudosa» marca textos cuya autoría o cuya forma transmitida son discutidas (epigramas de la Antología atribuidos a poetas arcaicos, fragmentos de Hesíodo reunidos por tradición indirecta, <i>El escudo</i>, <i>Versos de oro</i>, etc.); es una clasificación orientativa y editorial mía, no un dato de la fuente.</p><h3>Qué contiene y qué no</h3><p>Solo el material que ofrece GLAUx: Homero (<i>Ilíada</i>, <i>Odisea</i>), 32 de los 33 himnos homéricos (falta el 8), Hesíodo, parte de la lírica (Arquíloco, Teognis, Píndaro, Baquílides y epigramas de la Antología) y los presocráticos Heráclito, Jenófanes, Tales y Ferécides. No incluye a Safo, Alceo, Alcmán, Estesícoro, Ibico, Solón, Tirteo ni Calino (salvo epigramas), ni a Parménides, Anaximandro, Empédocles ni Anaxágoras. Tampoco hay historiografía anterior al siglo V a. C. en este corpus.</p><h3>Fiabilidad</h3><p>Lemas y análisis proceden de GLAUx y son en su mayoría automáticos (en el panel se indica). El texto no tiene aparato crítico: coteja una edición crítica antes de citar. Las citas siguen la numeración de la fuente: libro.verso en Homero, número de verso en Hesíodo, oda.verso en Píndaro y Baquílides, fragmento.verso o número de fragmento en los fragmentarios. En los fragmentos de Hesíodo, Arquíloco, Heráclito, Jenófanes, Demódoco o Terpandro la numeración puede no coincidir con la de Diels–Kranz ni con la de las ediciones de uso habitual.</p><h3>Fuentes y licencia</h3><p>Diccionario: A. Bailly, <i>Dictionnaire grec-français</i>, edición Bailly 2020 Hugo Chávez, versión StarDict 4.8. © Gérard Gréco, André Charbonnet, Mark De Wilde y Bernard Maréchal. Licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>: sin uso comercial ni modificaciones. Se incluyen, con su texto íntegro, solo las entradas correspondientes a los lemas de estas obras. <a href="http://gerardgreco.free.fr/spip.php?article24" target="_blank" rel="noopener">Proyecto original</a>. Esta licencia es distinta de la de los textos.</p><p>Tipografía New Athena Unicode 5.008, de la Society for Classical Studies, bajo SIL Open Font License.</p><p>Datos: <a href="https://github.com/alekkeersmaekers/glaux" target="_blank" rel="noopener">GLAUx</a> (A. Keersmaekers, 2021), licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Los textos proceden, según GLAUx, de la Perseus Digital Library (Homero, Hesíodo <i>Teogonía</i>, <i>Trabajos y días</i> y <i>Escudo</i>, himnos, Teognis, Píndaro, Baquílides y los epigramas), de Augustana (fragmentos de Hesíodo), aoidoi.org (Arquíloco), ediciones antiguas digitalizadas en archive.org (Demódoco, Terpandro, Heráclito), Zenodo (Jenófanes), remacle.org (Tales) y fysis.cz (<i>Versos de oro</i>); GLAUx no indica la licencia concreta de varios de estos últimos componentes. Modificaciones: normalización a NFC, reunión de palabras divididas y supresión de elementos sintácticos artificiales.</p></details></footer>
 <div id="status" role="status"></div>
 <aside id="side" aria-label="Palabra"></aside>
 <script>
@@ -126,11 +139,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const bare=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/ς/g,'σ').replace(/[’ʼ᾽']/g,'’');
 const exact=s=>s.normalize('NFC').toLowerCase();
 const KEY='literatura-arcaica-v1';
-let store={lemma:{},pass:{},fix:{},com:{},mk:{},pos:{},tr:{},hidden:[],ts:{}},saveOk=true;
+let store={lemma:{},pass:{},fix:{},com:{},mk:{},pos:{},tr:{},trn:{},hidden:[],ts:{}},saveOk=true;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s)}catch(e){saveOk=false}
 function persist(){blIdx=null;try{localStorage.setItem(KEY,JSON.stringify(store));saveOk=true}catch(e){saveOk=false;alert('Este navegador no permite guardar. Exporta las notas antes de cerrar.')}}
 function save(){persist();if(cfg&&sig(store)!==lastSig)syncSoon()}
-const SYNCK=['lemma','pass','fix','com','mk','pos','tr'],stamp=(k,key)=>{store.ts[k+'|'+key]=Date.now()};
+const SYNCK=['lemma','pass','fix','com','mk','pos','tr','trn'],stamp=(k,key)=>{store.ts[k+'|'+key]=Date.now()};
 const CATS=['léxico','gramática','realia','otra'];
 /* las notas de categorías retiradas pasan a «otra» */
 const migrate=()=>{for(const k of['lemma','pass'])for(const n of Object.values(store[k])){if(n.cat==='métrica')n.cat='gramática';if(!CATS.includes(n.cat))n.cat='otra'}};
@@ -156,8 +169,8 @@ async function cprune(){try{const ks=await kv('readonly',s=>s.getAllKeys());for(
 const b64u=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(o)};
 const unb64=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 const canon=(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(x=>[x,v[x]])):v;
-const sig=o=>JSON.stringify([o.lemma,o.pass,o.fix,o.com,o.mk,o.pos,o.tr,o.ts],canon);
-function merge(a,b){const out={lemma:{},pass:{},fix:{},com:{},mk:{},pos:{},tr:{},ts:{}};
+const sig=o=>JSON.stringify([o.lemma,o.pass,o.fix,o.com,o.mk,o.pos,o.tr,o.trn,o.ts],canon);
+function merge(a,b){const out={lemma:{},pass:{},fix:{},com:{},mk:{},pos:{},tr:{},trn:{},ts:{}};
  for(const k of SYNCK){const keys=new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})]);
   for(const T of [a.ts,b.ts])for(const id in T||{})if(id.startsWith(k+'|'))keys.add(id.slice(k.length+1));
   for(const key of keys){const id=k+'|'+key,ta=(a.ts||{})[id]||0,tb=(b.ts||{})[id]||0,ea=(a[k]||{})[key],eb=(b[k]||{})[key];let e,t=Math.max(ta,tb);
@@ -176,7 +189,7 @@ async function pullNotes(){let r;try{r=await ghFetch('notas.json','application/v
  if(!d||typeof d!=='object')throw new Error('notas.json ilegible');return{sha:j.sha,data:d}}
 async function syncNow(){if(!cfg)return;if(busy){again=true;return}busy=true;clearTimeout(tmr);setSyn('Sincronizando…');
  try{for(let i=0;i<4;i++){
-   const r=await pullNotes(),m=r.data?merge(store,r.data):{lemma:store.lemma,pass:store.pass,fix:store.fix,com:store.com,mk:store.mk,pos:store.pos,tr:store.tr,ts:store.ts};
+   const r=await pullNotes(),m=r.data?merge(store,r.data):{lemma:store.lemma,pass:store.pass,fix:store.fix,com:store.com,mk:store.mk,pos:store.pos,tr:store.tr,trn:store.trn,ts:store.ts};
    if(sig(m)!==sig(store)){Object.assign(store,m);migrate();persist();applyFixes();paint();trRemote();if(view==='notas')show('notas');else posApply()}
    if(r.data&&sig(m)===sig(r.data)){break}
    try{await ghFetch('notas.json','application/vnd.github+json','PUT',JSON.stringify(Object.assign({message:'notas '+new Date().toISOString(),content:b64u(JSON.stringify(Object.assign({v:1,app:GHDIR},m)))},r.sha?{sha:r.sha}:{})));break}
@@ -240,7 +253,7 @@ const scopeSel=(id,val)=>`<select id="${id}" data-val="${val}" aria-label="Ámbi
 const initSel=()=>document.querySelectorAll('#main select[data-val]').forEach(e=>e.value=e.dataset.val);
 /* diccionario */
 const bkey=l=>l.replace(/[0-9]+$/,'').normalize('NFC');
-const bonline=l=>`<a href="https://bailly.app/forme/${encodeURIComponent(bkey(l))}" target="_blank" rel="noopener noreferrer">Buscar en Bailly.app ↗</a>`;
+const bonline=l=>`<a href="https://bailly.app/forme/${encodeURIComponent(bkey(l))}" data-bx="1">Buscar en Bailly.app ↗</a>`;
 async function bentry(l){const k=bkey(l);let c='otros';for(const ch of k.toLowerCase().normalize('NFD'))if(ch>='α'&&ch<='ω'){c=(ch==='ς'?'σ':ch).charCodeAt(0).toString(16).padStart(4,'0');break}
  let B=null;if(CATALOG.bchunks.includes(c)){try{B=await getPack('b-'+c)}catch(e){return `<p class="mut">No se pudo cargar el diccionario. ${bonline(l)}</p>`}}
  if(!B||!Object.prototype.hasOwnProperty.call(B.index,k))return `<p class="mut">Sin entrada incluida para este lema. ${bonline(l)}</p>`;
@@ -370,7 +383,7 @@ M.innerHTML=`<div class="bar"><input id="f" placeholder="filtrar notas"><select 
  $('#exp').onclick=()=>download('notas-aristofanes-platon.json',JSON.stringify(store,null,1),'application/json');
  $('#imp').onchange=async e=>{try{const s=JSON.parse(await e.target.files[0].text());const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);if(!obj(s.lemma)||!obj(s.pass)||!obj(s.fix))throw 0;
    if(!confirm('Se añadirán las notas de la copia. Si una palabra ya tiene nota, prevalece la de la copia. ¿Continuar?'))return;
-   for(const k of['lemma','pass','fix','com','mk','pos','tr']){Object.assign(store[k],s[k]||{});for(const key in s[k]||{})stamp(k,key)}migrate();save();applyFixes();show('notas')}catch(x){alert('El archivo no es una copia válida.')}};
+   for(const k of['lemma','pass','fix','com','mk','pos','tr','trn']){Object.assign(store[k],s[k]||{});for(const key in s[k]||{})stamp(k,key)}migrate();save();applyFixes();show('notas')}catch(x){alert('El archivo no es una copia válida.')}};
 }
 };
 const linkify0=s=>esc(s).replace(/https?:\/\/[^\s<]+?(?=[.,;)]?(\s|$|&quot;|&lt;))/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
@@ -407,7 +420,7 @@ async function plGo(key){const ced=$('#ced');if(ced&&ced.isConnected)ced.dispatc
  const from=snapshot();await ensure([w]);const t=W[w].words.find(x=>x.r===ref);
  if(!t)return mkToast('No encuentro ese pasaje: '+META[w].abbr+' '+ref);
  remember(from);comKey=null;cur=w;page=pageOfIndex(W[w],t.i);await show('leer');
- const el=[...M.querySelectorAll('.v')].find(x=>x.dataset.ref===ref);if(el){el.scrollIntoView({block:'center'});curMark(el)}}
+ const el=[...M.querySelectorAll('.v')].find(x=>x.dataset.ref===ref);if(el){plCenter(el);curMark(el)}}
 function plPick(noSpace){return new Promise(res=>{
  const d=document.createElement('div');d.id='plp';
  d.innerHTML=`<div class="pc" role="dialog" aria-modal="true" aria-label="Enlazar pasaje"><b>Enlazar un pasaje</b><label>Obra<select id="plw">${workOpts()}</select></label><label>Pasaje (el número que ves al margen)<input id="plr" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="p. ej. 1.177"></label><div id="plh" class="mut"></div><div id="plq"></div><div class="bar"><button id="plok">Enlazar</button><button id="plno">Cancelar</button></div></div>`;
@@ -429,10 +442,10 @@ function plPick(noSpace){return new Promise(res=>{
  I.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok()}});I.focus()})}
 
 /* ventana de traducción */
-const TRK=KEY+'-tr';let trW=null,trT=0,trP={},trH=0,trPrev=0;
-try{trP=JSON.parse(localStorage.getItem(TRK+'p'))||{};trH=+localStorage.getItem(TRK+'h')||0}catch(e){}
+const TRK=KEY+'-tr';let trW=null,trT=0,trP={},trH=0,trPrev=0,trZ=1;
+try{trP=JSON.parse(localStorage.getItem(TRK+'p'))||{};trH=+localStorage.getItem(TRK+'h')||0;trZ=+localStorage.getItem(TRK+'z')||1}catch(e){}
 {const d=document.createElement('div');d.id='trp';d.setAttribute('role','region');d.setAttribute('aria-label','Traducción');
- d.innerHTML='<div id="trh"><span id="trg" aria-hidden="true"></span><span id="trw" class="mut"></span><button id="trbig" aria-label="Ampliar o reducir la ventana" title="Ampliar o reducir">⤢</button><button id="trx" aria-label="Cerrar la traducción" title="Cerrar">✕</button></div><textarea id="trt" lang="es" aria-label="Traducción" placeholder="Escribe aquí la traducción…"></textarea>';
+ d.innerHTML='<div id="trh"><span id="trg" aria-hidden="true"></span><span id="trw" class="mut"></span><button id="trzm" aria-label="Disminuir la letra de la traducción" title="Disminuir la letra de la traducción">A−</button><button id="trzp" aria-label="Aumentar la letra de la traducción" title="Aumentar la letra de la traducción">A+</button><button id="trmk" aria-label="Insertar marca del pasaje que ves arriba" title="Insertar marca § del pasaje que ves arriba">§</button><button id="trdn" aria-label="Ir en la traducción al pasaje que ves arriba" title="Ir en la traducción al pasaje que ves arriba">↧</button><button id="trup" aria-label="Ir al pasaje griego de la marca" title="Ir al pasaje griego de la marca donde estás">↥</button><button id="trnm" aria-label="Notas sobre palabras de la traducción" title="Notas: pulsa una palabra de la traducción para anotarla">✎</button><button id="trbig" aria-label="Ampliar o reducir la ventana" title="Ampliar o reducir">⤢</button><button id="trx" aria-label="Cerrar la traducción" title="Cerrar">✕</button></div><textarea id="trt" lang="es" aria-label="Traducción" placeholder="Escribe o pega aquí la traducción. Con «§172a» marcas el comienzo de un pasaje; manteniendo pulsado el número de un verso del griego se abre aquí su marca."></textarea><div id="trn" hidden></div><div id="trnb" hidden><div class="hd"><b id="trnq"></b><span class="sp"></span><button id="trnd">Borrar</button><button id="trnc">Cerrar</button></div><textarea id="trnt" lang="es" aria-label="Nota sobre la palabra" placeholder="Nota sobre esta palabra…"></textarea></div>';
  document.body.appendChild(d)}
 const trTa=()=>$('#trt'),trOpened=()=>document.body.classList.contains('trop');
 const trLim=()=>Math.max(140,innerHeight-document.querySelector('header').getBoundingClientRect().bottom-40);
@@ -440,16 +453,44 @@ function trSetH(px,keep){px=Math.max(110,Math.min(trLim(),px));trH=px;document.d
 function trSavePos(){if(!trW)return;const t=trTa();trP[trW]={st:t.scrollTop,s:t.selectionStart,e:t.selectionEnd};try{localStorage.setItem(TRK+'p',JSON.stringify(trP))}catch(e){}}
 function trFlush(){clearTimeout(trT);trT=0;if(!trW)return;const v=trTa().value,o=store.tr[trW];if((o?o.text:'')===v)return;if(v.trim())store.tr[trW]={text:v};else delete store.tr[trW];stamp('tr',trW);save()}
 function trRestore(){const p=trP[trW],t=trTa();requestAnimationFrame(()=>{if(!p){t.scrollTop=0;return}try{t.setSelectionRange(p.s||0,p.e||0)}catch(e){}t.scrollTop=p.st||0})}
-function trLoad(w){if(trW){trFlush();trSavePos()}trW=w;trTa().value=(store.tr[w]||{}).text||'';$('#trw').textContent='Traducción · '+(META[w]?META[w].title:'');trRestore()}
+function trLoad(w){if(trW){trFlush();trSavePos()}trW=w;trTa().value=(store.tr[w]||{}).text||'';trRestore();if(trnOn){trnClose();trnRender();$('#trn').scrollTop=0}}
 function trOpen(){trSetH(trH||Math.round(innerHeight*.5),true);document.body.classList.add('trop');trLoad(META[cur]?cur:ORDER[0])}
-function trClose(){trFlush();trSavePos();document.body.classList.remove('trop');trW=null}
+function trClose(){trNotes(false);trFlush();trSavePos();document.body.classList.remove('trop');trW=null}
 function trToggle(){trOpened()?trClose():trOpen()}
-function trRemote(){if(!trOpened()||!trW||trT||document.activeElement===trTa())return;const v=(store.tr[trW]||{}).text||'',t=trTa();if(v!==t.value){const st=t.scrollTop;t.value=v;t.scrollTop=st}}
+function trRemote(){if(!trOpened()||!trW||trT||document.activeElement===trTa())return;const v=(store.tr[trW]||{}).text||'',t=trTa();if(v!==t.value){const st=t.scrollTop;t.value=v;t.scrollTop=st}if(trnOn&&!trnCur)trnRender()}
+
+const trMarks=txt=>{const m=[];txt.replace(/§([^\s§]+)/g,(x,r,i)=>{m.push({r,i,len:x.length});return x});return m};
+function trYs(t,idxs){const d=document.createElement('div'),cs=getComputedStyle(t);for(const p of['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','paddingTop','paddingBottom','paddingLeft','paddingRight','tabSize'])d.style[p]=cs[p];
+ d.style.cssText+=';position:absolute;visibility:hidden;white-space:pre-wrap;overflow-wrap:break-word;word-wrap:break-word;top:0;left:-9999px;box-sizing:border-box;width:'+t.clientWidth+'px';
+ const v=t.value,sp=[];let a=0;for(const i of idxs){d.appendChild(document.createTextNode(v.slice(a,i)));const s=document.createElement('span');s.textContent='​';d.appendChild(s);sp.push(s);a=i}
+ document.body.appendChild(d);const ys=sp.map(s=>s.offsetTop);d.remove();return ys}
+function trShow(m){const t=trTa();requestAnimationFrame(()=>requestAnimationFrame(()=>{const y=trYs(t,[m.i])[0];try{t.setSelectionRange(m.i,m.i+m.len)}catch(e){}t.scrollTop=Math.max(0,y-24);trSavePos();if(matchMedia('(pointer:fine)').matches)t.focus({preventScroll:true})}))}
+function trGoto(ref,w){w=w||cur;if(!META[w]||!ref)return;if(!trOpened())trOpen();else if(trW!==w)trLoad(w);
+ trNotes(false);const marks=trMarks(trTa().value);if(!marks.length)return mkToast('Esta traducción aún no tiene marcas. Con el botón § insertas la del pasaje que ves arriba.');
+ let m=marks.find(x=>x.r===ref),near=false;
+ if(!m){const ord=new Map();for(const x of W[w].words)if(!ord.has(x.r))ord.set(x.r,ord.size);const tg=ord.get(ref);near=true;
+  if(tg!==undefined){let b=null,n=null;for(const x of marks){const o=ord.get(x.r);if(o===undefined)continue;if(o<=tg){if(!b||o>ord.get(b.r))b=x}else if(!n||o<ord.get(n.r))n=x}m=b||n}
+  if(!m)return mkToast('Las marcas de esta traducción no coinciden con los pasajes de la obra.')}
+ trShow(m);if(near)mkToast('Sin marca en '+ref+': voy a la más cercana, §'+m.r)}
+function trDown(){if(view!=='leer')return mkToast('Abre antes un texto griego.');const r=firstRef();if(!r)return;trGoto(r)}
+function trMark(){const w=trW;if(!w||cur!==w||view!=='leer')return mkToast('Abre antes el texto griego de esta obra.');const ref=firstRef();if(!ref)return;if(/\s/.test(ref))return mkToast('Este pasaje lleva espacios y no puede marcarse.');
+ const t=trTa(),s=t.selectionStart,e=t.selectionEnd,tag='§'+ref+' ';t.setRangeText(tag,s,e,'end');t.dispatchEvent(new Event('input'));if(matchMedia('(pointer:fine)').matches)t.focus({preventScroll:true});mkToast('Marca §'+ref+' insertada')}
+function trUp(){const w=trW;if(!w)return;const t=trTa(),marks=trMarks(t.value);if(!marks.length)return mkToast('No hay marcas en esta traducción.');
+ let m;if(document.activeElement===t){const c=t.selectionStart;m=[...marks].reverse().find(x=>x.i<=c)||marks[0]}
+ else{const ys=trYs(t,marks.map(x=>x.i));let k=-1;for(let j=0;j<ys.length;j++)if(ys[j]<=t.scrollTop+8)k=j;m=marks[Math.max(0,k)]}
+ plGo(w+':'+m.r)}
+function plCenter(el){if(!trOpened()){el.scrollIntoView({block:'center'});return}const hb=document.querySelector('header').getBoundingClientRect().bottom,free=innerHeight-trH-hb;window.scrollBy(0,el.getBoundingClientRect().top-(hb+free*.3))}
 {const t=trTa(),hd=$('#trh');let dr=false,sc=0;
  t.addEventListener('input',()=>{clearTimeout(trT);trT=setTimeout(trFlush,600)});
  t.addEventListener('blur',()=>{trFlush();trSavePos()});
  t.addEventListener('scroll',()=>{clearTimeout(sc);sc=setTimeout(trSavePos,250)},{passive:true});
- $('#trx').onclick=trClose;
+ $('#trx').onclick=trClose;$('#trmk').onclick=trMark;$('#trdn').onclick=trDown;$('#trup').onclick=trUp;
+ let lp=0,lpf=false,lx=0,ly=0;const vref=e=>{const s=e.target.closest&&e.target.closest('.ref');const v=s&&s.closest('.v');return v&&v.dataset.ref};
+ document.addEventListener('pointerdown',e=>{const r=vref(e);clearTimeout(lp);if(!r)return;lpf=false;lx=e.clientX;ly=e.clientY;lp=setTimeout(()=>{lpf=true;trGoto(r)},550)},true);
+ document.addEventListener('pointermove',e=>{if(lp&&Math.hypot(e.clientX-lx,e.clientY-ly)>8){clearTimeout(lp);lp=0}},true);
+ for(const ev of['pointerup','pointercancel'])document.addEventListener(ev,()=>{clearTimeout(lp);lp=0},true);
+ document.addEventListener('click',e=>{if(lpf){lpf=false;e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener('contextmenu',e=>{const r=vref(e);if(r){e.preventDefault();trGoto(r)}});
  $('#trbig').onclick=()=>{if(trH>=trLim()-6){trSetH(trPrev||Math.round(innerHeight*.5))}else{trPrev=trH;trSetH(trLim())}};
  hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;dr=true;hd.setPointerCapture(e.pointerId);e.preventDefault()});
  hd.addEventListener('pointermove',e=>{if(dr)trSetH(innerHeight-e.clientY+16,true)});
@@ -458,6 +499,55 @@ function trRemote(){if(!trOpened()||!trW||trT||document.activeElement===trTa())r
  addEventListener('pagehide',()=>{trFlush();trSavePos()});
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){trFlush();trSavePos()}});
  new MutationObserver(()=>{if(trOpened()&&view==='leer'&&META[cur]&&cur!==trW)trLoad(cur)}).observe(M,{childList:true})}
+
+function trZoom(d){const old=trZ;trZ=Math.min(2.2,Math.max(.7,Math.round((trZ+d*.1)*10)/10));if(trZ===old)return trZset();
+ const sc=trnOn?$('#trn'):trTa(),r=sc.scrollTop/(sc.scrollHeight||1);document.documentElement.style.setProperty('--trz',trZ);try{localStorage.setItem(TRK+'z',trZ)}catch(e){}trZset();requestAnimationFrame(()=>{sc.scrollTop=r*sc.scrollHeight})}
+function trZset(){$('#trzm').disabled=trZ<=.7;$('#trzp').disabled=trZ>=2.2}
+document.documentElement.style.setProperty('--trz',trZ);trZset();
+$('#trzm').onclick=()=>trZoom(-1);$('#trzp').onclick=()=>trZoom(1);
+/* notas sobre palabras de la traducción */
+let trnOn=false,trnCur=null,trnT=0;
+const WCH=/[\p{L}\p{M}\p{N}'’]/u;
+function trLoc(n,txt){const q=n.q||'';if(!q)return -1;const isW=c=>!!c&&WCH.test(c),pre=n.pre||'',post=n.post||'';let best=-1,bs=-Infinity,k=-1;
+ while((k=txt.indexOf(q,k+1))>=0){if(isW(txt[k-1])||isW(txt[k+q.length]))continue;
+  const a=txt.slice(Math.max(0,k-pre.length),k),b=txt.substr(k+q.length,post.length);let x=0;while(x<a.length&&x<pre.length&&a[a.length-1-x]===pre[pre.length-1-x])x++;let y=0;while(y<b.length&&y<post.length&&b[y]===post[y])y++;
+  const sc=(x+y)*100000-Math.abs(k-(n.i||0));if(sc>bs){bs=sc;best=k}}
+ return best}
+function trnRender(){const box=$('#trn'),txt=trTa().value,R=[],orf=[];
+ for(const [id,n] of Object.entries(store.trn)){if(!n||n.w!==trW||(trnCur&&trnCur.id===id))continue;const s=trLoc(n,txt);if(s<0)orf.push([id,n]);else R.push({s,e:s+n.q.length,id})}
+ if(trnCur){const n=trnCur.id?store.trn[trnCur.id]:trnCur,s=trnCur.id?trLoc(n,txt):trnCur.i;if(s>=0)R.push({s,e:s+n.q.length,id:trnCur.id||'',pend:!trnCur.id})}
+ R.sort((a,b)=>a.s-b.s);let h='',p=0;for(const r of R){if(r.s<p)continue;h+=esc(txt.slice(p,r.s))+`<mark class="tn${r.pend?' pend':''}" data-n="${esc(r.id)}">${esc(txt.slice(r.s,r.e))}</mark>`;p=r.e}
+ h+=esc(txt.slice(p));
+ if(!txt.trim())h='<span class="mut">Aún no hay traducción de esta obra. Pulsa ✎ para salir de las notas y escribirla.</span>';
+ if(orf.length)h+='<div class="orf"><b>Notas sin localizar (la palabra ya no está en el texto)</b>'+orf.map(([id,n])=>`<div data-orf="${esc(id)}">«${esc(n.q)}» · ${esc(String(n.text||'').slice(0,70))}</div>`).join('')+'</div>';
+ box.innerHTML=h}
+function trnPoint(e){let rg=null;if(document.caretRangeFromPoint)rg=document.caretRangeFromPoint(e.clientX,e.clientY);else if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(e.clientX,e.clientY);if(p){rg=document.createRange();rg.setStart(p.offsetNode,p.offset)}}
+ const box=$('#trn');if(!rg||!box.contains(rg.startContainer))return null;const r=document.createRange();r.setStart(box,0);r.setEnd(rg.startContainer,rg.startOffset);const idx=r.toString().length,txt=trTa().value;
+ let s=idx,t=idx;while(s>0&&WCH.test(txt[s-1]))s--;while(t<txt.length&&WCH.test(txt[t]))t++;if(s===t)return null;
+ return{q:txt.slice(s,t),i:s,pre:txt.slice(Math.max(0,s-16),s),post:txt.slice(t,t+16)}}
+function trnOpen(o){trnClose();let n=null;if(o.id){n=store.trn[o.id];if(!n)return;trnCur={id:o.id}}else trnCur={id:'',q:o.q,i:o.i,pre:o.pre,post:o.post};
+ $('#trnq').textContent='«'+(n?n.q:o.q)+'»';$('#trnt').value=n?n.text:'';$('#trnb').hidden=false;$('#trn').classList.add('ed');trnRender();
+ requestAnimationFrame(()=>{const b=$('#trn'),m=b.querySelector('mark[data-n="'+(trnCur&&trnCur.id||'')+'"]');if(!m)return;const mr=m.getBoundingClientRect(),br=b.getBoundingClientRect(),rt=mr.top-br.top,eh=$('#trnb').offsetHeight;if(rt<0||rt+mr.height>b.clientHeight-eh-10)b.scrollTop+=rt-30;
+  if(matchMedia('(pointer:fine)').matches)$('#trnt').focus({preventScroll:true})})}
+function trnSave(){clearTimeout(trnT);trnT=0;if(!trnCur)return;const v=$('#trnt').value;
+ if(!trnCur.id){if(!v.trim())return;const id=trW+':'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);store.trn[id]={w:trW,q:trnCur.q,pre:trnCur.pre,post:trnCur.post,i:trnCur.i,text:v};trnCur={id};stamp('trn',id);save();trnRender()}
+ else{const n=store.trn[trnCur.id];if(n&&n.text!==v){n.text=v;stamp('trn',trnCur.id);save()}}}
+function trnClose(){if(!trnCur)return;trnSave();if(trnCur&&trnCur.id){const n=store.trn[trnCur.id];if(n&&!String(n.text).trim()){delete store.trn[trnCur.id];stamp('trn',trnCur.id);save()}}
+ trnCur=null;$('#trnb').hidden=true;$('#trn').classList.remove('ed');if(trnOn)trnRender()}
+function trnDel(){if(!trnCur)return;if(trnCur.id){const n=store.trn[trnCur.id];if(n&&String(n.text).trim()&&!confirm('¿Borrar la nota sobre «'+n.q+'»?'))return;delete store.trn[trnCur.id];stamp('trn',trnCur.id);save()}
+ trnCur=null;clearTimeout(trnT);$('#trnb').hidden=true;$('#trn').classList.remove('ed');trnRender()}
+function trNotes(on){if(on===trnOn)return;const t=trTa(),b=$('#trn');
+ if(on){if(!trW)return;trFlush();const st=t.scrollTop;trnOn=true;document.body.classList.add('trnm');b.hidden=false;trnRender();b.scrollTop=st}
+ else{trnClose();const st=b.scrollTop;trnOn=false;document.body.classList.remove('trnm');b.hidden=true;t.scrollTop=st}}
+{$('#trnm').onclick=()=>trNotes(!trnOn);$('#trnc').onclick=trnClose;$('#trnd').onclick=trnDel;
+ $('#trnt').addEventListener('input',()=>{clearTimeout(trnT);trnT=setTimeout(trnSave,500)});
+ $('#trn').addEventListener('click',e=>{const o=e.target.closest('[data-orf]');if(o)return trnOpen({id:o.dataset.orf});const m=e.target.closest('mark.tn');if(m){if(m.dataset.n)trnOpen({id:m.dataset.n});return}const c=trnPoint(e);if(c)trnOpen(c)})}
+
+function bxClose(){const d=$('#bxo');if(d){d.remove();document.removeEventListener('keydown',bxKey,true)}}
+function bxKey(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();bxClose()}}
+function bxOpen(u){bxClose();const d=document.createElement('div');d.id='bxo';
+ d.innerHTML=`<div class="bxc" role="dialog" aria-modal="true" aria-label="Bailly.app"><div class="bxh"><b>Bailly.app</b><span class="sp"></span><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Abrir en el navegador ↗</a><button id="bxx" aria-label="Cerrar">✕</button></div><iframe src="${esc(u)}" title="Bailly.app" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe><p class="mut">Si la página sale en blanco, el sitio no permite mostrarse dentro de la app: usa «Abrir en el navegador».</p></div>`;
+ document.body.appendChild(d);$('#bxx').onclick=bxClose;d.addEventListener('mousedown',e=>{if(e.target===d)bxClose()});document.addEventListener('keydown',bxKey,true)}
 /* panel */
 
 let curV=null,curT=0,curOff=null;const CUREV=['pointerdown','touchstart','wheel','keydown','scroll'];
@@ -596,11 +686,13 @@ async function ntExport(f,fm){if(!f.length)return alert('No hay notas con ese fi
 function openWord(t){const anchor=M.querySelector(`.w[data-k="${t.w}:${t.id}"]`),was=anchor&&anchor.getBoundingClientRect().top;sel=t;const key=t.w+':'+t.id,S=$('#side');
  S.innerHTML=`<div style="float:right"><button data-act="close" aria-label="Cerrar">✕</button></div><h2 class="txt">${esc(t.f)}</h2><div class="mut">${esc(cite(t))}${t.s?' · '+esc(t.s):''}</div>`
  +comBtn(t)
- +t.a.map(a=>`<div class="box"><span class="txt"><b>${esc(a[0])}</b></span><br>${esc(morph(a[1]))}<br><button data-act="bailly" data-lem="${esc(a[0])}">Bailly</button><div class="bailly"></div>${lemmaStats(a[0])}</div>`+noteBox('lemma',a[0],'Nota del lema '+esc(a[0]))).join('')
+ +t.a.map(a=>`<div class="box"><span class="txt"><b>${esc(a[0])}</b></span><br>${esc(morph(a[1]))}<div class="bailly" data-lem="${esc(a[0])}"><p class="mut">Cargando el diccionario…</p></div>${lemmaStats(a[0])}</div>`+noteBox('lemma',a[0],'Nota del lema '+esc(a[0]))).join('')
  +noteBox('pass',key,'Nota de este pasaje')
  +`<div class="box"><p class="mut">${store.fix[key]?'Análisis corregido por ti (las cifras usan el original). <button data-act="unfix">Restaurar original</button>':t.auto?'Análisis automático, sin revisar.':'Análisis con anotación manual en GLAUx.'}</p></div>`;
- S.classList.remove('wide');S.classList.add('open');S.scrollTop=0;document.body.classList.add('panel');paint();if(anchor)window.scrollBy(0,anchor.getBoundingClientRect().top-was)}
-document.addEventListener('click',async e=>{const el=e.target.closest('[data-pl],[data-bl],[data-mk],[data-mkgo],[data-mkdel],[data-com],[data-view],[data-k],[data-go],[data-lemma],[data-act],[data-page]');if(!el)return;
+ if(matchMedia('(min-width:701px)').matches)S.classList.add('wide');else S.classList.remove('wide');S.classList.add('open');S.scrollTop=0;document.body.classList.add('panel');paint();if(anchor)window.scrollBy(0,anchor.getBoundingClientRect().top-was);
+ S.querySelectorAll('.bailly[data-lem]').forEach(d=>bentry(d.dataset.lem).then(x=>{if(d.isConnected)d.innerHTML=x}))}
+document.addEventListener('click',async e=>{const el=e.target.closest('[data-bx],[data-pl],[data-bl],[data-mk],[data-mkgo],[data-mkdel],[data-com],[data-view],[data-k],[data-go],[data-lemma],[data-act],[data-page]');if(!el)return;
+ if(el.dataset.bx){e.preventDefault();return bxOpen(el.href)}
  if(el.dataset.pl)return plGo(el.dataset.pl);
  if(el.dataset.bl)return openBl(el.dataset.bl,el);
  if(el.dataset.com)return openCom(el.dataset.com);

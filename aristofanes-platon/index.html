@@ -73,7 +73,15 @@ td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertic
 a,.lnk{color:var(--acc);cursor:pointer}
 h3{margin:22px 0 8px}
 @font-face{font-family:"NAU incrustada";font-weight:400;font-display:swap;src:url(fuentes/newathu5_8.ttf) format("truetype")}
-@font-face{font-family:"NAU incrustada";font-weight:700;font-display:swap;src:url(fuentes/newathuBold5_8.ttf) format("truetype")}</style>
+@font-face{font-family:"NAU incrustada";font-weight:700;font-display:swap;src:url(fuentes/newathuBold5_8.ttf) format("truetype")}
+a.pl{color:#12808f;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}a.pl:hover{background:rgba(18,128,143,.12)}
+.bl{position:absolute !important;right:1.25em;top:.62em;display:block !important;width:.8em !important;min-width:0 !important;height:.8em !important;min-height:0 !important;padding:0 !important;margin:0 !important;border:0 !important;border-radius:50% !important;background:#12808f !important;cursor:pointer}.bl:hover{outline:2px solid var(--line)}
+#plp{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:flex;align-items:center;justify-content:center;padding:12px}
+#plp .pc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;max-width:30em;width:100%;max-height:92vh;overflow:auto;display:grid;gap:10px}
+#plp label{display:grid;gap:4px;font-size:.9rem}#plp select,#plp input{font:inherit;padding:8px;max-width:100%}
+#plp #plq{display:flex;flex-wrap:wrap;gap:6px}#plp #plh{font-size:.85rem;min-height:1.2em}#plp .er{color:#b3261e}
+#cbl h3{margin:1.2em 0 .4em}
+</style>
 <style>.v{position:relative;padding-right:1.5em}.cm{position:absolute !important;right:.2em;top:.62em;display:block !important;width:.8em !important;min-width:0 !important;height:.8em !important;min-height:0 !important;padding:0 !important;margin:0 !important;border:0 !important;border-radius:50% !important;background:#f28c28 !important;cursor:pointer}.cm:hover{outline:2px solid var(--line)}
 .v.verse{grid-template-columns:minmax(0,1fr) 4.4em !important}.ref{white-space:nowrap}
 #ced{min-height:11em;border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--card);line-height:1.7;outline:none;max-width:44em}
@@ -94,7 +102,7 @@ nav button[data-view] svg{width:1.25em;height:1.25em;vertical-align:-.25em;fill:
 <body>
 <header><div id="zoom"><button data-zoom="-1" aria-label="Disminuir la letra">A−</button><button data-zoom="1" aria-label="Aumentar la letra">A+</button></div><nav id="nav"></nav><div id="htit" lang="grc" hidden></div><div id="back" hidden></div></header>
 <main id="main"></main>
-<footer><details><summary class="lnk">Fuentes, licencias y avisos · versión 36</summary><p>Las búsquedas ignoran acentos y espíritus salvo que marques la casilla; un asterisco final busca por comienzo de palabra. «Discutida» marca las obras de Platón de autenticidad dudosa o rechazada; es una clasificación orientativa.</p><h3>Fiabilidad</h3><p>Lemas y análisis proceden de GLAUx y son en su mayoría automáticos; en el panel se indica. El texto no tiene aparato crítico: coteja una edición crítica antes de citar. La numeración de versos es la de GLAUx y puede diferir de la de otras ediciones.</p><p>La división en discursos de <i>El banquete</i> es una ayuda aproximada añadida a la aplicación; GLAUx solo marca como hablantes al narrador y a su interlocutor (lo mismo ocurre en otros diálogos narrados).</p>
+<footer><details><summary class="lnk">Fuentes, licencias y avisos · versión 37</summary><p>Las búsquedas ignoran acentos y espíritus salvo que marques la casilla; un asterisco final busca por comienzo de palabra. «Discutida» marca las obras de Platón de autenticidad dudosa o rechazada; es una clasificación orientativa.</p><h3>Fiabilidad</h3><p>Lemas y análisis proceden de GLAUx y son en su mayoría automáticos; en el panel se indica. El texto no tiene aparato crítico: coteja una edición crítica antes de citar. La numeración de versos es la de GLAUx y puede diferir de la de otras ediciones.</p><p>La división en discursos de <i>El banquete</i> es una ayuda aproximada añadida a la aplicación; GLAUx solo marca como hablantes al narrador y a su interlocutor (lo mismo ocurre en otros diálogos narrados).</p>
 <h3>Fuentes y licencia</h3><p>Diccionario: A. Bailly, <i>Dictionnaire grec-français</i>, edición Bailly 2020 Hugo Chávez, versión StarDict 4.8. © Gérard Gréco, André Charbonnet, Mark De Wilde y Bernard Maréchal. Licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>: sin uso comercial ni modificaciones. Se incluyen, con su texto íntegro, solo las entradas correspondientes a los lemas de estas obras. <a href="http://gerardgreco.free.fr/spip.php?article24" target="_blank" rel="noopener">Proyecto original</a>. Esta licencia es distinta de la de los textos.</p><p>Tipografía New Athena Unicode 5.008, de la Society for Classical Studies, bajo SIL Open Font License.</p><p>Datos: <a href="https://github.com/alekkeersmaekers/glaux" target="_blank" rel="noopener">GLAUx</a> (A. Keersmaekers, 2021), con textos de la Perseus Digital Library (Aristófanes, Platón y Tucídides; <i>Definiciones</i>, de First1KGreek). Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Modificaciones: normalización a NFC, reunión de palabras divididas y supresión de elementos sintácticos artificiales.</p></details></footer>
 <div id="status" role="status"></div>
 <aside id="side" aria-label="Palabra"></aside>
@@ -109,7 +117,7 @@ const exact=s=>s.normalize('NFC').toLowerCase();
 const KEY='nubes-banquete-v1';
 let store={lemma:{},pass:{},fix:{},com:{},mk:{},pos:{},hidden:[],ts:{}},saveOk=true;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s)}catch(e){saveOk=false}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));saveOk=true}catch(e){saveOk=false;alert('Este navegador no permite guardar. Exporta las notas antes de cerrar.')}}
+function persist(){blIdx=null;try{localStorage.setItem(KEY,JSON.stringify(store));saveOk=true}catch(e){saveOk=false;alert('Este navegador no permite guardar. Exporta las notas antes de cerrar.')}}
 function save(){persist();if(cfg&&sig(store)!==lastSig)syncSoon()}
 const SYNCK=['lemma','pass','fix','com','mk','pos'],stamp=(k,key)=>{store.ts[k+'|'+key]=Date.now()};
 const CATS=['léxico','métrica','realia','otra'];
@@ -259,8 +267,9 @@ async function renderRead(){const key=cur;M.innerHTML='<p class="mut">Cargando�
 <div class="bar mut">Resaltar notas: ${CATS.map(c=>`<label><input type="checkbox" data-cat="${c}" ${store.hidden.includes(c)?'':'checked'}> ${c}</label>`).join(' ')}</div>${pager}<div class="txt">`;
  let ref=null,spk=null,buf='';const shown=new Set();
  const mkd=r=>!!store.mk[key+':'+r],mka=r=>{const o=store.mk[key+':'+r];return ` data-mk="${esc(key+':'+r)}"${o&&o.note?` title="${esc(o.note)}"`:''}`};
+ const bli=r=>{const tk=key+':'+r;return blGet(tk).length?`<button class="bl" data-bl="${esc(tk)}" title="Enlazado desde otras notas" aria-label="Enlazado desde otras notas"></button>`:''};
  const cmi=r=>store.com[key+':'+r]?`<button class="cm" data-com="${esc(key+':'+r)}" title="Comentario" aria-label="Comentario"></button>`:'';
- const flush=()=>{if(ref!==null){if(verse){const num=/^\d+$/.test(ref)&&+ref%5===0&&!shown.has(ref);if(num)shown.add(ref);h+=`<div class="v verse" data-ref="${esc(ref)}"><div>${buf}</div><span class="ref${mkd(ref)?' mk':''}"${mka(ref)} data-l="${num?esc(ref):''}" data-s="${esc(ref)}"><i class="n">${mkd(ref)?esc(ref):num?esc(ref):''}</i>${cmi(ref)}</span></div>`}else h+=`<div class="v" data-ref="${esc(ref)}"><span class="ref${mkd(ref)?' mk':''}"${mka(ref)} data-l="${esc(ref)}" data-s="${esc(ref)}"><i class="n">${mkd(ref)?esc(ref):esc(ref)}</i>${cmi(ref)}</span><div>${buf}</div></div>`}buf=''};
+ const flush=()=>{if(ref!==null){if(verse){const num=/^\d+$/.test(ref)&&+ref%5===0&&!shown.has(ref);if(num)shown.add(ref);h+=`<div class="v verse" data-ref="${esc(ref)}"><div>${buf}</div><span class="ref${mkd(ref)?' mk':''}"${mka(ref)} data-l="${num?esc(ref):''}" data-s="${esc(ref)}"><i class="n">${mkd(ref)?esc(ref):num?esc(ref):''}</i>${cmi(ref)}${bli(ref)}</span></div>`}else h+=`<div class="v" data-ref="${esc(ref)}"><span class="ref${mkd(ref)?' mk':''}"${mka(ref)} data-l="${esc(ref)}" data-s="${esc(ref)}"><i class="n">${mkd(ref)?esc(ref):esc(ref)}</i>${cmi(ref)}${bli(ref)}</span><div>${buf}</div></div>`}buf=''};
  for(const t of toks){if(t.a&&(t.r!==ref||t.s!==spk)){const newS=t.s!==spk;flush();if(newS&&t.s)h+=`<div class="spk${verse?' vs':''}">${esc(t.s)}</div>`;ref=t.r;spk=t.s}
   if(t.q===1)buf+=' "';else if(t.a)buf+=`${d.list[t.i-1]&&d.list[t.i-1].q===1?'':' '}<span class="${noted(t)}" data-k="${t.w}:${t.id}">${esc(t.f)}</span>`;else buf+=(t.f==='—'?' ':'')+esc(t.f)}
  flush();M.innerHTML=h+'</div>'+pager;$('#work').value=key;
@@ -354,7 +363,60 @@ M.innerHTML=`<div class="bar"><input id="f" placeholder="filtrar notas"><select 
    for(const k of['lemma','pass','fix','com','mk','pos']){Object.assign(store[k],s[k]||{});for(const key in s[k]||{})stamp(k,key)}migrate();save();applyFixes();show('notas')}catch(x){alert('El archivo no es una copia válida.')}};
 }
 };
-const linkify=s=>esc(s).replace(/https?:\/\/[^\s<]+?(?=[.,;)]?(\s|$|&quot;|&lt;))/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
+const linkify0=s=>esc(s).replace(/https?:\/\/[^\s<]+?(?=[.,;)]?(\s|$|&quot;|&lt;))/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
+
+/* enlaces entre pasajes */
+var blIdx=null;
+const plAb=s=>s.toLowerCase().replace(/\s+/g,' ').replace(/\.$/,'').trim();
+let ABB=null;
+function plResolve(x){x=String(x).trim().replace(/\s+/g,' ');const m=/^(.+?) (\S+)$/.exec(x);if(!m)return null;if(!ABB){ABB={};for(const k of ORDER)ABB[plAb(META[k].abbr)]=k}const w=ABB[plAb(m[1])];return w?w+':'+m[2]:null}
+const linkify=(s,flat)=>linkify0(s).replace(/\[\[([^\]\n]{3,60})\]\]/g,(m,x)=>{const k=plResolve(x.replace(/&amp;/g,'&'));return k?(flat?x:`<a class="pl" data-pl="${k}" role="link" tabindex="0">${x}</a>`):m});
+function plParse(s){const o=[];String(s||'').replace(/\[\[([^\]\n]{3,60})\]\]/g,(m,x)=>{const k=plResolve(x);if(k)o.push(k);return m});return o}
+function blBuild(){const m={},seen=new Set(),add=(t,o)=>{const id=o.kind+'|'+o.key+'|'+t;if(seen.has(id))return;seen.add(id);(m[t]=m[t]||[]).push(o)};
+ for(const k in store.com){String((store.com[k]||{}).text||'').replace(/data-pl="([^"]+)"/g,(x,t)=>{if(t!==k)add(t,{kind:'com',key:k});return x})}
+ for(const k in store.pass)for(const t of plParse((store.pass[k]||{}).text))add(t,{kind:'pass',key:k});
+ for(const k in store.lemma){const n=store.lemma[k]||{};for(const t of plParse(n.text))add(t,{kind:'lemma',key:k,at:n.at})}
+ return m}
+const blGet=tk=>(blIdx||(blIdx=blBuild()))[tk]||[];
+const blW=o=>(o.kind==='lemma'?(o.at||''):o.key).split(':')[0];
+async function blHtml(tk){const L=blGet(tk);if(!L.length)return '';await ensure([...new Set(L.map(blW).filter(w=>META[w]))]);
+ const sn=s=>{s=plain(s).replace(/\[\[|\]\]/g,'');return s.length>90?s.slice(0,90)+'…':s};
+ return L.map(o=>{let h='';
+  if(o.kind==='com'){const[w,ref]=mkSplit(o.key);h=META[w]?`<span class="lnk" data-com="${esc(o.key)}">Comentario · ${esc(META[w].abbr+' '+ref)}</span>`:'Comentario';h+=` <span class="mut">${esc(sn((store.com[o.key]||{}).text))}</span>`}
+  else{const id=o.kind==='lemma'?o.at:o.key,t=id&&byId[id],tx=((store[o.kind][o.key])||{}).text||'';
+   const nom=o.kind==='lemma'?'Nota de lema «'+o.key+'»':'Nota de pasaje';
+   h=t?`<span class="lnk" data-go="${esc(id)}">${esc(nom)} · ${esc(cite(t))}</span>`:esc(nom);h+=` <span class="mut">${esc(sn(tx))}</span>`}
+  return `<div class="box">${h}</div>`}).join('')}
+async function openBl(tk,from){const anchor=from&&from.closest('.v'),was=anchor&&anchor.getBoundingClientRect().top;const [w,ref]=mkSplit(tk);
+ const body=await blHtml(tk),S=$('#side');sel=null;paint();
+ S.innerHTML=`<div style="float:right"><button data-act="close" aria-label="Cerrar">✕</button></div><h2>Enlazado desde</h2><div class="mut">${esc((META[w]?META[w].abbr:w)+' '+ref)}</div>${body}`;
+ S.classList.remove('wide');S.classList.add('open');S.scrollTop=0;document.body.classList.add('panel');paint();
+ if(anchor&&anchor.isConnected)window.scrollBy(0,anchor.getBoundingClientRect().top-was)}
+async function plGo(key){const ced=$('#ced');if(ced&&ced.isConnected)ced.dispatchEvent(new Event('input'));
+ const[w,ref]=mkSplit(key);if(!META[w])return mkToast('No encuentro esa obra');
+ const from=snapshot();await ensure([w]);const t=W[w].words.find(x=>x.r===ref);
+ if(!t)return mkToast('No encuentro ese pasaje: '+META[w].abbr+' '+ref);
+ remember(from);comKey=null;cur=w;page=pageOfIndex(W[w],t.i);await show('leer');
+ const el=[...M.querySelectorAll('.v')].find(x=>x.dataset.ref===ref);if(el){el.scrollIntoView({block:'center'});curMark(el)}}
+function plPick(noSpace){return new Promise(res=>{
+ const d=document.createElement('div');d.id='plp';
+ d.innerHTML=`<div class="pc" role="dialog" aria-modal="true" aria-label="Enlazar pasaje"><b>Enlazar un pasaje</b><label>Obra<select id="plw">${workOpts()}</select></label><label>Pasaje (el número que ves al margen)<input id="plr" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="p. ej. 1.177"></label><div id="plh" class="mut"></div><div id="plq"></div><div class="bar"><button id="plok">Enlazar</button><button id="plno">Cancelar</button></div></div>`;
+ document.body.appendChild(d);
+ const S=$('#plw'),I=$('#plr'),H=$('#plh'),Q=$('#plq');
+ const lp=store.pos&&store.pos.last,w0=(lp&&META[lp.w]&&lp.w)||(META[cur]&&cur)||ORDER[0];S.value=w0;
+ const done=v=>{d.remove();document.removeEventListener('keydown',kd,true);res(v)};
+ const kd=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(null)}};document.addEventListener('keydown',kd,true);
+ const chips=[];if(lp&&META[lp.w])chips.push([lp.w,lp.ref,'Donde leías: ']);for(const k of Object.keys(store.mk).slice(0,8)){const[w,r]=mkSplit(k);if(META[w])chips.push([w,r,'🔖 '])}
+ Q.innerHTML=chips.map((c,i)=>`<button data-ch="${i}">${esc(c[2]+META[c[0]].abbr+' '+c[1])}</button>`).join('');
+ Q.onclick=e=>{const b=e.target.closest('[data-ch]');if(!b)return;const c=chips[+b.dataset.ch];S.value=c[0];I.value=c[1];hint()};
+ const hint=async()=>{H.className='mut';H.textContent='';const w=S.value;try{await ensure([w])}catch(x){return}if(S.value!==w)return;const L=W[w].words;if(L.length)H.textContent='Referencias de esta obra: de '+L[0].r+' a '+L[L.length-1].r+'.'};
+ S.onchange=hint;hint();
+ const ok=async()=>{const w=S.value,ref=I.value.trim();if(!ref){I.focus();return}
+  if(noSpace&&/[\s\]]/.test(ref)){H.className='er';H.textContent='En las notas el pasaje no puede llevar espacios. Para este pasaje usa un comentario.';return}
+  await ensure([w]);if(!W[w].words.some(t=>t.r===ref)){const L=W[w].words;H.className='er';H.textContent='No existe «'+ref+'» en esta obra. Referencias: de '+L[0].r+' a '+L[L.length-1].r+'.';I.focus();return}
+  done({key:w+':'+ref,label:META[w].abbr+' '+ref})};
+ $('#plok').onclick=ok;$('#plno').onclick=()=>done(null);d.addEventListener('mousedown',e=>{if(e.target===d)done(null)});
+ I.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok()}});I.focus()})}
 /* panel */
 
 let curV=null,curT=0,curOff=null;const CUREV=['pointerdown','touchstart','wheel','keydown','scroll'];
@@ -369,7 +431,7 @@ function closeSide(shade){const k=sel&&sel.w+':'+sel.id,s0=k&&M.querySelector('.
  if(e&&e.isConnected)window.scrollBy(0,e.getBoundingClientRect().top-was);
  const v=shade&&view==='leer'&&s0&&s0.isConnected&&s0.closest('.v');if(v)curMark(v)}
 
-function noteBox(kind,key,title){const n=store[kind][key]||{text:'',cat:CATS[0]};return `<div class="box" data-kind="${kind}" data-key="${esc(key)}"><b>${title}</b>${n.text?`<div class="note">${linkify(n.text)}</div>`:''}<details><summary class="lnk">${n.text?'Editar nota':'Añadir nota'}</summary><textarea aria-label="Nota">${esc(n.text)}</textarea><select aria-label="Categoría">${CATS.map(c=>`<option ${c===n.cat?'selected':''}>${c}</option>`).join('')}</select><button data-act="save">Guardar</button> ${n.text?'<button data-act="del">Borrar</button>':''}</details></div>`}
+function noteBox(kind,key,title){const n=store[kind][key]||{text:'',cat:CATS[0]};return `<div class="box" data-kind="${kind}" data-key="${esc(key)}"><b>${title}</b>${n.text?`<div class="note">${linkify(n.text)}</div>`:''}<details><summary class="lnk">${n.text?'Editar nota':'Añadir nota'}</summary><textarea aria-label="Nota">${esc(n.text)}</textarea><select aria-label="Categoría">${CATS.map(c=>`<option ${c===n.cat?'selected':''}>${c}</option>`).join('')}</select><button data-act="plink" type="button">Enlazar pasaje</button> <button data-act="save">Guardar</button> ${n.text?'<button data-act="del">Borrar</button>':''}</details></div>`}
 /* tamaño de letra, recordado en este dispositivo */
 const ZKEY='arist-plat-letra',ZMIN=70,ZMAX=200;
 let zoom=100;try{zoom=Math.min(ZMAX,Math.max(ZMIN,+localStorage.getItem(ZKEY)||100))}catch(e){}
@@ -400,7 +462,7 @@ $('#back').addEventListener('click',e=>{const b=e.target.closest('[data-back]');
 const CLEANOK={B:1,STRONG:1,I:1,EM:1,U:1,UL:1,OL:1,LI:1,P:1,BR:1,DIV:1,HR:1,BLOCKQUOTE:1};
 function cleanHtml(s){const d=new DOMParser().parseFromString('<body>'+String(s||'')+'</body>','text/html');
  const walk=n=>{let o='';for(const c of n.childNodes){if(c.nodeType===3)o+=c.textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  else if(c.nodeType===1){const t=c.tagName,l=t.toLowerCase(),inner=walk(c);if(t==='A'){const hr=(c.getAttribute('href')||'').trim();o+=/^https?:\/\//i.test(hr)?'<a href="'+hr.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'" target="_blank" rel="noopener noreferrer">'+inner+'</a>':inner;continue}
+  else if(c.nodeType===1){const t=c.tagName,l=t.toLowerCase(),inner=walk(c);if(t==='A'){const pl=c.getAttribute('data-pl');if(pl&&/^[A-Za-z0-9_-]+:[^<>"'&]{1,30}$/.test(pl)){o+='<a class="pl" data-pl="'+pl+'">'+inner+'</a>';continue}const hr=(c.getAttribute('href')||'').trim();o+=/^https?:\/\//i.test(hr)?'<a href="'+hr.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'" target="_blank" rel="noopener noreferrer">'+inner+'</a>':inner;continue}
   o+=!CLEANOK[t]?inner:(t==='BR'||t==='HR')?'<'+l+'>':'<'+l+'>'+inner+'</'+l+'>'}}return o};
  return walk(d.body)}
 const plain=s=>new DOMParser().parseFromString('<body>'+cleanHtml(s)+'</body>','text/html').body.textContent.trim();
@@ -410,7 +472,7 @@ async function openCom(key){const i=key.indexOf(':'),w=key.slice(0,i),ref=key.sl
  const text=join(W[w].list.filter(t=>t.r===ref));
  M.innerHTML=`<div class="bar"><button id="cback">‹ Volver al texto</button><span class="mut">${esc(META[w].title)} · ${esc(META[w].abbr+' '+ref)}</span><span class="mut" id="csv"></span></div>
 <div class="txt cpass" lang="grc">${esc(text)}</div>
-<div class="bar"><button data-ec="bold" aria-label="Negrita"><b>N</b></button><button data-ec="italic" aria-label="Cursiva"><i>C</i></button><button data-ec="underline" aria-label="Subrayado"><u>S</u></button><button data-ec="insertUnorderedList">• Lista</button><button data-ec="insertOrderedList">1. Lista</button><button data-ec="link">Enlace</button><button data-ec="unlink">Quitar enlace</button><button data-ec="removeFormat">Quitar formato</button><button id="cdel">Borrar comentario</button></div>
+<div class="bar"><button data-ec="bold" aria-label="Negrita"><b>N</b></button><button data-ec="italic" aria-label="Cursiva"><i>C</i></button><button data-ec="underline" aria-label="Subrayado"><u>S</u></button><button data-ec="insertUnorderedList">• Lista</button><button data-ec="insertOrderedList">1. Lista</button><button data-ec2="pl">Enlazar pasaje</button><button data-ec="link">Enlace</button><button data-ec="unlink">Quitar enlace</button><button data-ec="removeFormat">Quitar formato</button><button id="cdel">Borrar comentario</button></div>
 <div id="ced" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Comentario" lang="es" data-ph="Escribe tu comentario…"></div>`;
  const ed=$('#ced');ed.innerHTML=cleanHtml((store.com[key]||{}).text);window.scrollTo(0,0);
  const keep=()=>{const html=cleanHtml(ed.innerHTML);if(plain(html))store.com[key]={text:html};else delete store.com[key];stamp('com',key);save();$('#csv').textContent='Guardado'};
@@ -418,6 +480,12 @@ async function openCom(key){const i=key.indexOf(':'),w=key.slice(0,i),ref=key.sl
  M.querySelectorAll('[data-ec]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{ed.focus();const c=b.dataset.ec;if(c==='link'){const u=(prompt('Dirección del enlace (empieza por https://)')||'').trim();if(!u)return;if(!/^https?:\/\//i.test(u))return alert('El enlace debe empezar por http:// o https://');const e=u.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');if(getSelection().isCollapsed)document.execCommand('insertHTML',false,'<a href="'+e+'">'+e+'</a>');else document.execCommand('createLink',false,u)}else document.execCommand(c);keep()}});
  const back=async()=>{if(ed.isConnected&&comKey===key)keep();comKey=null;const t=W[w].words.find(x=>x.r===ref);cur=w;if(t)page=pageOfIndex(W[w],t.i);await show('leer');const el=[...M.querySelectorAll('.v')].find(x=>x.dataset.ref===ref);if(el)el.scrollIntoView({block:'center'})};
  $('#cback').onclick=back;
+ M.insertAdjacentHTML('beforeend','<div id="cbl"></div>');blHtml(key).then(x=>{const c=$('#cbl');if(x&&c&&comKey===key)c.innerHTML='<h3>Enlazado desde</h3>'+x});
+ const pb=M.querySelector('[data-ec2]');pb.onmousedown=e=>e.preventDefault();
+ pb.onclick=async()=>{ed.focus();const sl=getSelection();let rg=sl.rangeCount&&ed.contains(sl.anchorNode)?sl.getRangeAt(0).cloneRange():null;const txt=rg&&!rg.collapsed?rg.toString():'';
+  const q=await plPick(false);if(!q||!ed.isConnected)return;ed.focus();
+  if(!rg){rg=document.createRange();rg.selectNodeContents(ed);rg.collapse(false)}sl.removeAllRanges();sl.addRange(rg);
+  document.execCommand('insertHTML',false,'<a class="pl" data-pl="'+esc(q.key)+'">'+esc(txt||q.label)+'</a>&nbsp;');ed.dispatchEvent(new Event('input'))};
  $('#cdel').onclick=()=>{if(!store.com[key]&&!plain(ed.innerHTML)){back();return}if(!confirm('¿Borrar este comentario?'))return;ed.innerHTML='';keep();back()}}
 
 const NAVSVG={leer:'<path d="M3 5.5C6 4.3 9.5 4.5 12 6.3c2.5-1.8 6-2 9-.8V19c-3-1.2-6.5-1-9 .8-2.5-1.8-6-2-9-.8z"/><path d="M12 6.3V19.8"/>',vocab:'<path d="M5 20V11M12 20V4M19 20v-6"/>',marc:'<path d="M7 4h10v16l-5-4-5 4z"/>',buscar:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',notas:'<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/>'};
@@ -476,7 +544,7 @@ async function ntExport(f,fm){if(!f.length)return alert('No hay notas con ese fi
   return{ty,o:t?META[t.w].title:'',cita:t?cite(t):'',palabra:w,cat:n.cat,texto:'',nota:n.text}});
  const TN={lema:'Notas de lema',pasaje:'Notas de pasaje',comentario:'Comentarios'};
  if(fm==='csv'){const all=[['tipo','obra','cita','palabra o lema','categoría','texto','nota']].concat(out.map(x=>[TN[x.ty],x.o,x.cita,x.palabra,x.cat,x.texto,x.nota]));return download(base+'.csv',csv(all),'text/csv')}
- let b='';const nt=s=>s?`<div class="nt">${linkify(s)}</div>`:'';
+ let b='';const nt=s=>s?`<div class="nt">${linkify(s,1)}</div>`:'';
  for(const ty of['comentario','pasaje','lema']){const r=out.filter(x=>x.ty===ty);if(!r.length)continue;b+=`<h2>${TN[ty]} <small>(${r.length})</small></h2>`;let last=null;
   for(const x of r){if(x.o!==last){last=x.o;if(x.o)b+=`<h3>${esc(x.o)}</h3>`}
    b+=ty==='comentario'?`<div class="it"><b>${esc(x.cita)}</b><p class="g">${esc(x.texto)}</p><div class="cm">${x.html}</div></div>`
@@ -491,7 +559,9 @@ function openWord(t){const anchor=M.querySelector(`.w[data-k="${t.w}:${t.id}"]`)
  +noteBox('pass',key,'Nota de este pasaje')
  +`<div class="box"><p class="mut">${store.fix[key]?'Análisis corregido por ti (las cifras usan el original). <button data-act="unfix">Restaurar original</button>':t.auto?'Análisis automático, sin revisar.':'Análisis con anotación manual en GLAUx.'}</p></div>`;
  S.classList.remove('wide');S.classList.add('open');S.scrollTop=0;document.body.classList.add('panel');paint();if(anchor)window.scrollBy(0,anchor.getBoundingClientRect().top-was)}
-document.addEventListener('click',async e=>{const el=e.target.closest('[data-mk],[data-mkgo],[data-mkdel],[data-com],[data-view],[data-k],[data-go],[data-lemma],[data-act],[data-page]');if(!el)return;
+document.addEventListener('click',async e=>{const el=e.target.closest('[data-pl],[data-bl],[data-mk],[data-mkgo],[data-mkdel],[data-com],[data-view],[data-k],[data-go],[data-lemma],[data-act],[data-page]');if(!el)return;
+ if(el.dataset.pl)return plGo(el.dataset.pl);
+ if(el.dataset.bl)return openBl(el.dataset.bl,el);
  if(el.dataset.com)return openCom(el.dataset.com);
  if(el.dataset.mk)return mkToggle(el);
  if(el.dataset.mkgo)return mkGo(el.dataset.mkgo);
@@ -502,6 +572,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-mk]
  if(el.dataset.go){const from=snapshot(),k=el.dataset.go,w=k.split(':')[0];await ensure([w]);remember(from);const t=byId[k];cur=w;page=pageOfIndex(W[w],t.i);await show('leer');const x=M.querySelector(`[data-k="${k}"]`);openWord(t);if(x)x.scrollIntoView({block:'center'});return}
  if(el.dataset.lemma!==undefined){remember(snapshot());const l=el.dataset.lemma,inSide=!!el.closest('#side');if(inSide)searchScope=el.dataset.scope||META[sel.w].au;else if(view!=='buscar')searchScope=searchScope||META[cur].au;await show('buscar');$('#q').value=l;$('#acc').checked=true;$('#run').click();return}
  const act=el.dataset.act;if(act==='close')return closeSide(true);
+ if(act==='plink'){const ta=el.closest('[data-kind]').querySelector('textarea'),s0=ta.selectionStart,e0=ta.selectionEnd,r0=await plPick(true);if(!r0)return;ta.focus();ta.setRangeText('[['+r0.label+']]',s0,e0,'end');return}
  if(act==='bailly'){const d=el.nextElementSibling;if(d.innerHTML){d.innerHTML='';$('#side').classList.remove('wide')}else{d.innerHTML='<p class="mut">Cargando…</p>';$('#side').classList.add('wide');bentry(el.dataset.lem).then(h=>d.innerHTML=h)}return}
  const t=sel,key=t.w+':'+t.id,box=el.closest('[data-kind]');
  if(act==='save'){const text=box.querySelector('textarea').value.trim();if(text){const old=store[box.dataset.kind][box.dataset.key],note={text,cat:box.querySelector('select').value};if(box.dataset.kind==='lemma')note.at=(old&&old.at)||key;store[box.dataset.kind][box.dataset.key]=note}else delete store[box.dataset.kind][box.dataset.key]}

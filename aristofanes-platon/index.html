@@ -81,6 +81,7 @@ a.pl{color:#12808f;text-decoration:underline dotted;text-underline-offset:3px;cu
 #plp label{display:grid;gap:4px;font-size:.9rem}#plp select,#plp input{font:inherit;padding:8px;max-width:100%}
 #plp #plq{display:flex;flex-wrap:wrap;gap:6px}#plp #plh{font-size:.85rem;min-height:1.2em}#plp .er{color:#b3261e}
 #cbl h3{margin:1.2em 0 .4em}
+#htit{color:#d9730d}
 </style>
 <style>.v{position:relative;padding-right:1.5em}.cm{position:absolute !important;right:.2em;top:.62em;display:block !important;width:.8em !important;min-width:0 !important;height:.8em !important;min-height:0 !important;padding:0 !important;margin:0 !important;border:0 !important;border-radius:50% !important;background:#f28c28 !important;cursor:pointer}.cm:hover{outline:2px solid var(--line)}
 .v.verse{grid-template-columns:minmax(0,1fr) 4.4em !important}.ref{white-space:nowrap}
@@ -102,7 +103,7 @@ nav button[data-view] svg{width:1.25em;height:1.25em;vertical-align:-.25em;fill:
 <body>
 <header><div id="zoom"><button data-zoom="-1" aria-label="Disminuir la letra">A−</button><button data-zoom="1" aria-label="Aumentar la letra">A+</button></div><nav id="nav"></nav><div id="htit" lang="grc" hidden></div><div id="back" hidden></div></header>
 <main id="main"></main>
-<footer><details><summary class="lnk">Fuentes, licencias y avisos · versión 37</summary><p>Las búsquedas ignoran acentos y espíritus salvo que marques la casilla; un asterisco final busca por comienzo de palabra. «Discutida» marca las obras de Platón de autenticidad dudosa o rechazada; es una clasificación orientativa.</p><h3>Fiabilidad</h3><p>Lemas y análisis proceden de GLAUx y son en su mayoría automáticos; en el panel se indica. El texto no tiene aparato crítico: coteja una edición crítica antes de citar. La numeración de versos es la de GLAUx y puede diferir de la de otras ediciones.</p><p>La división en discursos de <i>El banquete</i> es una ayuda aproximada añadida a la aplicación; GLAUx solo marca como hablantes al narrador y a su interlocutor (lo mismo ocurre en otros diálogos narrados).</p>
+<footer><details><summary class="lnk">Fuentes, licencias y avisos · versión 38</summary><p>Las búsquedas ignoran acentos y espíritus salvo que marques la casilla; un asterisco final busca por comienzo de palabra. «Discutida» marca las obras de Platón de autenticidad dudosa o rechazada; es una clasificación orientativa.</p><h3>Fiabilidad</h3><p>Lemas y análisis proceden de GLAUx y son en su mayoría automáticos; en el panel se indica. El texto no tiene aparato crítico: coteja una edición crítica antes de citar. La numeración de versos es la de GLAUx y puede diferir de la de otras ediciones.</p><p>La división en discursos de <i>El banquete</i> es una ayuda aproximada añadida a la aplicación; GLAUx solo marca como hablantes al narrador y a su interlocutor (lo mismo ocurre en otros diálogos narrados).</p>
 <h3>Fuentes y licencia</h3><p>Diccionario: A. Bailly, <i>Dictionnaire grec-français</i>, edición Bailly 2020 Hugo Chávez, versión StarDict 4.8. © Gérard Gréco, André Charbonnet, Mark De Wilde y Bernard Maréchal. Licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>: sin uso comercial ni modificaciones. Se incluyen, con su texto íntegro, solo las entradas correspondientes a los lemas de estas obras. <a href="http://gerardgreco.free.fr/spip.php?article24" target="_blank" rel="noopener">Proyecto original</a>. Esta licencia es distinta de la de los textos.</p><p>Tipografía New Athena Unicode 5.008, de la Society for Classical Studies, bajo SIL Open Font License.</p><p>Datos: <a href="https://github.com/alekkeersmaekers/glaux" target="_blank" rel="noopener">GLAUx</a> (A. Keersmaekers, 2021), con textos de la Perseus Digital Library (Aristófanes, Platón y Tucídides; <i>Definiciones</i>, de First1KGreek). Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Modificaciones: normalización a NFC, reunión de palabras divididas y supresión de elementos sintácticos artificiales.</p></details></footer>
 <div id="status" role="status"></div>
 <aside id="side" aria-label="Palabra"></aside>
@@ -120,9 +121,9 @@ try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store
 function persist(){blIdx=null;try{localStorage.setItem(KEY,JSON.stringify(store));saveOk=true}catch(e){saveOk=false;alert('Este navegador no permite guardar. Exporta las notas antes de cerrar.')}}
 function save(){persist();if(cfg&&sig(store)!==lastSig)syncSoon()}
 const SYNCK=['lemma','pass','fix','com','mk','pos'],stamp=(k,key)=>{store.ts[k+'|'+key]=Date.now()};
-const CATS=['léxico','métrica','realia','otra'];
+const CATS=['léxico','gramática','realia','otra'];
 /* las notas de categorías retiradas pasan a «otra» */
-const migrate=()=>{for(const k of['lemma','pass'])for(const n of Object.values(store[k]))if(!CATS.includes(n.cat))n.cat='otra'};
+const migrate=()=>{for(const k of['lemma','pass'])for(const n of Object.values(store[k])){if(n.cat==='métrica')n.cat='gramática';if(!CATS.includes(n.cat))n.cat='otra'}};
 migrate();
 /* acceso a los datos privados (GitHub) y sincronización de notas */
 window.__csp=[];document.addEventListener('securitypolicyviolation',e=>window.__csp.push(e.violatedDirective+' '+e.blockedURI));

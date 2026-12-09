@@ -83,6 +83,16 @@ a.pl{color:#12808f;text-decoration:underline dotted;text-underline-offset:3px;cu
 #cbl h3{margin:1.2em 0 .4em}
 #htit{color:#d9730d}
 .bar.pg{justify-content:center}.bar.pg button{min-width:2.6em;font-size:1.1rem}.cats{display:inline-flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+
+#trp{position:fixed;left:0;right:0;bottom:0;z-index:4;height:var(--trh,50vh);background:var(--card);border-top:3px solid #f28c28;display:none;flex-direction:column;box-shadow:0 -4px 14px rgba(0,0,0,.12)}
+body.trop #trp{display:flex}body.trop{padding-bottom:var(--trh,50vh)}
+#trh{display:flex;align-items:center;gap:8px;padding:2px 8px 4px;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none;border-bottom:1px solid var(--line)}
+#trg{flex:0 0 auto;width:44px;height:5px;border-radius:3px;background:var(--line);margin-right:4px}
+#trw{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#trh button{touch-action:manipulation;cursor:pointer}
+#trt{flex:1;width:100%;max-width:50em;margin:0 auto;border:0;resize:none;padding:12px 16px;font:inherit;font-size:1.08rem;line-height:1.7;background:var(--card);color:inherit;outline:none;box-sizing:border-box}
+body.trop nav [data-view=tr]{background:#a84b00;border-color:#a84b00;color:#fff}
+@media(min-width:701px){body.panel #trp{right:clamp(340px,22.5rem,46vw)}body:has(aside.open.wide) #trp{right:max(min(520px,100%),min(32.5rem,60vw))}}
 </style>
 <style>.v{position:relative;padding-right:1.5em}.cm{position:absolute !important;right:.2em;top:.62em;display:block !important;width:.8em !important;min-width:0 !important;height:.8em !important;min-height:0 !important;padding:0 !important;margin:0 !important;border:0 !important;border-radius:50% !important;background:#f28c28 !important;cursor:pointer}.cm:hover{outline:2px solid var(--line)}
 .v.verse{grid-template-columns:minmax(0,1fr) 4.4em !important}.ref{white-space:nowrap}
@@ -104,7 +114,7 @@ nav button[data-view] svg{width:1.25em;height:1.25em;vertical-align:-.25em;fill:
 <body>
 <header><div id="zoom"><button data-zoom="-1" aria-label="Disminuir la letra">A−</button><button data-zoom="1" aria-label="Aumentar la letra">A+</button></div><nav id="nav"></nav><div id="htit" lang="grc" hidden></div><div id="back" hidden></div></header>
 <main id="main"></main>
-<footer><details><summary class="lnk">Fuentes, licencias y avisos · versión 39</summary><p>Las búsquedas ignoran acentos y espíritus salvo que marques la casilla; un asterisco final busca por comienzo de palabra. «Discutida» marca las obras de Platón de autenticidad dudosa o rechazada; es una clasificación orientativa.</p><h3>Fiabilidad</h3><p>Lemas y análisis proceden de GLAUx y son en su mayoría automáticos; en el panel se indica. El texto no tiene aparato crítico: coteja una edición crítica antes de citar. La numeración de versos es la de GLAUx y puede diferir de la de otras ediciones.</p><p>La división en discursos de <i>El banquete</i> es una ayuda aproximada añadida a la aplicación; GLAUx solo marca como hablantes al narrador y a su interlocutor (lo mismo ocurre en otros diálogos narrados).</p>
+<footer><details><summary class="lnk">Fuentes, licencias y avisos · versión 40</summary><p>Las búsquedas ignoran acentos y espíritus salvo que marques la casilla; un asterisco final busca por comienzo de palabra. «Discutida» marca las obras de Platón de autenticidad dudosa o rechazada; es una clasificación orientativa.</p><h3>Fiabilidad</h3><p>Lemas y análisis proceden de GLAUx y son en su mayoría automáticos; en el panel se indica. El texto no tiene aparato crítico: coteja una edición crítica antes de citar. La numeración de versos es la de GLAUx y puede diferir de la de otras ediciones.</p><p>La división en discursos de <i>El banquete</i> es una ayuda aproximada añadida a la aplicación; GLAUx solo marca como hablantes al narrador y a su interlocutor (lo mismo ocurre en otros diálogos narrados).</p>
 <h3>Fuentes y licencia</h3><p>Diccionario: A. Bailly, <i>Dictionnaire grec-français</i>, edición Bailly 2020 Hugo Chávez, versión StarDict 4.8. © Gérard Gréco, André Charbonnet, Mark De Wilde y Bernard Maréchal. Licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>: sin uso comercial ni modificaciones. Se incluyen, con su texto íntegro, solo las entradas correspondientes a los lemas de estas obras. <a href="http://gerardgreco.free.fr/spip.php?article24" target="_blank" rel="noopener">Proyecto original</a>. Esta licencia es distinta de la de los textos.</p><p>Tipografía New Athena Unicode 5.008, de la Society for Classical Studies, bajo SIL Open Font License.</p><p>Datos: <a href="https://github.com/alekkeersmaekers/glaux" target="_blank" rel="noopener">GLAUx</a> (A. Keersmaekers, 2021), con textos de la Perseus Digital Library (Aristófanes, Platón y Tucídides; <i>Definiciones</i>, de First1KGreek). Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Modificaciones: normalización a NFC, reunión de palabras divididas y supresión de elementos sintácticos artificiales.</p></details></footer>
 <div id="status" role="status"></div>
 <aside id="side" aria-label="Palabra"></aside>
@@ -117,11 +127,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const bare=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/ς/g,'σ').replace(/[’ʼ᾽']/g,'’');
 const exact=s=>s.normalize('NFC').toLowerCase();
 const KEY='nubes-banquete-v1';
-let store={lemma:{},pass:{},fix:{},com:{},mk:{},pos:{},hidden:[],ts:{}},saveOk=true;
+let store={lemma:{},pass:{},fix:{},com:{},mk:{},pos:{},tr:{},hidden:[],ts:{}},saveOk=true;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s)}catch(e){saveOk=false}
 function persist(){blIdx=null;try{localStorage.setItem(KEY,JSON.stringify(store));saveOk=true}catch(e){saveOk=false;alert('Este navegador no permite guardar. Exporta las notas antes de cerrar.')}}
 function save(){persist();if(cfg&&sig(store)!==lastSig)syncSoon()}
-const SYNCK=['lemma','pass','fix','com','mk','pos'],stamp=(k,key)=>{store.ts[k+'|'+key]=Date.now()};
+const SYNCK=['lemma','pass','fix','com','mk','pos','tr'],stamp=(k,key)=>{store.ts[k+'|'+key]=Date.now()};
 const CATS=['léxico','gramática','realia','otra'];
 /* las notas de categorías retiradas pasan a «otra» */
 const migrate=()=>{for(const k of['lemma','pass'])for(const n of Object.values(store[k])){if(n.cat==='métrica')n.cat='gramática';if(!CATS.includes(n.cat))n.cat='otra'}};
@@ -147,14 +157,14 @@ async function cprune(){try{const ks=await kv('readonly',s=>s.getAllKeys());for(
 const b64u=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(o)};
 const unb64=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 const canon=(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(x=>[x,v[x]])):v;
-const sig=o=>JSON.stringify([o.lemma,o.pass,o.fix,o.com,o.mk,o.pos,o.ts],canon);
-function merge(a,b){const out={lemma:{},pass:{},fix:{},com:{},mk:{},pos:{},ts:{}};
+const sig=o=>JSON.stringify([o.lemma,o.pass,o.fix,o.com,o.mk,o.pos,o.tr,o.ts],canon);
+function merge(a,b){const out={lemma:{},pass:{},fix:{},com:{},mk:{},pos:{},tr:{},ts:{}};
  for(const k of SYNCK){const keys=new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})]);
   for(const T of [a.ts,b.ts])for(const id in T||{})if(id.startsWith(k+'|'))keys.add(id.slice(k.length+1));
   for(const key of keys){const id=k+'|'+key,ta=(a.ts||{})[id]||0,tb=(b.ts||{})[id]||0,ea=(a[k]||{})[key],eb=(b[k]||{})[key];let e,t=Math.max(ta,tb);
    if(ea&&eb&&JSON.stringify(ea)===JSON.stringify(eb))e=ea;
    else if(ta>tb)e=ea;else if(tb>ta)e=eb;
-   else if(ea&&eb){e=(k==='fix'||k==='mk'||k==='pos')?ea:Object.assign({},ea,{text:ea.text+(k==='com'?'<hr>':'\n— otra copia —\n')+eb.text});t=Date.now()}
+   else if(ea&&eb){e=(k==='fix'||k==='mk'||k==='pos'||k==='tr')?ea:Object.assign({},ea,{text:ea.text+(k==='com'?'<hr>':'\n— otra copia —\n')+eb.text});t=Date.now()}
    else e=ea||eb;
    if(e)out[k][key]=e;if(t)out.ts[id]=t}}
  return out}
@@ -167,8 +177,8 @@ async function pullNotes(){let r;try{r=await ghFetch('notas.json','application/v
  if(!d||typeof d!=='object')throw new Error('notas.json ilegible');return{sha:j.sha,data:d}}
 async function syncNow(){if(!cfg)return;if(busy){again=true;return}busy=true;clearTimeout(tmr);setSyn('Sincronizando…');
  try{for(let i=0;i<4;i++){
-   const r=await pullNotes(),m=r.data?merge(store,r.data):{lemma:store.lemma,pass:store.pass,fix:store.fix,com:store.com,mk:store.mk,pos:store.pos,ts:store.ts};
-   if(sig(m)!==sig(store)){Object.assign(store,m);migrate();persist();applyFixes();paint();if(view==='notas')show('notas');else posApply()}
+   const r=await pullNotes(),m=r.data?merge(store,r.data):{lemma:store.lemma,pass:store.pass,fix:store.fix,com:store.com,mk:store.mk,pos:store.pos,tr:store.tr,ts:store.ts};
+   if(sig(m)!==sig(store)){Object.assign(store,m);migrate();persist();applyFixes();paint();trRemote();if(view==='notas')show('notas');else posApply()}
    if(r.data&&sig(m)===sig(r.data)){break}
    try{await ghFetch('notas.json','application/vnd.github+json','PUT',JSON.stringify(Object.assign({message:'notas '+new Date().toISOString(),content:b64u(JSON.stringify(Object.assign({v:1,app:GHDIR},m)))},r.sha?{sha:r.sha}:{})));break}
    catch(e){if((e.status===409||e.status===422)&&i<3)continue;throw e}}
@@ -249,7 +259,7 @@ function download(name,text,type){const a=document.createElement('a');a.href=URL
 const csv=rows=>'﻿'+rows.map(r=>r.map(c=>'"'+String(c).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"').join(';')).join('\r\n');
 /* vistas */
 let view='leer',cur='nu',sel=null,page=0,searchScope=null;
-const VIEWS={leer:'Leer',buscar:'Buscar',vocab:'Estadísticas',notas:'Notas',marc:'Marcadores'};
+const VIEWS={leer:'Leer',buscar:'Buscar',vocab:'Estadísticas',notas:'Notas',marc:'Marcadores',tr:'Traducción'};
 const M=$('#main');
 new MutationObserver(()=>{const e=$('#htit'),t=view==='leer'?GTIT[cur]||'':'';e.textContent=t;e.hidden=!t}).observe(M,{childList:true});
 async function show(v){view=v;closeSide();$('#nav').innerHTML=Object.entries(VIEWS).map(([k,n])=>`<button data-view="${k}" class="${k===v?'on':''}"${navi(k,n)}</button>`).join('');window.scrollTo(0,0);await R[v]();window.scrollTo(0,0)}
@@ -361,7 +371,7 @@ M.innerHTML=`<div class="bar"><input id="f" placeholder="filtrar notas"><select 
  $('#exp').onclick=()=>download('notas-aristofanes-platon.json',JSON.stringify(store,null,1),'application/json');
  $('#imp').onchange=async e=>{try{const s=JSON.parse(await e.target.files[0].text());const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);if(!obj(s.lemma)||!obj(s.pass)||!obj(s.fix))throw 0;
    if(!confirm('Se añadirán las notas de la copia. Si una palabra ya tiene nota, prevalece la de la copia. ¿Continuar?'))return;
-   for(const k of['lemma','pass','fix','com','mk','pos']){Object.assign(store[k],s[k]||{});for(const key in s[k]||{})stamp(k,key)}migrate();save();applyFixes();show('notas')}catch(x){alert('El archivo no es una copia válida.')}};
+   for(const k of['lemma','pass','fix','com','mk','pos','tr']){Object.assign(store[k],s[k]||{});for(const key in s[k]||{})stamp(k,key)}migrate();save();applyFixes();show('notas')}catch(x){alert('El archivo no es una copia válida.')}};
 }
 };
 const linkify0=s=>esc(s).replace(/https?:\/\/[^\s<]+?(?=[.,;)]?(\s|$|&quot;|&lt;))/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
@@ -418,6 +428,37 @@ function plPick(noSpace){return new Promise(res=>{
   done({key:w+':'+ref,label:META[w].abbr+' '+ref})};
  $('#plok').onclick=ok;$('#plno').onclick=()=>done(null);d.addEventListener('mousedown',e=>{if(e.target===d)done(null)});
  I.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok()}});I.focus()})}
+
+/* ventana de traducción */
+const TRK=KEY+'-tr';let trW=null,trT=0,trP={},trH=0,trPrev=0;
+try{trP=JSON.parse(localStorage.getItem(TRK+'p'))||{};trH=+localStorage.getItem(TRK+'h')||0}catch(e){}
+{const d=document.createElement('div');d.id='trp';d.setAttribute('role','region');d.setAttribute('aria-label','Traducción');
+ d.innerHTML='<div id="trh"><span id="trg" aria-hidden="true"></span><span id="trw" class="mut"></span><button id="trbig" aria-label="Ampliar o reducir la ventana" title="Ampliar o reducir">⤢</button><button id="trx" aria-label="Cerrar la traducción" title="Cerrar">✕</button></div><textarea id="trt" lang="es" aria-label="Traducción" placeholder="Escribe aquí la traducción…"></textarea>';
+ document.body.appendChild(d)}
+const trTa=()=>$('#trt'),trOpened=()=>document.body.classList.contains('trop');
+const trLim=()=>Math.max(140,innerHeight-document.querySelector('header').getBoundingClientRect().bottom-40);
+function trSetH(px,keep){px=Math.max(110,Math.min(trLim(),px));trH=px;document.documentElement.style.setProperty('--trh',px+'px');if(!keep)try{localStorage.setItem(TRK+'h',px)}catch(e){}}
+function trSavePos(){if(!trW)return;const t=trTa();trP[trW]={st:t.scrollTop,s:t.selectionStart,e:t.selectionEnd};try{localStorage.setItem(TRK+'p',JSON.stringify(trP))}catch(e){}}
+function trFlush(){clearTimeout(trT);trT=0;if(!trW)return;const v=trTa().value,o=store.tr[trW];if((o?o.text:'')===v)return;if(v.trim())store.tr[trW]={text:v};else delete store.tr[trW];stamp('tr',trW);save()}
+function trRestore(){const p=trP[trW],t=trTa();requestAnimationFrame(()=>{if(!p){t.scrollTop=0;return}try{t.setSelectionRange(p.s||0,p.e||0)}catch(e){}t.scrollTop=p.st||0})}
+function trLoad(w){if(trW){trFlush();trSavePos()}trW=w;trTa().value=(store.tr[w]||{}).text||'';$('#trw').textContent='Traducción · '+(META[w]?META[w].title:'');trRestore()}
+function trOpen(){trSetH(trH||Math.round(innerHeight*.5),true);document.body.classList.add('trop');trLoad(META[cur]?cur:ORDER[0])}
+function trClose(){trFlush();trSavePos();document.body.classList.remove('trop');trW=null}
+function trToggle(){trOpened()?trClose():trOpen()}
+function trRemote(){if(!trOpened()||!trW||trT||document.activeElement===trTa())return;const v=(store.tr[trW]||{}).text||'',t=trTa();if(v!==t.value){const st=t.scrollTop;t.value=v;t.scrollTop=st}}
+{const t=trTa(),hd=$('#trh');let dr=false,sc=0;
+ t.addEventListener('input',()=>{clearTimeout(trT);trT=setTimeout(trFlush,600)});
+ t.addEventListener('blur',()=>{trFlush();trSavePos()});
+ t.addEventListener('scroll',()=>{clearTimeout(sc);sc=setTimeout(trSavePos,250)},{passive:true});
+ $('#trx').onclick=trClose;
+ $('#trbig').onclick=()=>{if(trH>=trLim()-6){trSetH(trPrev||Math.round(innerHeight*.5))}else{trPrev=trH;trSetH(trLim())}};
+ hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;dr=true;hd.setPointerCapture(e.pointerId);e.preventDefault()});
+ hd.addEventListener('pointermove',e=>{if(dr)trSetH(innerHeight-e.clientY+16,true)});
+ const up=()=>{if(dr){dr=false;trSetH(trH)}};hd.addEventListener('pointerup',up);hd.addEventListener('pointercancel',up);
+ addEventListener('resize',()=>{if(trOpened())trSetH(trH,true)});
+ addEventListener('pagehide',()=>{trFlush();trSavePos()});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){trFlush();trSavePos()}});
+ new MutationObserver(()=>{if(trOpened()&&view==='leer'&&META[cur]&&cur!==trW)trLoad(cur)}).observe(M,{childList:true})}
 /* panel */
 
 let curV=null,curT=0,curOff=null;const CUREV=['pointerdown','touchstart','wheel','keydown','scroll'];
@@ -489,7 +530,7 @@ async function openCom(key){const i=key.indexOf(':'),w=key.slice(0,i),ref=key.sl
   document.execCommand('insertHTML',false,'<a class="pl" data-pl="'+esc(q.key)+'">'+esc(txt||q.label)+'</a>&nbsp;');ed.dispatchEvent(new Event('input'))};
  $('#cdel').onclick=()=>{if(!store.com[key]&&!plain(ed.innerHTML)){back();return}if(!confirm('¿Borrar este comentario?'))return;ed.innerHTML='';keep();back()}}
 
-const NAVSVG={leer:'<path d="M3 5.5C6 4.3 9.5 4.5 12 6.3c2.5-1.8 6-2 9-.8V19c-3-1.2-6.5-1-9 .8-2.5-1.8-6-2-9-.8z"/><path d="M12 6.3V19.8"/>',vocab:'<path d="M5 20V11M12 20V4M19 20v-6"/>',marc:'<path d="M7 4h10v16l-5-4-5 4z"/>',buscar:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',notas:'<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/>'};
+const NAVSVG={tr:'<path d="M5.5 6h13M12 6v13.5"/>',leer:'<path d="M3 5.5C6 4.3 9.5 4.5 12 6.3c2.5-1.8 6-2 9-.8V19c-3-1.2-6.5-1-9 .8-2.5-1.8-6-2-9-.8z"/><path d="M12 6.3V19.8"/>',vocab:'<path d="M5 20V11M12 20V4M19 20v-6"/>',marc:'<path d="M7 4h10v16l-5-4-5 4z"/>',buscar:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',notas:'<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/>'};
 const navi=(k,n)=>NAVSVG[k]?` data-ic="1" aria-label="${n}" title="${n}"><svg viewBox="0 0 24 24" aria-hidden="true">${NAVSVG[k]}</svg>`:`>${n}`;
 
 let mkTm=0;
@@ -567,6 +608,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-pl]
  if(el.dataset.mk)return mkToggle(el);
  if(el.dataset.mkgo)return mkGo(el.dataset.mkgo);
  if(el.dataset.mkdel){const k=el.dataset.mkdel;if(store.mk[k]&&store.mk[k].note&&!confirm('Este marcador tiene una nota. ¿Quitarlo y borrar la nota?'))return;delete store.mk[k];stamp('mk',k);save();return R.marc()}
+ if(el.dataset.view==='tr')return trToggle();
  if(el.dataset.view)return navTo(el.dataset.view);
  if(el.dataset.page!==undefined){page=+el.dataset.page;return show('leer')}
  if(el.dataset.k)return openWord(byId[el.dataset.k]);

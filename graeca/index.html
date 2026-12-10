@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; frame-src https://bailly.app">
+<title>Corpus Graecum</title>
+<link rel="icon" type="image/png" sizes="32x32" href="iconos/icono-32.png?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="iconos/icono-180.png?v=1">
+<meta name="apple-mobile-web-app-title" content="Corpus Graecum">
+<style>
+:root{--bg:#fbfaf7;--fg:#222;--mut:#6b6b6b;--line:#ddd8cc;--card:#fff;--acc:#7a2e2e;--nl:#cfe3ff;--np:#ffb866;--spk:#1d4ed8}
+@media(prefers-color-scheme:dark){:root{--bg:#17171a;--fg:#e8e6e1;--mut:#9c9a94;--line:#35343a;--card:#202024;--acc:#e39a8c;--nl:#1c3358;--np:#8a4f12;--spk:#8ab4ff}}
+*{box-sizing:border-box}
+input,textarea,.note{font-family:"NAU incrustada",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.5 "NAU incrustada",system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;position:sticky;top:0;z-index:3;background:var(--card);border-bottom:1px solid var(--line)}
+nav{display:flex;gap:4px;overflow-x:auto;padding:6px 8px;flex:1;min-width:0}
+#zoom{order:1;display:flex;flex-direction:column-reverse;justify-content:center;gap:2px;padding:3px 8px;border-left:1px solid var(--line)}
+#zoom button{white-space:nowrap;padding:0 10px;font-size:.85rem;line-height:1.4;border-radius:6px}
+#zoom button:disabled{opacity:.45;cursor:default}
+nav button{white-space:nowrap}
+nav button{background:#f28c28;border-color:#f28c28;color:#1a1a1a}
+@media(min-width:701px){body.panel header{padding-right:clamp(340px,22.5rem,46vw)}body:has(aside.open.wide) header{padding-right:max(min(520px,100%),min(32.5rem,60vw))}}
+#back{order:2;flex-basis:100%;display:flex;gap:6px;padding:0 8px 6px;overflow-x:auto}
+#back[hidden]{display:none}
+#back button{white-space:nowrap;background:#f28c28;border-color:#f28c28;color:#1a1a1a}
+body.hasback .v{scroll-margin-top:7.5em}
+nav button.on{background:#a84b00;border-color:#a84b00;color:#fff;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;max-width:100%}
+button{cursor:pointer}
+#status{position:fixed;left:8px;bottom:8px;z-index:9;background:var(--acc);color:var(--bg);padding:6px 12px;border-radius:8px;display:none}
+main{max-width:900px;margin:0 auto;padding:12px 14px 30px}
+footer{max-width:900px;margin:0 auto;padding:10px 14px 60vh;font-size:.86rem;color:var(--mut)}
+.sec{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 14px;background:var(--card)}
+.sec[open]>summary{margin-bottom:10px}
+.txt{overflow-wrap:anywhere}
+.bar>label{max-width:100%;min-width:0}
+input[type=file]{width:100%;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.mut{color:var(--mut);font-size:.86rem}
+.txt{font-family:"NAU incrustada","New Athena Unicode","Gentium Plus","GFS Didot",Cambria,"Noto Serif",serif;font-size:1.2rem}
+.v{display:grid;grid-template-columns:3.4em 1fr;gap:6px;scroll-margin-top:4.5em}
+.ref{color:var(--mut);font:.78rem/2.3 "NAU incrustada",system-ui,sans-serif}
+
+.v.verse{grid-template-columns:minmax(0,1fr) 4.2em;max-width:36em;min-height:1.5em}
+.verse .ref{text-align:right}
+.spk{margin:12px 0 2px 3.9em;color:var(--spk);font-weight:600}
+.spk.vs{margin-left:0}
+.w{cursor:pointer;border-radius:3px}
+.w:hover{text-decoration:underline}
+.w.nl{background:var(--nl)}
+.w.np{background:var(--np)}
+.w.nl.np{background:linear-gradient(var(--nl) 50%,var(--np) 50%)}
+.w.sel,.hit{outline:2px solid var(--acc)}
+aside{position:fixed;z-index:5;right:0;top:0;bottom:0;width:clamp(340px,22.5rem,46vw);background:var(--card);border-left:1px solid var(--line);padding:14px;overflow:auto;display:none}
+aside.open{display:block}
+@media(min-width:1000px){body.panel main,body.panel footer{margin-right:calc(clamp(340px,22.5rem,46vw) + 10px)}}
+@media(max-width:700px){aside{top:auto;left:0;width:auto;max-height:62vh;border-left:0;border-top:2px solid var(--acc)}}
+aside.wide{width:max(min(520px,100%),min(32.5rem,60vw))}
+@media(max-width:700px){aside.wide{width:auto;max-height:85vh}}
+.entry{background:#fff;color:#111;border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0;overflow-wrap:anywhere}
+aside h2{margin:0;font-size:1.4rem}#gate{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}#gate form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:28em;width:100%}#gate label{display:block;margin:10px 0}#gate input{display:block;width:100%;box-sizing:border-box;margin-top:4px;font-size:1rem;padding:8px}#gate button{font-size:1rem;padding:8px 18px}.err{color:#b00020}#htit{flex:1 1 8em;min-width:0;align-self:center;text-align:center;padding:2px 10px;font-family:"NAU incrustada","New Athena Unicode","Gentium Plus","GFS Didot",Cambria,"Noto Serif",serif;font-size:1.5rem;font-weight:700;overflow-wrap:anywhere}#htit[hidden]{display:none}#htit{color:var(--spk)}@media(min-width:1301px),(min-width:701px) and (max-width:1300px){body:not(.panel) #htit{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);flex:none;pointer-events:none;padding:0 28%}}@media(min-width:1301px){body.panel #htit{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);flex:none;pointer-events:none;padding:0 28%}}@media(max-width:700px){#nav{flex:1 1 0;min-width:0}#htit{order:2;flex-basis:100%;font-size:1.25rem;border-top:1px solid var(--line)}}@media(max-width:1300px){body.panel #nav{flex:1 1 0}body.panel #htit{order:2;flex-basis:100%;font-size:1.25rem;border-top:1px solid var(--line)}}
+aside textarea{width:100%;min-height:90px}
+aside input,aside select{width:100%;margin:3px 0}
+.box{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.note{white-space:pre-wrap;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+aside table{font-size:.88rem;margin:6px 0}aside td,aside th{padding:3px 6px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+a,.lnk{color:var(--acc);cursor:pointer}
+h3{margin:22px 0 8px}
+@font-face{font-family:"NAU incrustada";font-weight:400;font-display:swap;src:url(fuentes/newathu5_8.ttf) format("truetype")}
+@font-face{font-family:"NAU incrustada";font-weight:700;font-display:swap;src:url(fuentes/newathuBold5_8.ttf) format("truetype")}
+a.pl{color:#12808f;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}a.pl:hover{background:rgba(18,128,143,.12)}
+.bl{position:absolute !important;right:1.25em;top:.62em;display:block !important;width:.8em !important;min-width:0 !important;height:.8em !important;min-height:0 !important;padding:0 !important;margin:0 !important;border:0 !important;border-radius:50% !important;background:#12808f !important;cursor:pointer}.bl:hover{outline:2px solid var(--line)}
+#plp{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:flex;align-items:center;justify-content:center;padding:12px}
+#plp .pc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;max-width:30em;width:100%;max-height:92vh;overflow:auto;display:grid;gap:10px}
+#plp label{display:grid;gap:4px;font-size:.9rem}#plp select,#plp input{font:inherit;padding:8px;max-width:100%}
+#plp #plq{display:flex;flex-wrap:wrap;gap:6px}#plp #plh{font-size:.85rem;min-height:1.2em}#plp .er{color:#b3261e}
+#cbl h3{margin:1.2em 0 .4em}
+#htit{color:#d9730d}
+.bar.pg{justify-content:center}.bar.pg button{min-width:2.6em;font-size:1.1rem}.cats{display:inline-flex;flex-wrap:wrap;gap:4px 10px;align-items:center}#htit{text-align:right !important}@media(min-width:701px){body:not(.panel) #htit{position:static !important;transform:none !important;flex:0 1 auto !important;max-width:40%;padding:2px 12px !important;pointer-events:auto !important}}@media(min-width:1301px){body.panel #htit{position:static !important;transform:none !important;flex:0 1 auto !important;max-width:40%;padding:2px 12px !important;pointer-events:auto !important}}
+
+#trp{position:fixed;left:0;right:0;bottom:0;z-index:4;height:var(--trh,50vh);background:var(--card);border-top:3px solid #f28c28;display:none;flex-direction:column;box-shadow:0 -4px 14px rgba(0,0,0,.12)}
+body.trop #trp{display:flex}body.trop{padding-bottom:var(--trh,50vh)}
+#trh{display:flex;align-items:center;gap:8px;padding:2px 8px 4px;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none;border-bottom:1px solid var(--line)}
+#trg{flex:0 0 auto;width:26px;height:5px;border-radius:3px;background:var(--line);margin-right:4px}
+#trw{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#trh button{touch-action:manipulation;cursor:pointer;padding:4px 10px}#trzm,#trzp{font-size:.85rem;padding:4px 8px !important}#trh button:disabled{opacity:.45;cursor:default}
+@media(max-width:520px){#trh{gap:5px;padding:2px 5px 4px}#trh button{padding:4px 7px}#trzm,#trzp{padding:4px 6px !important}#trg{display:none}}
+.ref{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#trt,#trn{flex:1;width:100%;max-width:50em;margin:0 auto;border:0;resize:none;padding:12px 16px;font:inherit;font-size:calc(1.08rem*var(--trz,1));line-height:1.7;background:var(--card);color:inherit;outline:none;box-sizing:border-box}
+#trn{overflow:auto;white-space:pre-wrap;overflow-wrap:break-word;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:text}#trn.ed{padding-bottom:55%}
+#trn mark.tn{background:rgba(46,160,67,.3);color:inherit;border-bottom:2px solid #2ea043;border-radius:2px;cursor:pointer}#trn mark.tn.pend{background:rgba(46,160,67,.12);border-bottom-style:dashed}
+#trn .orf{margin-top:1.5em;border-top:1px solid var(--line);padding-top:.6em;font-size:.9rem}#trn .orf div{cursor:pointer;padding:3px 0}
+body.trnm #trt{display:none}body.trnm #trmk,body.trnm #trdn,body.trnm #trup{display:none}body.trnm #trnm{background:#2ea043;border-color:#2ea043;color:#fff}
+#trnb{position:absolute;left:0;right:0;bottom:0;max-height:58%;background:var(--card);border-top:2px solid #2ea043;padding:8px 14px 10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 -3px 10px rgba(0,0,0,.12)}#trnb[hidden]{display:none}
+#trnb .hd{display:flex;align-items:center;gap:8px}#trnb .sp{flex:1}#trnb textarea{width:100%;min-height:5em;font:inherit;font-size:1rem;box-sizing:border-box;padding:8px;resize:vertical;max-width:50em;margin:0 auto}
+body.trop nav [data-view=tr]{background:#a84b00;border-color:#a84b00;color:#fff}
+@media(min-width:701px){body.panel #trp{right:clamp(340px,22.5rem,46vw)}body:has(aside.open.wide) #trp{right:max(min(520px,100%),min(32.5rem,60vw))}}
+
+#bxo{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:2vh 2vw}
+#bxo .bxc{background:var(--card);border:1px solid var(--line);border-radius:12px;width:min(920px,100%);height:100%;display:flex;flex-direction:column;overflow:hidden}
+#bxo .bxh{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line)}#bxo .sp{flex:1}
+#bxo iframe{flex:1;border:0;width:100%;background:#fff}#bxo p{margin:4px 12px;font-size:.8rem}
+#selm{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:flex;align-items:center;justify-content:center}.selbox{background:var(--bg);color:var(--fg);border:1px solid var(--bd,#888);border-radius:10px;width:min(34em,94vw);max-height:88vh;display:flex;flex-direction:column;padding:.6em}.selh{display:flex;gap:.8em;align-items:center;padding:.3em .2em}.selh .mut{margin-left:auto}.selb{overflow:auto;flex:1;padding:.2em}.selb summary{cursor:pointer;padding:.25em 0}.sela{margin:.2em 0 .5em 1.2em}.selw{display:grid;grid-template-columns:repeat(auto-fill,minmax(11em,1fr));gap:.1em .8em;margin-left:1.4em;font-size:.92em}.selw label,.sela>label{display:block}.selbtn{margin-left:.3em;padding:.1em .45em}
+</style>
+<style>.v{position:relative;padding-right:1.5em}.cm{position:absolute !important;right:.2em;top:.62em;display:block !important;width:.8em !important;min-width:0 !important;height:.8em !important;min-height:0 !important;padding:0 !important;margin:0 !important;border:0 !important;border-radius:50% !important;background:#f28c28 !important;cursor:pointer}.cm:hover{outline:2px solid var(--line)}
+.v.verse{grid-template-columns:minmax(0,1fr) 4.4em !important}.ref{white-space:nowrap}
+#ced{min-height:11em;border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--card);line-height:1.7;outline:none;max-width:44em}
+#ced:focus{box-shadow:0 0 0 2px var(--np)}#ced:empty:before{content:attr(data-ph);color:var(--mut)}
+#ced ul,#ced ol{margin:.4em 0 .4em 1.4em}.cpass{max-width:44em;margin:0 0 14px;padding:10px 14px;border-left:3px solid var(--np);font-size:1.15rem;line-height:1.8}
+.nt td:nth-child(1),.nt td:nth-child(2),.nt td:nth-child(3),.nt td:nth-child(5){white-space:nowrap}.nt td:nth-child(4){min-width:14em}
+.cnote ul,.cnote ol{margin:.3em 0 .3em 1.3em}.cnote p{margin:.3em 0}</style>
+<style>.ref{cursor:pointer;-webkit-tap-highlight-color:transparent}.ref .n{display:inline-block;border-radius:5px;min-width:1.6em;text-align:center}
+.ref:hover .n{outline:1px dashed var(--mut)}.ref.mk .n{background:#a84b00;color:#fff;padding:0 .45em;font-weight:700}.ref.mk:hover .n{outline:0}
+.v.flash{background:var(--nl);transition:background 1.2s}
+#mktoast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9;background:#a84b00;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:92vw;font-size:.95rem}
+.mkw{margin:18px 0 6px;font-size:1.1rem}.mkr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);max-width:44em}
+.mkr .txt{font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mkr button[data-mkgo]{background:#f28c28;border-color:#f28c28;color:#1a1a1a;white-space:nowrap}
+.mkr button[data-mkdel]{padding:4px 10px}.mkr .mkn{grid-column:1/-1}.mknote{white-space:pre-wrap;font-size:.95rem;margin:2px 0 4px}.mkn summary{font-size:.85rem}.mkn textarea{width:100%;min-height:5em;margin-top:4px}
+nav button[data-view] svg{width:1.25em;height:1.25em;vertical-align:-.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav button[data-ic]{padding:7px 12px}.mkh{max-width:44em;color:var(--mut)}</style>
+<style>.v.cur{background:rgba(242,140,40,.25);border-radius:4px}</style>
+</head>
+<body>
+<header><div id="zoom"><button data-zoom="-1" aria-label="Disminuir la letra">A−</button><button data-zoom="1" aria-label="Aumentar la letra">A+</button></div><nav id="nav"></nav><div id="htit" lang="grc" hidden></div><div id="back" hidden></div></header>
+<main id="main"></main>
+<footer><details><summary class="lnk">Fuentes, licencias y avisos · versión 1</summary><p>Las búsquedas ignoran acentos y espíritus salvo que marques la casilla; un asterisco final busca por comienzo de palabra. «Atribución dudosa» marca textos cuya autoría o cuya forma transmitida son discutidas (obras platónicas de autenticidad dudosa o rechazada, <i>Reso</i>, epigramas de la Antología atribuidos a poetas arcaicos, fragmentos de Hesíodo, <i>El escudo</i>, <i>Versos de oro</i>…); es una clasificación orientativa y editorial mía, no un dato de la fuente. La asignación de géneros (épica, presocráticos, lírica, tragedia, comedia, historiografía, filosofía) también es mía y simplificadora: p. ej., el <i>Cíclope</i> de Eurípides, drama satírico, figura bajo «Tragedia», y las elegías de Teognis bajo «Lírica».</p><h3>Qué contiene y qué no</h3><p>Solo el material que ofrece GLAUx: Homero (<i>Ilíada</i>, <i>Odisea</i>), 32 de los 33 himnos homéricos (falta el 8), Hesíodo, parte de la lírica (Arquíloco, Teognis, Píndaro, Baquílides y epigramas de la Antología), los presocráticos Heráclito, Jenófanes, Tales y Ferécides, las siete tragedias conservadas de Esquilo y de Sófocles, las diecinueve de Eurípides (con el <i>Cíclope</i> y el <i>Reso</i>), once comedias de Aristófanes, Tucídides y los diálogos de Platón. No se incluyen los fragmentos de los trágicos ni todavía ningún orador. Faltan, entre otros, Safo, Alceo, Alcmán, Estesícoro, Solón, Parménides, Empédocles y Anaxágoras. Según GLAUx, los versos 1-48 de la <i>Ifigenia en Áulide</i> no figuran en el texto (la numeración empieza en el verso 49).</p><h3>Fiabilidad</h3><p>Lemas y análisis proceden de GLAUx y son en su mayoría automáticos (en el panel se indica). El texto no tiene aparato crítico: coteja una edición crítica antes de citar. La numeración es la de GLAUx y puede diferir de la de otras ediciones: libro.verso en Homero, número de verso en tragedia, comedia y Hesíodo, oda.verso en Píndaro y Baquílides, página y letra de Stephanus en Platón, libro.capítulo.sección en Tucídides, fragmento.verso en los fragmentarios (que puede no coincidir con Diels–Kranz). La división en discursos de <i>El banquete</i> es una ayuda aproximada añadida a la aplicación; en los diálogos narrados GLAUx solo marca como hablantes al narrador y a su interlocutor. Las tablas de frecuencia por género cuentan los lemas analizados: no son estadísticas de un corpus equilibrado, pues cada género tiene un tamaño muy distinto.</p><h3>Fuentes y licencia</h3><p>Diccionario: A. Bailly, <i>Dictionnaire grec-français</i>, edición Bailly 2020 Hugo Chávez, versión StarDict 4.8. © Gérard Gréco, André Charbonnet, Mark De Wilde y Bernard Maréchal. Licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>: sin uso comercial ni modificaciones. Se incluyen, con su texto íntegro, solo las entradas correspondientes a los lemas de estas obras. <a href="http://gerardgreco.free.fr/spip.php?article24" target="_blank" rel="noopener">Proyecto original</a>. Esta licencia es distinta de la de los textos.</p><p>Tipografía New Athena Unicode 5.008, de la Society for Classical Studies, bajo SIL Open Font License.</p><p>Datos: <a href="https://github.com/alekkeersmaekers/glaux" target="_blank" rel="noopener">GLAUx</a> (A. Keersmaekers, 2021), licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Los textos proceden, según GLAUx, de la Perseus Digital Library (Aristófanes, Platón, Tucídides, los tres trágicos, Homero, Hesíodo <i>Teogonía</i>, <i>Trabajos y días</i> y <i>Escudo</i>, himnos, Teognis, Píndaro, Baquílides y los epigramas), de First1KGreek (<i>Definiciones</i>), de Augustana (fragmentos de Hesíodo), aoidoi.org (Arquíloco), ediciones antiguas digitalizadas en archive.org (Demódoco, Terpandro, Heráclito), Zenodo (Jenófanes), remacle.org (Tales) y fysis.cz (<i>Versos de oro</i>); GLAUx no indica la licencia concreta de varios de estos últimos componentes. Modificaciones: normalización a NFC, reunión de palabras divididas y supresión de elementos sintácticos artificiales.</p></details></footer>
+<div id="status" role="status"></div>
+<aside id="side" aria-label="Palabra"></aside>
+<script>
+"use strict";
+const CATALOG={"cat":[["il","Ilíada","Il.","Hom","v",0,111860,"Ἰλιάς","literatura-arcaica","epica","il"],["od","Odisea","Od.","Hom","v",0,87188,"Ὀδύσσεια","literatura-arcaica","epica","od"],["hepigr","Epigramas atribuidos a Homero","Epigr. Hom.","Hom","v",1,22,"Ἐπιγράμματα","literatura-arcaica","epica","hepigr"],["hh1","Himno homérico 1, a Dioniso","H. Hom. 1","Him","v",0,144,"Εἰς Διόνυσον","literatura-arcaica","epica","hh1"],["hh2","Himno homérico 2, a Deméter","H. Hom. 2","Him","v",0,3373,"Εἰς Δήμητραν","literatura-arcaica","epica","hh2"],["hh3","Himno homérico 3, a Apolo","H. Hom. 3","Him","v",0,3813,"Εἰς Ἀπόλλωνα","literatura-arcaica","epica","hh3"],["hh4","Himno homérico 4, a Hermes","H. Hom. 4","Him","v",0,4029,"Εἰς Ἑρμῆν","literatura-arcaica","epica","hh4"],["hh5","Himno homérico 5, a Afrodita","H. Hom. 5","Him","v",0,2047,"Εἰς Ἀφροδίτην","literatura-arcaica","epica","hh5"],["hh6","Himno homérico 6, a Afrodita","H. Hom. 6","Him","v",0,131,"Εἰς Ἀφροδίτην","literatura-arcaica","epica","hh6"],["hh7","Himno homérico 7, a Dioniso","H. Hom. 7","Him","v",0,425,"Εἰς Διόνυσον","literatura-arcaica","epica","hh7"],["hh9","Himno homérico 9, a Ártemis","H. Hom. 9","Him","v",0,57,"Εἰς Ἄρτεμιν","literatura-arcaica","epica","hh9"],["hh10","Himno homérico 10, a Afrodita","H. Hom. 10","Him","v",0,39,"Εἰς Ἀφροδίτην","literatura-arcaica","epica","hh10"],["hh11","Himno homérico 11, a Atenea","H. Hom. 11","Him","v",0,35,"Εἰς Ἀθηνᾶν","literatura-arcaica","epica","hh11"],["hh12","Himno homérico 12, a Hera","H. Hom. 12","Him","v",0,28,"Εἰς Ἥραν","literatura-arcaica","epica","hh12"],["hh13","Himno homérico 13, a Deméter","H. Hom. 13","Him","v",0,20,"Εἰς Δήμητραν","literatura-arcaica","epica","hh13"],["hh14","Himno homérico 14, a la Madre de los dioses","H. Hom. 14","Him","v",0,46,"Εἰς Μητέρα θεῶν","literatura-arcaica","epica","hh14"],["hh15","Himno homérico 15, a Heracles","H. Hom. 15","Him","v",0,61,"Εἰς Ἡρακλέα","literatura-arcaica","epica","hh15"],["hh16","Himno homérico 16, a Asclepio","H. Hom. 16","Him","v",0,33,"Εἰς Ἀσκληπιόν","literatura-arcaica","epica","hh16"],["hh17","Himno homérico 17, a los Dioscuros","H. Hom. 17","Him","v",0,27,"Εἰς Διοσκούρους","literatura-arcaica","epica","hh17"],["hh18","Himno homérico 18, a Hermes","H. Hom. 18","Him","v",0,69,"Εἰς Ἑρμῆν","literatura-arcaica","epica","hh18"],["hh19","Himno homérico 19, a Pan","H. Hom. 19","Him","v",0,336,"Εἰς Πᾶνα","literatura-arcaica","epica","hh19"],["hh20","Himno homérico 20, a Hefesto","H. Hom. 20","Him","v",0,51,"Εἰς Ἥφαιστον","literatura-arcaica","epica","hh20"],["hh21","Himno homérico 21, a Apolo","H. Hom. 21","Him","v",0,38,"Εἰς Ἀπόλλωνα","literatura-arcaica","epica","hh21"],["hh22","Himno homérico 22, a Posidón","H. Hom. 22","Him","v",0,42,"Εἰς Ποσειδῶνα","literatura-arcaica","epica","hh22"],["hh23","Himno homérico 23, a Zeus","H. Hom. 23","Him","v",0,22,"Εἰς Δία","literatura-arcaica","epica","hh23"],["hh24","Himno homérico 24, a Hestia","H. Hom. 24","Him","v",0,33,"Εἰς Ἑστίαν","literatura-arcaica","epica","hh24"],["hh25","Himno homérico 25, a las Musas y Apolo","H. Hom. 25","Him","v",0,51,"Εἰς Μούσας καὶ Ἀπόλλωνα","literatura-arcaica","epica","hh25"],["hh26","Himno homérico 26, a Dioniso","H. Hom. 26","Him","v",0,89,"Εἰς Διόνυσον","literatura-arcaica","epica","hh26"],["hh27","Himno homérico 27, a Ártemis","H. Hom. 27","Him","v",0,132,"Εἰς Ἄρτεμιν","literatura-arcaica","epica","hh27"],["hh28","Himno homérico 28, a Atenea","H. Hom. 28","Him","v",0,111,"Εἰς Ἀθηνᾶν","literatura-arcaica","epica","hh28"],["hh29","Himno homérico 29, a Hestia","H. Hom. 29","Him","v",0,96,"Εἰς Ἑστίαν","literatura-arcaica","epica","hh29"],["hh30","Himno homérico 30, a la Tierra, madre de todos","H. Hom. 30","Him","v",0,133,"Εἰς Γῆν μητέρα πάντων","literatura-arcaica","epica","hh30"],["hh31","Himno homérico 31, a Helio","H. Hom. 31","Him","v",0,131,"Εἰς Ἥλιον","literatura-arcaica","epica","hh31"],["hh32","Himno homérico 32, a Selene","H. Hom. 32","Him","v",0,123,"Εἰς Σελήνην","literatura-arcaica","epica","hh32"],["hh33","Himno homérico 33, a los Dioscuros","H. Hom. 33","Him","v",0,116,"Εἰς Διοσκούρους","literatura-arcaica","epica","hh33"],["theo","Teogonía","Hes. Th.","Hes","v",0,7028,"Θεογονία","literatura-arcaica","epica","th"],["op","Trabajos y días","Op.","Hes","v",0,5856,"Ἔργα καὶ Ἡμέραι","literatura-arcaica","epica","op"],["sc","El escudo de Heracles","Sc.","Hes","v",1,3298,"Ἀσπὶς Ἡρακλέους","literatura-arcaica","epica","sc"],["hfr1","Fragmentos (colección 1)","Fr. 1","Hes","v",1,7999,"Ἀποσπάσματα","literatura-arcaica","epica","hfr1"],["hfr2","Fragmentos (colección 2)","Fr. 2","Hes","v",1,454,"Ἀποσπάσματα","literatura-arcaica","epica","hfr2"],["hastr","Astronomía (fragmentos)","Astr.","Hes","v",1,33,"Ἀστρονομία","literatura-arcaica","epica","hastr"],["her","Heráclito: fragmentos","Heraclit.","Her","s",0,1744,"Ἡράκλειτος — ἀποσπάσματα","literatura-arcaica","presocr","her"],["xen","Jenófanes: fragmentos","Xenoph.","Jen","v",0,364,"Ξενοφάνης — ἀποσπάσματα","literatura-arcaica","presocr","xen"],["thal","Tales: fragmentos","Thal.","Tal","s",1,36,"Θαλῆς — ἀποσπάσματα","literatura-arcaica","presocr","thal"],["pher","Ferécides de Siros: fragmentos","Pherec.","Fer","s",1,19,"Φερεκύδης — ἀποσπάσματα","literatura-arcaica","presocr","pher"],["carm","Versos de oro (pitagóricos)","Carm. aur.","Pit","v",1,542,"Χρυσᾶ ἔπη","literatura-arcaica","presocr","carm"],["arch","Arquíloco: fragmentos","Archil.","Arq","v",0,268,"Ἀρχίλοχος — ἀποσπάσματα","literatura-arcaica","lirica","arch"],["theog","Elegías de Teognis","Thgn.","Teo","v",0,9513,"Θέογνις — Ἐλεγεῖαι","literatura-arcaica","lirica","theog"],["pO","Olímpicas","Pind. O.","Pin","v",0,5874,"Ὀλυμπιονῖκαι","literatura-arcaica","lirica","pO"],["pP","Píticas","Pind. P.","Pin","v",0,7415,"Πυθιονῖκαι","literatura-arcaica","lirica","pP"],["pN","Nemeas","Pind. N.","Pin","v",0,4929,"Νεμεονῖκαι","literatura-arcaica","lirica","pN"],["pI","Ístmicas","Pind. I.","Pin","v",0,2889,"Ἰσθμιονῖκαι","literatura-arcaica","lirica","pI"],["bE","Epinicios de Baquílides","Bacch. Ep.","Baq","v",0,3501,"Ἐπινίκια","literatura-arcaica","lirica","bE"],["bD","Ditirambos de Baquílides","Bacch. Dith.","Baq","v",0,1217,"Διθύραμβοι","literatura-arcaica","lirica","bD"],["simep","Epigramas de Simónides","Simon. Epigr.","Sim","v",1,1552,"Σιμωνίδου ἐπιγράμματα","literatura-arcaica","lirica","simep"],["anep","Epigramas de Anacreonte","Anacr. Epigr.","Ana","v",1,372,"Ἀνακρέοντος ἐπιγράμματα","literatura-arcaica","lirica","anep"],["sapep","Epigramas de Safo","Sapph. Epigr.","Saf","v",1,68,"Σαπφοῦς ἐπιγράμματα","literatura-arcaica","lirica","sapep"],["demo","Demódoco: fragmentos","Demod.","Dem","v",1,96,"Δημόδοκος — ἀποσπάσματα","literatura-arcaica","lirica","demo"],["terp","Terpandro: fragmentos","Terp.","Ter","v",1,60,"Τέρπανδρος — ἀποσπάσματα","literatura-arcaica","lirica","terp"],["a_S","Suplicantes","Supp.","Esq","v",0,4921,"Ἱκέτιδες","graeca","tragedia","a_S"],["a_Pe","Persas","Pers.","Esq","v",0,5176,"Πέρσαι","graeca","tragedia","a_Pe"],["a_Pv","Prometeo encadenado","PV","Esq","v",0,5916,"Προμηθεὺς δεσμώτης","graeca","tragedia","a_Pv"],["a_Se","Siete contra Tebas","Sept.","Esq","v",0,5074,"Ἑπτὰ ἐπὶ Θήβας","graeca","tragedia","a_Se"],["a_Ag","Agamenón","Ag.","Esq","v",0,8172,"Ἀγαμέμνων","graeca","tragedia","a_Ag"],["a_Ch","Coéforos","Ch.","Esq","v",0,5435,"Χοηφόροι","graeca","tragedia","a_Ch"],["a_Eu","Euménides","Eum.","Esq","v",0,5282,"Εὐμενίδες","graeca","tragedia","a_Eu"],["s_Tr","Traquinias","Trach.","Sof","v",0,7295,"Τραχίνιαι","graeca","tragedia","s_Tr"],["s_An","Antígona","Ant.","Sof","v",0,7359,"Ἀντιγόνη","graeca","tragedia","s_An"],["s_Ai","Áyax","Ai.","Sof","v",0,7915,"Αἴας","graeca","tragedia","s_Ai"],["s_OT","Edipo rey","OT","Sof","v",0,9281,"Οἰδίπους τύραννος","graeca","tragedia","s_OT"],["s_El","Electra","El. (S.)","Sof","v",0,8698,"Ἠλέκτρα","graeca","tragedia","s_El"],["s_Ph","Filoctetes","Ph.","Sof","v",0,8823,"Φιλοκτήτης","graeca","tragedia","s_Ph"],["s_OC","Edipo en Colono","OC","Sof","v",0,10390,"Οἰδίπους ἐπὶ Κολωνῷ","graeca","tragedia","s_OC"],["e_Cy","Cíclope (drama satírico)","Cyc.","Eur","v",0,4132,"Κύκλωψ","graeca","tragedia","e_Cy"],["e_Al","Alcestis","Alc.","Eur","v",0,6559,"Ἄλκηστις","graeca","tragedia","e_Al"],["e_Me","Medea","Med.","Eur","v",0,8032,"Μήδεια","graeca","tragedia","e_Me"],["e_Hcld","Heraclidas","Heracl.","Eur","v",0,6195,"Ἡρακλεῖδαι","graeca","tragedia","e_Hcld"],["e_Hi","Hipólito","Hipp.","Eur","v",0,8108,"Ἱππόλυτος","graeca","tragedia","e_Hi"],["e_An","Andrómaca","Andr.","Eur","v",0,7246,"Ἀνδρομάχη","graeca","tragedia","e_An"],["e_He","Hécuba","Hec.","Eur","v",0,7205,"Ἑκάβη","graeca","tragedia","e_He"],["e_Su","Suplicantes (Eurípides)","Supp. (E.)","Eur","v",0,7077,"Ἱκέτιδες","graeca","tragedia","e_Su"],["e_HF","Heracles","HF","Eur","v",0,7912,"Ἡρακλῆς","graeca","tragedia","e_HF"],["e_Io","Ion","Ion (E.)","Eur","v",0,9200,"Ἴων","graeca","tragedia","e_Io"],["e_Tr","Troyanas","Tro.","Eur","v",0,7143,"Τρῳάδες","graeca","tragedia","e_Tr"],["e_El","Electra (Eurípides)","El. (E.)","Eur","v",0,7622,"Ἠλέκτρα","graeca","tragedia","e_El"],["e_IT","Ifigenia entre los tauros","IT","Eur","v",0,8357,"Ἰφιγένεια ἡ ἐν Ταύροις","graeca","tragedia","e_IT"],["e_Hel","Helena","Hel.","Eur","v",0,9862,"Ἑλένη","graeca","tragedia","e_Hel"],["e_Ph","Fenicias","Phoen.","Eur","v",0,9714,"Φοίνισσαι","graeca","tragedia","e_Ph"],["e_Or","Orestes","Or.","Eur","v",0,9850,"Ὀρέστης","graeca","tragedia","e_Or"],["e_Ba","Bacantes","Ba.","Eur","v",0,7581,"Βάκχαι","graeca","tragedia","e_Ba"],["e_IA","Ifigenia en Áulide","IA","Eur","v",0,8993,"Ἰφιγένεια ἡ ἐν Αὐλίδι","graeca","tragedia","e_IA"],["e_Rh","Reso (atribución dudosa)","Rh.","Eur","v",1,5418,"Ῥῆσος","graeca","tragedia","e_Rh"],["ach","Los acarnienses","Ach.","Ari","v",0,7213,"Ἀχαρνῆς","aristofanes-platon","comedia","ach"],["eq","Los caballeros","Eq.","Ari","v",0,8925,"Ἱππῆς","aristofanes-platon","comedia","eq"],["nu","Las nubes","Nu.","Ari","v",0,9663,"Νεφέλαι","aristofanes-platon","comedia","nu"],["v","Las avispas","V.","Ari","v",0,9833,"Σφῆκες","aristofanes-platon","comedia","v"],["pax","La paz","Pax","Ari","v",0,8045,"Εἰρήνη","aristofanes-platon","comedia","pax"],["av","Las aves","Av.","Ari","v",0,10740,"Ὄρνιθες","aristofanes-platon","comedia","av"],["lys","Lisístrata","Lys.","Ari","v",0,8107,"Λυσιστράτη","aristofanes-platon","comedia","lys"],["th","Las tesmoforiantes","Th.","Ari","v",0,7272,"Θεσμοφοριάζουσαι","aristofanes-platon","comedia","th"],["ra","Las ranas","Ra.","Ari","v",0,9189,"Βάτραχοι","aristofanes-platon","comedia","ra"],["ec","Las asambleístas","Ec.","Ari","v",0,7681,"Ἐκκλησιάζουσαι","aristofanes-platon","comedia","ec"],["pl","Pluto","Pl.","Ari","v",0,8126,"Πλοῦτος","aristofanes-platon","comedia","pl"],["thuc","Historia de la guerra del Peloponeso","Thuc.","Tuc","s",0,150122,"Θουκυδίδου Ἱστορίαι","aristofanes-platon","historia","thuc"],["euthphr","Eutifrón","Euthphr.","Pla","s",0,5170,"Εὐθύφρων","aristofanes-platon","filosofia","euthphr"],["ap","Apología de Sócrates","Ap.","Pla","s",0,8749,"Ἀπολογία Σωκράτους","aristofanes-platon","filosofia","ap"],["cri","Critón","Cri.","Pla","s",0,4176,"Κρίτων","aristofanes-platon","filosofia","cri"],["phd","Fedón","Phd.","Pla","s",0,22277,"Φαίδων","aristofanes-platon","filosofia","phd"],["cra","Crátilo","Cra.","Pla","s",0,18123,"Κρατύλος","aristofanes-platon","filosofia","cra"],["tht","Teeteto","Tht.","Pla","s",0,22495,"Θεαίτητος","aristofanes-platon","filosofia","tht"],["sph","Sofista","Sph.","Pla","s",0,15993,"Σοφιστής","aristofanes-platon","filosofia","sph"],["plt","Político","Plt.","Pla","s",0,16953,"Πολιτικός","aristofanes-platon","filosofia","plt"],["prm","Parménides","Prm.","Pla","s",0,15244,"Παρμενίδης","aristofanes-platon","filosofia","prm"],["phlb","Filebo","Phlb.","Pla","s",0,17660,"Φίληβος","aristofanes-platon","filosofia","phlb"],["smp","El banquete","Smp.","Pla","s",0,17348,"Συμπόσιον","aristofanes-platon","filosofia","smp"],["phdr","Fedro","Phdr.","Pla","s",0,16602,"Φαῖδρος","aristofanes-platon","filosofia","phdr"],["alc1","Alcibíades I","Alc. 1","Pla","s",1,10259,"Ἀλκιβιάδης αʹ","aristofanes-platon","filosofia","alc1"],["alc2","Alcibíades II","Alc. 2","Pla","s",1,4175,"Ἀλκιβιάδης βʹ","aristofanes-platon","filosofia","alc2"],["hipparch","Hiparco","Hipparch.","Pla","s",1,2240,"Ἵππαρχος","aristofanes-platon","filosofia","hipparch"],["amat","Los amantes","Amat.","Pla","s",1,2391,"Ἐρασταί","aristofanes-platon","filosofia","amat"],["thg","Téages","Thg.","Pla","s",1,3463,"Θεάγης","aristofanes-platon","filosofia","thg"],["chrm","Cármides","Chrm.","Pla","s",0,8305,"Χαρμίδης","aristofanes-platon","filosofia","chrm"],["la","Laques","La.","Pla","s",0,7663,"Λάχης","aristofanes-platon","filosofia","la"],["ly","Lisis","Ly.","Pla","s",0,6947,"Λύσις","aristofanes-platon","filosofia","ly"],["euthd","Eutidemo","Euthd.","Pla","s",0,12453,"Εὐθύδημος","aristofanes-platon","filosofia","euthd"],["prt","Protágoras","Prt.","Pla","s",0,17530,"Πρωταγόρας","aristofanes-platon","filosofia","prt"],["grg","Gorgias","Grg.","Pla","s",0,26247,"Γοργίας","aristofanes-platon","filosofia","grg"],["men","Menón","Men.","Pla","s",0,9689,"Μένων","aristofanes-platon","filosofia","men"],["hpma","Hipias mayor","Hp. Ma.","Pla","s",1,8448,"Ἱππίας μείζων","aristofanes-platon","filosofia","hpma"],["hpmi","Hipias menor","Hp. Mi.","Pla","s",0,4184,"Ἱππίας ἐλάττων","aristofanes-platon","filosofia","hpmi"],["ion","Ion","Ion","Pla","s",0,3850,"Ἴων","aristofanes-platon","filosofia","ion"],["mx","Menéxeno","Mx.","Pla","s",0,4808,"Μενέξενος","aristofanes-platon","filosofia","mx"],["clit","Clitofonte","Clit.","Pla","s",1,1552,"Κλειτοφῶν","aristofanes-platon","filosofia","clit"],["r","La república","R.","Pla","s",0,88224,"Πολιτεία","aristofanes-platon","filosofia","r"],["ti","Timeo","Ti.","Pla","s",0,23671,"Τίμαιος","aristofanes-platon","filosofia","ti"],["criti","Critias","Criti.","Pla","s",0,4951,"Κριτίας","aristofanes-platon","filosofia","criti"],["min","Minos","Min.","Pla","s",1,2827,"Μίνως","aristofanes-platon","filosofia","min"],["lg","Leyes","Lg.","Pla","s",0,102960,"Νόμοι","aristofanes-platon","filosofia","lg"],["epin","Epínomis","Epin.","Pla","s",1,6311,"Ἐπινομίς","aristofanes-platon","filosofia","epin"],["ep","Cartas","Ep.","Pla","s",1,16963,"Ἐπιστολαί","aristofanes-platon","filosofia","ep"],["def","Definiciones","Def.","Pla","s",1,1717,"Ὅροι","aristofanes-platon","filosofia","def"],["epigr","Epigramas","Epigr.","Pla","s",1,542,"Ἐπιγράμματα","aristofanes-platon","filosofia","epigr"]],"gen":[["epica","Épica"],["presocr","Presocráticos"],["lirica","Lírica"],["tragedia","Tragedia"],["comedia","Comedia"],["historia","Historiografía"],["oradores","Oradores"],["filosofia","Filosofía"]],"auth":{"Hom":"Homero","Him":"Himnos homéricos","Hes":"Hesíodo","Arq":"Arquíloco","Teo":"Teognis","Pin":"Píndaro","Baq":"Baquílides","Sim":"Simónides","Ana":"Anacreonte","Saf":"Safo","Dem":"Demódoco","Ter":"Terpandro","Her":"Heráclito","Jen":"Jenófanes","Tal":"Tales","Fer":"Ferécides de Siros","Pit":"Pitagóricos","Esq":"Esquilo","Sof":"Sófocles","Eur":"Eurípides","Ari":"Aristófanes","Tuc":"Tucídides","Pla":"Platón"},"bfold":{"03b1":["aristofanes-platon","literatura-arcaica","graeca"],"03b2":["aristofanes-platon","literatura-arcaica","graeca"],"03b3":["aristofanes-platon","literatura-arcaica","graeca"],"03b4":["aristofanes-platon","literatura-arcaica","graeca"],"03b5":["aristofanes-platon","literatura-arcaica","graeca"],"03b6":["aristofanes-platon","literatura-arcaica","graeca"],"03b7":["aristofanes-platon","literatura-arcaica","graeca"],"03b8":["aristofanes-platon","literatura-arcaica","graeca"],"03b9":["aristofanes-platon","literatura-arcaica","graeca"],"03ba":["aristofanes-platon","literatura-arcaica","graeca"],"03bb":["aristofanes-platon","literatura-arcaica","graeca"],"03bc":["aristofanes-platon","literatura-arcaica","graeca"],"03bd":["aristofanes-platon","literatura-arcaica","graeca"],"03be":["aristofanes-platon","literatura-arcaica","graeca"],"03bf":["aristofanes-platon","literatura-arcaica","graeca"],"03c0":["aristofanes-platon","literatura-arcaica","graeca"],"03c1":["aristofanes-platon","literatura-arcaica","graeca"],"03c3":["aristofanes-platon","literatura-arcaica","graeca"],"03c4":["aristofanes-platon","literatura-arcaica","graeca"],"03c5":["aristofanes-platon","literatura-arcaica","graeca"],"03c6":["aristofanes-platon","literatura-arcaica","graeca"],"03c7":["aristofanes-platon","literatura-arcaica","graeca"],"03c8":["aristofanes-platon","literatura-arcaica","graeca"],"03c9":["aristofanes-platon","literatura-arcaica","graeca"],"otros":["aristofanes-platon","literatura-arcaica","graeca"]}};
+const VER='g1';const GHDIR='graeca';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bare=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/ς/g,'σ').replace(/[’ʼ᾽']/g,'’');
+const exact=s=>s.normalize('NFC').toLowerCase();
+const KEY='corpus-graecum-v1';
+let store={lemma:{},pass:{},fix:{},com:{},mk:{},pos:{},tr:{},trn:{},hidden:[],ts:{}},saveOk=true;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s)}catch(e){saveOk=false}
+function persist(){blIdx=null;try{localStorage.setItem(KEY,JSON.stringify(store));saveOk=true}catch(e){saveOk=false;alert('Este navegador no permite guardar. Exporta las notas antes de cerrar.')}}
+function save(){persist();if(cfg&&sig(store)!==lastSig)syncSoon()}
+const SYNCK=['lemma','pass','fix','com','mk','pos','tr','trn'],stamp=(k,key)=>{store.ts[k+'|'+key]=Date.now()};
+const CATS=['léxico','gramática','realia','otra'];
+/* las notas de categorías retiradas pasan a «otra» */
+const migrate=()=>{for(const k of['lemma','pass'])for(const n of Object.values(store[k])){if(n.cat==='métrica')n.cat='gramática';if(!CATS.includes(n.cat))n.cat='otra'}};
+migrate();
+/* acceso a los datos privados (GitHub) y sincronización de notas */
+window.__csp=[];document.addEventListener('securitypolicyviolation',e=>window.__csp.push(e.violatedDirective+' '+e.blockedURI));
+const GHK=KEY+'-gh';let cfg=null;try{cfg=JSON.parse(localStorage.getItem(GHK))}catch(e){}
+if(cfg&&!(cfg.repo&&cfg.token))cfg=null;
+if(!cfg)for(const o of['literatura-arcaica-v1','nubes-banquete-v1']){try{const c=JSON.parse(localStorage.getItem(o+'-gh'));if(c&&c.repo&&c.token){cfg=c;localStorage.setItem(GHK,JSON.stringify(c));break}}catch(e){}}
+const GHAPI='https://api.github.com/repos/';
+async function ghFetch(path,accept,method,body){
+ const hd={'Authorization':'Bearer '+cfg.token,'Accept':accept};if(body)hd['Content-Type']='application/json';
+ const r=await fetch(GHAPI+cfg.repo+'/contents/'+(path[0]==='/'?path.slice(1):GHDIR+'/'+path).split('/').map(encodeURIComponent).join('/'),{method:method||'GET',headers:hd,body,cache:'no-store',credentials:'omit'});
+ if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}return r}
+const ghRaw=async p=>(await ghFetch(p,'application/vnd.github.raw+json')).arrayBuffer();
+/* caché local de los datos (IndexedDB) */
+const idb=()=>new Promise((ok,ko)=>{try{const q=indexedDB.open(KEY+'-datos',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error)}catch(e){ko(e)}});
+async function kv(mode,f){const db=await idb();return new Promise((ok,ko)=>{const t=db.transaction('kv',mode),q=f(t.objectStore('kv'));t.oncomplete=()=>{db.close();ok(q&&q.result)};t.onerror=t.onabort=()=>{db.close();ko(t.error)}})}
+const cget=k=>kv('readonly',s=>s.get(k)).catch(()=>null);
+const cput=(k,v)=>kv('readwrite',s=>s.put(v,k)).catch(()=>{});
+const cclear=()=>kv('readwrite',s=>s.clear()).catch(()=>{});
+async function cprune(){try{const ks=await kv('readonly',s=>s.getAllKeys());for(const k of ks||[])if(!String(k).startsWith(VER+'/'))await kv('readwrite',s=>s.delete(k))}catch(e){}}
+/* sincronización de notas: notas.json en el repositorio, fusión por nota y fecha */
+const b64u=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(o)};
+const unb64=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const canon=(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(x=>[x,v[x]])):v;
+const sig=o=>JSON.stringify([o.lemma,o.pass,o.fix,o.com,o.mk,o.pos,o.tr,o.trn,o.ts],canon);
+function merge(a,b){const out={lemma:{},pass:{},fix:{},com:{},mk:{},pos:{},tr:{},trn:{},ts:{}};
+ for(const k of SYNCK){const keys=new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})]);
+  for(const T of [a.ts,b.ts])for(const id in T||{})if(id.startsWith(k+'|'))keys.add(id.slice(k.length+1));
+  for(const key of keys){const id=k+'|'+key,ta=(a.ts||{})[id]||0,tb=(b.ts||{})[id]||0,ea=(a[k]||{})[key],eb=(b[k]||{})[key];let e,t=Math.max(ta,tb);
+   if(ea&&eb&&JSON.stringify(ea)===JSON.stringify(eb))e=ea;
+   else if(ta>tb)e=ea;else if(tb>ta)e=eb;
+   else if(ea&&eb){e=(k==='fix'||k==='mk'||k==='pos'||k==='tr')?ea:Object.assign({},ea,{text:ea.text+(k==='com'?'<hr>':'\n— otra copia —\n')+eb.text});t=Date.now()}
+   else e=ea||eb;
+   if(e)out[k][key]=e;if(t)out.ts[id]=t}}
+ return out}
+let lastSig=sig(store),busy=false,again=false,tmr=0,lastSync=0,synMsg='';
+function setSyn(m){synMsg=m;const e=$('#syn');if(e)e.textContent=m}
+const syncSoon=()=>{clearTimeout(tmr);tmr=setTimeout(syncNow,2500)};
+
+function legacyRemap(d,ren){const o={ts:{}},rk=(k,key)=>{if(!ren)return key;if(['pass','fix','com','mk','trn'].includes(k)){const i=key.indexOf(':'),w=key.slice(0,i);return ren[w]?ren[w]+key.slice(i):key}if(k==='tr'&&ren[key])return ren[key];return key};
+ for(const k of SYNCK){o[k]={};if(k==='pos')continue;for(const [key,v] of Object.entries(d[k]||{})){let nv=v;if(k==='com'&&ren&&nv&&typeof nv.text==='string')for(const [a,b] of Object.entries(ren))nv=Object.assign({},nv,{text:nv.text.split('data-pl="'+a+':').join('data-pl="'+b+':')});o[k][rk(k,key)]=nv}}
+ for(const id in d.ts||{}){const i=id.indexOf('|'),kd=id.slice(0,i);if(kd==='pos'||!SYNCK.includes(kd))continue;o.ts[kd+'|'+rk(kd,id.slice(i+1))]=d.ts[id]}return o}
+async function legacyNotes(){let out=null,n=0;
+ for(const [dir,ren] of [['aristofanes-platon',null],['literatura-arcaica',{th:'theo'}]]){
+  try{const r=await ghFetch('/'+dir+'/notas.json','application/vnd.github+json'),j=await r.json();const d=JSON.parse(j.content?unb64(j.content):new TextDecoder().decode(await ghRaw('/'+dir+'/notas.json')));
+   const x=legacyRemap(d,ren);out=out?merge(out,x):merge(x,{});n++}catch(e){if(e.status!==404&&!(e instanceof SyntaxError))throw e}}
+ if(n)setSyn('Importadas las notas de las aplicaciones anteriores.');return out}
+async function pullNotes(){let r;try{r=await ghFetch('notas.json','application/vnd.github+json')}catch(e){if(e.status===404)return{sha:null,data:await legacyNotes(),legacy:1};throw e}
+ const j=await r.json();const txt=j.content?unb64(j.content):new TextDecoder().decode(await ghRaw('notas.json'));
+ let d;try{d=JSON.parse(txt)}catch(e){throw new Error('notas.json ilegible')}
+ if(!d||typeof d!=='object')throw new Error('notas.json ilegible');return{sha:j.sha,data:d}}
+async function syncNow(){if(!cfg)return;if(busy){again=true;return}busy=true;clearTimeout(tmr);setSyn('Sincronizando…');
+ try{for(let i=0;i<4;i++){
+   const r=await pullNotes(),m=r.data?merge(store,r.data):{lemma:store.lemma,pass:store.pass,fix:store.fix,com:store.com,mk:store.mk,pos:store.pos,tr:store.tr,trn:store.trn,ts:store.ts};
+   if(sig(m)!==sig(store)){Object.assign(store,m);migrate();persist();applyFixes();paint();trRemote();if(view==='notas')show('notas');else posApply()}
+   if(r.data&&!r.legacy&&sig(m)===sig(r.data)){break}
+   try{await ghFetch('notas.json','application/vnd.github+json','PUT',JSON.stringify(Object.assign({message:'notas '+new Date().toISOString(),content:b64u(JSON.stringify(Object.assign({v:1,app:GHDIR},m)))},r.sha?{sha:r.sha}:{})));break}
+   catch(e){if((e.status===409||e.status===422)&&i<3)continue;throw e}}
+  lastSig=sig(store);lastSync=Date.now();setSyn('Sincronizado a las '+new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})+'.')}
+ catch(e){const m=e.status===401||e.status===403?'El token no es válido o ha caducado: no se pueden sincronizar las notas.':e.status===404?'No se encuentra el repositorio de notas.':'Sin conexión o sin respuesta: las notas se guardan aquí y se sincronizarán más tarde.';setSyn(m);if(e.status===401||e.status===403||e.status===404)status(m),setTimeout(()=>status(''),6000)}
+ finally{busy=false;if(again){again=false;syncSoon()}}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cfg&&Date.now()-lastSync>60000)syncNow()});
+window.addEventListener('online',()=>{if(cfg)syncNow()});
+
+const POS={n:'sustantivo',v:'verbo',a:'adjetivo',d:'adverbio',l:'artículo',g:'partícula',c:'conjunción',b:'conjunción',r:'preposición',p:'pronombre',m:'numeral',i:'interjección',x:'otra'};
+const F=[null,
+ ['Persona',{1:'1.ª',2:'2.ª',3:'3.ª'}],
+ ['Número',{s:'singular',p:'plural',d:'dual'}],
+ ['Tiempo',{p:'presente',i:'imperfecto',f:'futuro',a:'aoristo',r:'perfecto',l:'pluscuamperfecto',t:'futuro perfecto'}],
+ ['Modo',{i:'indicativo',s:'subjuntivo',o:'optativo',m:'imperativo',n:'infinitivo',p:'participio'}],
+ ['Voz',{a:'activa',m:'media',p:'pasiva',e:'medio-pasiva'}],
+ ['Género',{m:'masculino',f:'femenino',n:'neutro'}],
+ ['Caso',{n:'nominativo',g:'genitivo',d:'dativo',a:'acusativo',v:'vocativo'}],
+ ['Grado',{c:'comparativo',s:'superlativo'}]];
+const morph=t=>[POS[t[0]]||t[0]||'sin análisis'].concat(F.slice(1).map((f,i)=>f[1][t[i+1]]).filter(Boolean)).join(', ');
+const FUNC=new Set(['l','g','c','b','r','p']);
+/* carga de datos por obra */
+const META={},ORDER=[];
+for(const [key,title,abbr,auth,kind,disp,n,gt,fold,au,file] of CATALOG.cat){META[key]={key,title,abbr,au,auth,kind,disp,n,fold,file};ORDER.push(key)}
+const AUX=[...new Set(ORDER.map(k=>META[k].auth))].filter(a=>ORDER.filter(k=>META[k].auth===a).length>1);
+const SEL=(()=>{try{return JSON.parse(localStorage.getItem(KEY+'-sel'))||{}}catch(e){return {}}})();
+const GEN=Object.fromEntries(CATALOG.gen),AUTH=GEN,AUSH=GEN,AU=CATALOG.gen.map(g=>g[0]).filter(g=>CATALOG.cat.some(c=>c[9]===g));
+const W={},byId={},PACK={},waiting={};
+function status(m){const e=$('#status');e.textContent=m||'';e.style.display=m?'block':'none'}
+function getPack(name,dir){dir=dir||(META[name]?META[name].fold:'graeca');const wk=dir+'/'+name;if(waiting[wk])return waiting[wk];
+ return waiting[wk]=(async()=>{try{const ck=VER+'/'+wk;let buf=await cget(ck);
+  if(!buf){buf=await ghRaw('/'+dir+'/datos/'+(META[name]?META[name].file:name)+'.gz');cput(ck,buf)}
+  const u=new Uint8Array(buf);if(u[0]!==0x1f||u[1]!==0x8b)return JSON.parse(new TextDecoder().decode(buf));
+  return JSON.parse(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}catch(e){delete waiting[wk];throw e}})()}
+function build(k,d){const m=META[k],w=W[k]=Object.assign({},m,{speakers:d.speakers});let open=false;
+ w.list=d.tokens.map((r,i)=>{const a=r[4]?[]:null;if(a)for(let j=0;j<r[4].length;j+=2)a.push([d.lemmas[r[4][j]],d.tags[r[4][j+1]]]);
+  const t={w:k,i,id:r[0],f:r[1],r:d.refs[r[2]],s:d.speakers[r[3]],a,auto:r[5],q:0};
+  if(!a&&t.f==='"'){open=!open;t.q=open?1:2}
+  if(a){t.orig=a;const key=k+':'+t.id;byId[key]=t;if(store.fix[key])t.a=store.fix[key].map(x=>x.slice())}return t});
+ w.words=w.list.filter(t=>t.a)}
+let FREQ={},BYWORK={};
+const UNITS={},AUNITS=Object.fromEntries(AU.map(a=>[a,0]));
+function setFreq(raw){BYWORK=raw;for(const l in raw){const x=raw[l],s=AU.map(()=>0);for(let i=0;i<x.length;i+=2){const k=ORDER[x[i]],a=META[k].au;s[AU.indexOf(a)]+=x[i+1];UNITS[k]=(UNITS[k]||0)+x[i+1];AUNITS[a]+=x[i+1]}FREQ[l]=s}}
+const per=(n,total)=>total?(n*10000/total).toLocaleString('es',{minimumFractionDigits:1,maximumFractionDigits:1}):'—';
+function lemmaStats(l){const has=Object.prototype.hasOwnProperty.call(BYWORK,l),x=has?BYWORK[l]:[],n={};for(let i=0;i<x.length;i+=2)n[ORDER[x[i]]]=x[i+1];
+ const f=has?FREQ[l]:AU.map(()=>0),au=AU,tot=a=>ORDER.filter(k=>META[k].au===a).length,inw=a=>Object.keys(n).filter(k=>META[k].au===a).length;
+ const link=(scope,text)=>`<span class="lnk" data-lemma="${esc(l)}" data-scope="${scope}">${text}</span>`;
+ const works=a=>{const keys=Object.keys(n).filter(k=>META[k].au===a).sort((p,q)=>n[q]-n[p]);return keys.length?table([AUTH[a],'Veces','por 10 000'],keys.map(k=>[link(k,esc(META[k].title)),n[k],per(n[k],UNITS[k])])):`<p class="mut">No aparece en ${AUTH[a]}.</p>`};
+ return table(['',...au.map(a=>AUSH[a])],[['Apariciones',...f],['por 10 000',...au.map((a,i)=>per(f[i],AUNITS[a]))],['Obras',...au.map(a=>inw(a)+' de '+tot(a))],['Pasajes',...au.map((a,i)=>f[i]?link(a,'ver'):'—')]])
+ +`<details><summary class="lnk">Por obra</summary>${au.map(works).join('')}</details>`}
+async function ensure(keys){const todo=keys.filter(k=>!W[k]);let i=0;
+ try{for(const k of todo){status(`Cargando ${++i}/${todo.length}: ${META[k].title}…`);const d=await getPack(k);if(!W[k])build(k,d);await new Promise(r=>setTimeout(r))}}
+ catch(e){alert(e.message+'. Comprueba la conexión. Se necesita un navegador reciente.');throw e}finally{status('')}}
+function applyFixes(){for(const key in byId){const t=byId[key];t.a=store.fix[key]?store.fix[key].map(x=>x.slice()):t.orig}}
+const words=keys=>keys.flatMap(k=>W[k].words);
+/* ambitos */
+const SCOPES=Object.assign({all:['Todo',()=>ORDER]},Object.fromEntries(AU.map(a=>[a,['Género: '+AUTH[a],()=>ORDER.filter(k=>META[k].au===a)]])),Object.fromEntries(AUX.map(a=>['au_'+a,['Autor: '+CATALOG.auth[a],()=>ORDER.filter(k=>META[k].auth===a)]])),{selA:['Mi selección A',()=>(SEL.A||[]).filter(k=>META[k])],selB:['Mi selección B',()=>(SEL.B||[]).filter(k=>META[k])],Ps:['Todo sin obras de atribución dudosa',()=>ORDER.filter(k=>!META[k].disp)]});
+const keysOf=v=>SCOPES[v]?SCOPES[v][1]():[v];
+const scopeName=v=>SCOPES[v]?SCOPES[v][0]:META[v].title;
+const workOpts=()=>[...new Set(ORDER.map(k=>META[k].auth))].map(a=>`<optgroup label="${esc(CATALOG.auth[a])}">${ORDER.filter(k=>META[k].auth===a).map(k=>`<option value="${k}">${esc(META[k].title)}${META[k].disp?' (atribución dudosa)':''}</option>`).join('')}</optgroup>`).join('');
+const scopeSel=(id,val)=>`<select id="${id}" data-val="${val}" aria-label="Ámbito"><option value="all">Todo</option><optgroup label="Géneros">${AU.map(a=>`<option value="${a}">${AUTH[a]}</option>`).join('')}</optgroup><optgroup label="Autores">${AUX.map(a=>`<option value="au_${a}">${esc(CATALOG.auth[a])}</option>`).join('')}</optgroup><optgroup label="Mis selecciones"><option value="selA">Mi selección A</option><option value="selB">Mi selección B</option></optgroup><option value="Ps">Todo sin obras de atribución dudosa</option>${workOpts()}</select><button type="button" class="selbtn" data-selpick="1" title="Definir mis selecciones A y B" aria-label="Definir mis selecciones">☰</button>`;
+const initSel=()=>document.querySelectorAll('#main select[data-val]').forEach(e=>e.value=e.dataset.val);
+/* diccionario */
+const bkey=l=>l.replace(/[0-9]+$/,'').normalize('NFC');
+const bonline=l=>`<a href="https://bailly.app/forme/${encodeURIComponent(bkey(l))}" data-bx="1">Buscar en Bailly.app ↗</a>`;
+async function bpack(c){const ps=await Promise.all(CATALOG.bfold[c].map(f=>getPack('b-'+c,f))),o={index:{},entries:{},approx:[]};for(const p of ps){Object.assign(o.index,p.index);Object.assign(o.entries,p.entries);o.approx.push(...p.approx)}return o}
+async function bentry(l){const k=bkey(l);let c='otros';for(const ch of k.toLowerCase().normalize('NFD'))if(ch>='α'&&ch<='ω'){c=(ch==='ς'?'σ':ch).charCodeAt(0).toString(16).padStart(4,'0');break}
+ let B=null;if(CATALOG.bfold[c]){try{B=await bpack(c)}catch(e){return `<p class="mut">No se pudo cargar el diccionario. ${bonline(l)}</p>`}}
+ if(!B||!Object.prototype.hasOwnProperty.call(B.index,k))return `<p class="mut">Sin entrada incluida para este lema. ${bonline(l)}</p>`;
+ return (B.approx.includes(k)?'<p class="mut">Coincidencia aproximada: comprueba que es la palabra.</p>':'')
+ +B.index[k].map(w=>`<div class="entry"><b>${esc(w)}</b> ${B.entries[w]}</div>`).join('')
+ +`<p class="mut">Bailly 2020 Hugo Chávez, v. 4.8 · © Gérard Gréco et al. · CC BY-NC-ND 4.0 · ${bonline(l)}</p>`}
+const cite=t=>META[t.w].abbr+' '+t.r;
+const join=ts=>ts.reduce((s,t)=>s+(t.a||t.f==='—'?' ':'')+t.f,'').trim();
+const context=(t,n=7)=>{const L=W[t.w].list;return [join(L.slice(Math.max(0,t.i-n),t.i)),join(L.slice(t.i+1,t.i+1+n))]};
+const kwic=(t,n)=>{const[a,b]=context(t,n);return `<span class="txt">${esc(a)} <b>${esc(t.f)}</b> ${esc(b)}</span>`};
+const go=t=>`<span class="lnk" data-go="${t.w}:${t.id}">${esc(cite(t))}</span>`;
+const ntable=(a,b)=>table(a,b).replace('<table>','<table class="nt">');
+const table=(head,rows)=>`<div class="scroll"><table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+const csv=rows=>'﻿'+rows.map(r=>r.map(c=>'"'+String(c).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"').join(';')).join('\r\n');
+
+function selSave(){try{localStorage.setItem(KEY+'-sel',JSON.stringify(SEL))}catch(e){}}
+function selPick(){let which='A';const box=document.createElement('div');box.id='selm';
+ const draw=()=>{const cur=new Set(SEL[which]||[]);
+  box.innerHTML=`<div class="selbox" role="dialog" aria-label="Mis selecciones"><div class="selh"><b>Mis selecciones</b><label><input type="radio" name="sw" value="A" ${which==='A'?'checked':''}> A</label><label><input type="radio" name="sw" value="B" ${which==='B'?'checked':''}> B</label><span class="mut">${cur.size} obras</span><button id="selx" aria-label="Cerrar">✕</button></div><div class="selb">`
+  +AU.map(g=>{const ks=ORDER.filter(k=>META[k].au===g);return `<details data-g="${g}"><summary><input type="checkbox" data-g="${g}" ${ks.every(k=>cur.has(k))?'checked':''}> <b>${esc(AUTH[g])}</b> <span class="mut">${ks.filter(k=>cur.has(k)).length}/${ks.length}</span></summary>`
+   +[...new Set(ks.map(k=>META[k].auth))].map(a=>{const kk=ks.filter(k=>META[k].auth===a);return `<div class="sela"><label><input type="checkbox" data-a="${a}" ${kk.every(k=>cur.has(k))?'checked':''}> <b>${esc(CATALOG.auth[a])}</b></label><div class="selw">${kk.map(k=>`<label><input type="checkbox" data-k="${k}" ${cur.has(k)?'checked':''}> ${esc(META[k].title)}</label>`).join('')}</div></div>`}).join('')+`</details>`}).join('')
+  +`</div><div class="selh"><button id="selc">Vaciar</button><button id="selok">Hecho</button></div></div>`};
+ const redraw=()=>{const op=[...box.querySelectorAll('details')].map(d=>d.open),sc=box.querySelector('.selb')?box.querySelector('.selb').scrollTop:0;draw();box.querySelectorAll('details').forEach((d,i)=>d.open=op[i]);box.querySelector('.selb').scrollTop=sc};
+ draw();document.body.appendChild(box);
+ box.onchange=e=>{const t=e.target;if(t.name==='sw'){which=t.value;redraw();return}const s=new Set(SEL[which]||[]),set=(ks,on)=>ks.forEach(k=>on?s.add(k):s.delete(k));
+  if(t.dataset.k)set([t.dataset.k],t.checked);else if(t.dataset.a)set(ORDER.filter(k=>META[k].auth===t.dataset.a),t.checked);else if(t.dataset.g)set(ORDER.filter(k=>META[k].au===t.dataset.g),t.checked);
+  SEL[which]=ORDER.filter(k=>s.has(k));selSave();redraw()};
+ box.onclick=e=>{const i=e.target.id;if(i==='selx'||i==='selok'||e.target===box)box.remove();else if(i==='selc'){SEL[which]=[];selSave();redraw()}}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-selpick]'))selPick()});
+/* vistas */
+let view='leer',cur='il',sel=null,page=0,searchScope=null;
+const VIEWS={leer:'Leer',buscar:'Buscar',vocab:'Estadísticas',notas:'Notas',marc:'Marcadores',tr:'Traducción'};
+const M=$('#main');
+new MutationObserver(()=>{const e=$('#htit'),t=view==='leer'?GTIT[cur]||'':'';e.textContent=t;e.hidden=!t}).observe(M,{childList:true});
+async function show(v){view=v;closeSide();$('#nav').innerHTML=Object.entries(VIEWS).map(([k,n])=>`<button data-view="${k}" class="${k===v?'on':''}"${navi(k,n)}</button>`).join('');window.scrollTo(0,0);await R[v]();window.scrollTo(0,0)}
+const GUIDE=[['172a','Prólogo'],['178a','Fedro'],['180c','Pausanias'],['185e','Erixímaco'],['189c','Aristófanes'],['194e','Agatón'],['199c','Sócrates'],['201d','Diotima'],['215a','Alcibíades']];
+const noted=t=>{const c=['w'];if(t.a.some(x=>{const n=store.lemma[x[0]];return n&&!store.hidden.includes(n.cat)}))c.push('nl');const p=store.pass[t.w+':'+t.id];if(p&&!store.hidden.includes(p.cat))c.push('np');return c.join(' ')};
+function paint(){document.querySelectorAll('.w[data-k]').forEach(e=>{const t=byId[e.dataset.k];e.className=noted(t)+(sel===t?' sel':'')})}
+/* paginas de lectura */
+function pagesOf(w){if(w.pages)return w.pages;const P=[0];let n=0;w.list.forEach((t,i)=>{if(!t.a)return;if(n>=3000&&i&&t.r!==w.lastRef){P.push(i);n=0}n++;w.lastRef=t.r});return w.pages=P}
+const pageOfIndex=(w,i)=>{const P=pagesOf(w);let p=0;while(p+1<P.length&&P[p+1]<=i)p++;return p};
+const pageSlice=(w,p)=>{const P=pagesOf(w);return w.list.slice(P[p],P[p+1]===undefined?w.list.length:P[p+1])};
+const GTIT=Object.fromEntries(CATALOG.cat.map(c=>[c[0],c[7]]));
+async function renderRead(){const key=cur;M.innerHTML='<p class="mut">Cargando…</p>';await ensure([key]);if(view!=='leer'||cur!==key)return;
+ const d=W[key],P=pagesOf(d);page=Math.min(page,P.length-1);const toks=pageSlice(d,page),verse=d.kind==='v';
+ const label=p=>{const s=pageSlice(d,p).filter(t=>t.a);return s[0].r+'–'+s[s.length-1].r};
+ const pager=P.length>1?`<div class="bar pg"><button data-page="${page-1}" ${page?'':'disabled'} aria-label="Anterior" title="Anterior">‹</button><select class="pages" aria-label="Tramo">${P.map((x,p)=>`<option value="${p}" ${p===page?'selected':''}>${esc(label(p))}</option>`).join('')}</select><button data-page="${page+1}" ${page<P.length-1?'':'disabled'} aria-label="Siguiente" title="Siguiente">›</button></div>`:'';
+ let h=`<div class="bar"><select id="work" aria-label="Obra">${workOpts()}</select><input id="jump" size="9" placeholder="${'p. ej. '+esc(d.words[Math.min(5,d.words.length-1)].r)}" aria-label="Ir a" enterkeyhint="go">${key==='smp'?`<select id="guide"><option value="">Discursos (aprox.)</option>${GUIDE.map(g=>`<option value="${g[0]}">${g[1]} · ${g[0]}</option>`).join('')}</select>`:''}<span class="cats mut" role="group" aria-label="Resaltar notas" title="Resaltar notas">${CATS.map(c=>`<label><input type="checkbox" data-cat="${c}" ${store.hidden.includes(c)?'':'checked'}> ${c}</label>`).join(' ')}</span></div>${pager}<div class="txt">`;
+ let ref=null,spk=null,buf='',lastGrp=null;const shown=new Set();
+ const mkd=r=>!!store.mk[key+':'+r],mka=r=>{const o=store.mk[key+':'+r];return ` data-mk="${esc(key+':'+r)}"${o&&o.note?` title="${esc(o.note)}"`:''}`};
+ const bli=r=>{const tk=key+':'+r;return blGet(tk).length?`<button class="bl" data-bl="${esc(tk)}" title="Enlazado desde otras notas" aria-label="Enlazado desde otras notas"></button>`:''};
+ const cmi=r=>store.com[key+':'+r]?`<button class="cm" data-com="${esc(key+':'+r)}" title="Comentario" aria-label="Comentario"></button>`:'';
+ const flush=()=>{if(ref!==null){if(verse){const pp=ref.split('.'),last=pp.pop(),grp=pp.join('.'),first=pp.length&&grp!==lastGrp;lastGrp=grp;const n5=/^\d+$/.test(last)&&+last%5===0&&!shown.has(ref);if(n5)shown.add(ref);const lab=first?ref:n5?last:'';h+=`<div class="v verse" data-ref="${esc(ref)}"><div>${buf}</div><span class="ref${mkd(ref)?' mk':''}"${mka(ref)} data-l="${esc(lab)}" data-s="${esc(lab||last)}"><i class="n">${mkd(ref)?esc(lab||last):esc(lab)}</i>${cmi(ref)}${bli(ref)}</span></div>`}else h+=`<div class="v" data-ref="${esc(ref)}"><span class="ref${mkd(ref)?' mk':''}"${mka(ref)} data-l="${esc(ref)}" data-s="${esc(ref)}"><i class="n">${mkd(ref)?esc(ref):esc(ref)}</i>${cmi(ref)}${bli(ref)}</span><div>${buf}</div></div>`}buf=''};
+ for(const t of toks){if(t.a&&(t.r!==ref||t.s!==spk)){const newS=t.s!==spk;flush();if(newS&&t.s)h+=`<div class="spk${verse?' vs':''}">${esc(t.s)}</div>`;ref=t.r;spk=t.s}
+  if(t.q===1)buf+=' "';else if(t.a)buf+=`${d.list[t.i-1]&&d.list[t.i-1].q===1?'':' '}<span class="${noted(t)}" data-k="${t.w}:${t.id}">${esc(t.f)}</span>`;else buf+=(t.f==='—'?' ':'')+esc(t.f)}
+ flush();M.innerHTML=h+'</div>'+pager;$('#work').value=key;
+ $('#work').onchange=e=>{cur=e.target.value;page=0;show('leer')};
+ M.querySelectorAll('.pages').forEach(e=>e.onchange=()=>{page=+e.value;show('leer')});
+ const jump=async v=>{v=v.trim();if(!v)return;let t=d.words.find(t=>t.r===v)||d.words.find(t=>t.r.startsWith(v));if(!t)return alert('No encuentro esa cita.');
+  const p=pageOfIndex(d,t.i);if(p!==page){page=p;await show('leer')}const el=[...M.querySelectorAll('.v')].find(e=>e.dataset.ref===t.r);if(el)el.scrollIntoView()};
+ $('#jump').onkeydown=e=>{if(e.key==='Enter')jump(e.target.value)};
+ if($('#guide'))$('#guide').onchange=e=>jump(e.target.value);
+ M.querySelectorAll('[data-cat]').forEach(c=>c.onchange=()=>{store.hidden=CATS.filter(x=>!M.querySelector(`[data-cat="${x}"]`).checked);save();paint()})}
+function paralelos(box){box.innerHTML=`<h3>Dos lemas cercanos</h3><div class="bar">${scopeSel('s0',cur)}<input id="a" placeholder="primer lema"><input id="b" placeholder="segundo lema"><label>a un máximo de <input id="n" type="number" value="8" min="1" max="100" style="width:5em"> palabras</label><button id="prun">Buscar</button></div><div id="pout"></div>
+<h3>Parejas de lemas comunes a dos ámbitos</h3><p class="mut">Dos palabras léxicas (sustantivo, verbo, adjetivo) a una distancia máxima de cuatro, presentes en ambos. Son candidatas, no <i>loci communes</i> demostrados: el juicio es tuyo. Con ámbitos grandes puede tardar.</p><div class="bar">${scopeSel('s1','tragedia')} y ${scopeSel('s2','comedia')}<button id="auto">Calcular</button></div><div id="out2"></div>`;initSel();
+ $('#prun').onclick=async()=>{const a=bare($('#a').value.trim()),b=bare($('#b').value.trim()),n=+$('#n').value||8,scope=$('#s0').value;if(!a||!b)return;await ensure(keysOf(scope));if(view!=='buscar')return;const res=[];
+  for(const k of keysOf(scope)){const L=W[k].words,has=(t,x)=>t.a.some(y=>bare(y[0])===x);L.forEach((t,i)=>{if(!has(t,a))return;for(let j=Math.max(0,i-n);j<=Math.min(L.length-1,i+n);j++)if(j!==i&&has(L[j],b)){if(a===b&&j<i)continue;res.push([t,L[j],Math.min(i,j),Math.max(i,j),L])}})}
+  $('#pout').innerHTML=`<p class="mut">${res.length} coincidencias${res.length>300?' (se muestran 300)':''}</p>`+table(['Cita','Pasaje'],res.slice(0,300).map(([t,u,i,j,L])=>{const all=W[t.w].list,from=Math.max(0,L[i].i-4),to=L[j].i+5;return [go(t),'<span class="txt">'+all.slice(from,to).map(x=>x===t||x===u?'<b>'+esc(x.f)+'</b>':esc(x.f)).join(' ')+'</span>']}))};
+ $('#auto').onclick=async()=>{const s1=$('#s1').value,s2=$('#s2').value,k1=keysOf(s1),k2=keysOf(s2);if(k1.some(k=>k2.includes(k)))return alert('Los dos ámbitos no deben compartir obras.');await ensure(k1.concat(k2));if(view!=='buscar')return;
+  status('Calculando…');await new Promise(r=>setTimeout(r,30));
+  const scan=(keys,fn)=>{for(const k of keys){const L=W[k].words,c=L.map(t=>t.a.find(x=>'nva'.includes(x[1][0])));for(let i=0;i<L.length;i++){const x=c[i];if(!x)continue;for(let j=i+1;j<=i+4&&j<L.length;j++){const y=c[j];if(y&&y[0]!==x[0])fn(x[0]<y[0]?x[0]+' · '+y[0]:y[0]+' · '+x[0],L[i])}}}};
+  const one=new Map(),both=new Map();
+  scan(k1,(key,t)=>{let v=one.get(key);if(!v)one.set(key,v=[]);if(v.length<6)v.push(t)});
+  scan(k2,(key,t)=>{if(!one.has(key))return;let v=both.get(key);if(!v)both.set(key,v=[]);if(v.length<6)v.push(t)});
+  const score=key=>key.split(' · ').reduce((s,l)=>{const f=FREQ[l]||[1,0];return s+Math.log(f[0]+f[1]||1)},0);
+  const rows=[...both.keys()].map(k=>[k,score(k)]).sort((a,b)=>a[1]-b[1]).slice(0,200);status('');
+  $('#out2').innerHTML=`<p class="mut">${both.size} parejas comunes; primero las formadas por palabras menos frecuentes (máximo 200).</p>`+table(['Lemas',esc(scopeName(s1)),esc(scopeName(s2))],rows.map(([key])=>[`<span class="txt">${esc(key)}</span>`,one.get(key).map(go).join(', '),both.get(key).map(go).join(', ')]))};
+}
+function estad(box){box.innerHTML=`<p class="mut">Compara dos obras o conjuntos. «Todo» y los ámbitos grandes tardan en cargar la primera vez; con ☰ defines tus propias selecciones.</p><div class="bar">${scopeSel('e1','tragedia')} frente a ${scopeSel('e2','comedia')}<button id="srun">Calcular</button></div><div id="sout"></div>`;initSel();
+ $('#srun').onclick=async()=>{const s=[$('#e1').value,$('#e2').value],K=s.map(keysOf);if(K[0].some(k=>K[1].includes(k)))return alert('Los dos ámbitos no deben compartir obras.');await ensure(K[0].concat(K[1]));if(view!=='vocab')return;
+  status('Calculando…');await new Promise(r=>setTimeout(r,30));
+  const c=new Map(),tot=[0,0],pos={},nw=[0,0];
+  K.forEach((keys,x)=>{for(const k of keys)for(const t of W[k].words){nw[x]++;for(const a of t.a){tot[x]++;let e=c.get(a[0]);if(!e)c.set(a[0],e={n:[0,0],pos:a[1][0]});e.n[x]++;(pos[a[1][0]]=pos[a[1][0]]||[0,0])[x]++}}});
+  const L=[...c],name=s.map(x=>esc(scopeName(x))),rate=(n,x)=>(n*10000/tot[x]).toFixed(1);
+  const head=['Lema',name[0],'por 10 000',name[1],'por 10 000'],row=([l,e])=>[`<span class="lnk txt" data-lemma="${esc(l)}">${esc(l)}</span>`,e.n[0],rate(e.n[0],0),e.n[1],rate(e.n[1],1)];
+  const top=f=>L.filter(f).sort((a,b)=>b[1].n[0]+b[1].n[1]-a[1].n[0]-a[1].n[1]).slice(0,50),lex=([,e])=>'nvad'.includes(e.pos);
+  const spk=Object.entries(words(K[0]).reduce((m,t)=>(t.s&&(m[t.s]=(m[t.s]||0)+1),m),{})).sort((a,b)=>b[1]-a[1]).slice(0,40);
+  status('');$('#sout').innerHTML=table(['',name[0],name[1]],[['Palabras en el texto',...nw],['Unidades analizadas',...tot],['Lemas distintos',...[0,1].map(x=>L.filter(([,e])=>e.n[x]).length)],['Lemas con una sola aparición en la comparación',...[0,1].map(x=>L.filter(([,e])=>e.n[x]===1&&e.n[0]+e.n[1]===1).length)]])
+  +'<p class="mut">οὐδέ o una crasis cuentan por dos unidades. Lematización automática: cifras aproximadas.</p><h3>Categorías (%)</h3>'+table(['Categoría',...name],Object.entries(pos).map(([p,v])=>[POS[p]||p,(v[0]*100/tot[0]).toFixed(1),(v[1]*100/tot[1]).toFixed(1)]))
+  +'<h3>Léxico más frecuente</h3>'+table(head,top(lex).map(row))
+  +`<h3>Solo en ${name[0]}</h3>`+table(head,top(x=>lex(x)&&!x[1].n[1]).map(row))
+  +`<h3>Solo en ${name[1]}</h3>`+table(head,top(x=>lex(x)&&!x[1].n[0]).map(row))
+  +(spk.length?`<h3>Palabras por hablante en ${name[0]}</h3>`+table(['Hablante','Palabras'],spk.map(([s,n])=>[esc(s),n])):'')};
+}
+function addSection(title,fill){M.insertAdjacentHTML('afterbegin',`<details class="sec"><summary class="lnk">${title}</summary><div></div></details>`);fill(M.firstElementChild.lastElementChild);initSel()}
+const R={
+leer:renderRead,
+buscar(){const def=searchScope||cur;M.innerHTML=`<div class="bar">${scopeSel('sw',def)}<select id="by"><option value="lemma">Lema</option><option value="form">Forma</option></select><input id="q" placeholder="φροντιζω o φροντ*" autocapitalize="off" autocorrect="off"><label><input type="checkbox" id="acc"> distinguir acentos y espíritus</label></div>
+<div class="bar"><input id="sp" placeholder="hablante (opcional)">
+<select id="pos"><option value="">Cualquier categoría</option>${Object.entries(POS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+${F.slice(1).map((f,i)=>`<select data-f="${i+1}"><option value="">${f[0]}</option>${Object.entries(f[1]).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>`).join('')}
+<button id="run">Buscar</button><button id="csv">Exportar CSV</button></div><div id="out"></div>`;initSel();
+ let hits=[];
+ const run=async()=>{const scope=$('#sw').value;searchScope=scope;await ensure(keysOf(scope));if(view!=='buscar')return;
+  const q=$('#q').value.trim(),norm=$('#acc').checked?exact:bare,star=q.endsWith('*'),n=norm(star?q.slice(0,-1):q),cache=new Map();
+  const nm=x=>{let v=cache.get(x);if(v===undefined)cache.set(x,v=norm(x));return v};
+  const sp=bare($('#sp').value.trim()),pos=$('#pos').value,fs=[...M.querySelectorAll('[data-f]')].filter(s=>s.value).map(s=>[+s.dataset.f,s.value]),byL=$('#by').value==='lemma';
+  const m=x=>!n||(star?nm(x).startsWith(n):nm(x)===n);
+  hits=[];for(const k of keysOf(scope))for(const t of W[k].words)if((!sp||bare(t.s).includes(sp))&&(byL||m(t.f))&&t.a.some(a=>(!byL||m(a[0]))&&(!pos||a[1][0]===pos)&&fs.every(([i,v])=>a[1][i]===v)))hits.push(t);
+  $('#out').innerHTML=`<p class="mut">${hits.length} apariciones en: ${esc(scopeName(scope))}${hits.length>500?' (se muestran 500; el CSV las incluye todas)':''}</p>`+table(['Cita','Hablante','Contexto','Lema'],hits.slice(0,500).map(t=>[go(t),esc(t.s),kwic(t),esc(t.a.map(a=>a[0]).join(' + '))]))};
+ $('#run').onclick=run;$('#q').onkeydown=e=>{if(e.key==='Enter')run()};
+ $('#csv').onclick=async()=>{await run();download('concordancia.csv',csv([['obra','cita','hablante','antes','forma','después','lema','análisis']].concat(hits.map(t=>{const c=context(t);return [META[t.w].title,t.r,t.s,c[0],t.f,c[1],t.a.map(a=>a[0]).join(' + '),t.a.map(a=>morph(a[1])).join(' + ')]}))),'text/csv')};
+ addSection('Paralelos: lemas cercanos y parejas comunes',paralelos);
+},
+vocab(){M.innerHTML=`<div class="bar">${scopeSel('vw',cur)}<input id="from" size="8" placeholder="desde"><input id="to" size="8" placeholder="hasta"><label>frecuencia mínima <input id="min" type="number" value="1" min="1" style="width:5em"></label><label><input type="checkbox" id="fn" checked> sin artículos, partículas, preposiciones, conjunciones ni pronombres</label><select id="ord"><option value="freq">Por frecuencia</option><option value="alfa">Alfabético</option></select><button id="run">Generar</button><button id="csv">Exportar CSV</button></div><p class="mut">«desde» y «hasta» son versos o secciones y solo valen para una obra. La columna Nota recoge tus notas de lema.</p><div id="out"></div>`;initSel();
+ let rows=[];
+ const run=async()=>{const sc=$('#vw').value;await ensure(keysOf(sc));if(view!=='vocab')return;let L=words(keysOf(sc));const from=$('#from').value.trim(),to=$('#to').value.trim();
+  if((from||to)&&SCOPES[sc]){$('#out').textContent='Para un intervalo, elige una sola obra.';rows=[];return}
+  let i=0,j=L.length-1;if(from)i=L.findIndex(t=>t.r===from);if(to){j=-1;L.forEach((t,x)=>{if(t.r===to)j=x})}
+  if(i<0||j<i){$('#out').textContent='No encuentro ese intervalo.';rows=[];return}
+  const m=new Map();for(let x=i;x<=j;x++){const t=L[x];for(const a of t.a){if($('#fn').checked&&FUNC.has(a[1][0]))continue;let e=m.get(a[0]);if(!e)m.set(a[0],e={n:0,pos:a[1][0],first:t});e.n++}}
+  const abc=new Intl.Collator('el').compare;
+  rows=[...m].filter(([,e])=>e.n>=(+$('#min').value||1)).sort($('#ord').value==='freq'?(a,b)=>b[1].n-a[1].n||abc(a[0],b[0]):(a,b)=>abc(a[0],b[0]));
+  $('#out').innerHTML=`<p class="mut">${rows.length} lemas${rows.length>1000?' (se muestran 1000; el CSV los incluye todos)':''}</p>`+table(['Lema','Categoría','Veces','Primera','Nota'],rows.slice(0,1000).map(([l,e])=>[`<span class="lnk txt" data-lemma="${esc(l)}">${esc(l)}</span>`,POS[e.pos]||'',e.n,go(e.first),esc((store.lemma[l]||{}).text||'')]))};
+ $('#run').onclick=run;
+ $('#csv').onclick=async()=>{await run();download('vocabulario.csv',csv([['lema','categoría','veces','primera cita','nota']].concat(rows.map(([l,e])=>[l,POS[e.pos]||'',e.n,cite(e.first),(store.lemma[l]||{}).text||'']))),'text/csv')};
+ addSection('Comparar obras o autores',estad);
+},
+async notas(){const home=([l,n])=>n.at&&META[n.at.split(':')[0]]?n.at.split(':')[0]:Object.prototype.hasOwnProperty.call(BYWORK,l)?ORDER[BYWORK[l][0]]:null;
+ await ensure([...new Set(Object.keys(store.pass).map(k=>k.split(':')[0]).concat(Object.entries(store.lemma).map(home)))].filter(k=>META[k]));if(view!=='notas')return;
+M.innerHTML=`<div class="bar"><input id="f" placeholder="filtrar notas"><select id="ft" aria-label="Tipo"><option value="">Todos los tipos</option><option value="lema">Notas de lema</option><option value="pasaje">Notas de pasaje</option><option value="comentario">Comentarios</option></select><select id="fc" aria-label="Categoría"><option value="">Todas las categorías</option>${CATS.map(c=>`<option>${c}</option>`).join('')}</select></div>
+<div class="bar"><select id="fx" aria-label="Formato"><option value="html">Documento HTML</option><option value="csv">CSV</option><option value="json">Copia JSON</option></select><button id="fxgo">Exportar lo mostrado</button><button id="exp">Exportar copia completa</button><label class="lnk">Importar copia <input id="imp" type="file" accept=".json,application/json"></label></div>
+<p class="mut">Las notas se guardan en este dispositivo y se sincronizan con tu repositorio privado de GitHub. <span id="syn"></span>${saveOk?'':' <b>Este navegador no está permitiendo guardar.</b>'}</p><div class="bar"><button id="syncb">Sincronizar ahora</button><button id="forget">Olvidar el acceso en este dispositivo</button></div><div id="out"></div>`;setSyn(synMsg);$('#syncb').onclick=syncNow;$('#forget').onclick=async()=>{if(!confirm('Se olvidarán el token y los datos guardados en este dispositivo. Tus notas locales no se borran. ¿Continuar?'))return;try{localStorage.removeItem(GHK)}catch(e){}await cclear();location.reload()};
+ let lastF=[];const list=()=>{const q=bare($('#f').value);const rows=[];
+  for(const[l,n]of Object.entries(store.lemma)){let t=n.at&&byId[n.at],first=false;const k=home([l,n]);if(!t&&k&&W[k]){t=W[k].words.find(x=>x.a.some(a=>a[0]===l));first=!!t}rows.push(['lema',l,n,t,first,l])}
+  for(const[key,n]of Object.entries(store.pass)){const t=byId[key];if(t)rows.push(['pasaje',t.f,n,t,false,key])}
+  for(const[key,n]of Object.entries(store.com)){const i=key.indexOf(':'),w=key.slice(0,i);if(META[w])rows.push(['comentario',META[w].abbr+' '+key.slice(i+1),{text:plain(n.text),cat:'',html:cleanHtml(n.text)},null,key,key])}
+  const ft=$('#ft').value,fc=$('#fc').value;const f=lastF=rows.filter(r=>(!ft||r[0]===ft)&&(!fc||r[2].cat===fc)&&bare(r[0]+' '+r[1]+' '+r[2].text+' '+r[2].cat).includes(q));
+  $('#out').innerHTML=ntable(['Tipo','Palabra','Categoría','Nota','Texto'],f.map(([ty,w,n,t,first])=>ty==='comentario'?[ty,esc(w),'—',`<div class="note cnote">${n.html}</div>`,`<span class="lnk" data-com="${esc(first)}">abrir</span>`]:[ty,ty==='lema'?`<span class="lnk txt" data-lemma="${esc(w)}">${esc(w)}</span>`:`<span class="txt">${esc(w)}</span>`,esc(n.cat),`<div class="note">${linkify(n.text)}</div>`,t?go(t)+(first?' <span class="mut">(primera aparición)</span>':''):'']))+`<p class="mut">${f.length} notas · ${Object.keys(store.fix).length} correcciones</p>`};
+ $('#f').oninput=list;$('#ft').onchange=list;$('#fc').onchange=list;list();$('#fxgo').onclick=()=>ntExport(lastF,$('#fx').value);
+ $('#exp').onclick=()=>download('notas-aristofanes-platon.json',JSON.stringify(store,null,1),'application/json');
+ $('#imp').onchange=async e=>{try{const s=JSON.parse(await e.target.files[0].text());const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);if(!obj(s.lemma)||!obj(s.pass)||!obj(s.fix))throw 0;
+   if(!confirm('Se añadirán las notas de la copia. Si una palabra ya tiene nota, prevalece la de la copia. ¿Continuar?'))return;
+   for(const k of['lemma','pass','fix','com','mk','pos','tr','trn']){Object.assign(store[k],s[k]||{});for(const key in s[k]||{})stamp(k,key)}migrate();save();applyFixes();show('notas')}catch(x){alert('El archivo no es una copia válida.')}};
+}
+};
+const linkify0=s=>esc(s).replace(/https?:\/\/[^\s<]+?(?=[.,;)]?(\s|$|&quot;|&lt;))/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
+
+/* enlaces entre pasajes */
+var blIdx=null;
+const plAb=s=>s.toLowerCase().replace(/\s+/g,' ').replace(/\.$/,'').trim();
+let ABB=null;
+function plResolve(x){x=String(x).trim().replace(/\s+/g,' ');const m=/^(.+?) (\S+)$/.exec(x);if(!m)return null;if(!ABB){ABB={};for(const k of ORDER)ABB[plAb(META[k].abbr)]=k}const w=ABB[plAb(m[1])];return w?w+':'+m[2]:null}
+const linkify=(s,flat)=>linkify0(s).replace(/\[\[([^\]\n]{3,60})\]\]/g,(m,x)=>{const k=plResolve(x.replace(/&amp;/g,'&'));return k?(flat?x:`<a class="pl" data-pl="${k}" role="link" tabindex="0">${x}</a>`):m});
+function plParse(s){const o=[];String(s||'').replace(/\[\[([^\]\n]{3,60})\]\]/g,(m,x)=>{const k=plResolve(x);if(k)o.push(k);return m});return o}
+function blBuild(){const m={},seen=new Set(),add=(t,o)=>{const id=o.kind+'|'+o.key+'|'+t;if(seen.has(id))return;seen.add(id);(m[t]=m[t]||[]).push(o)};
+ for(const k in store.com){String((store.com[k]||{}).text||'').replace(/data-pl="([^"]+)"/g,(x,t)=>{if(t!==k)add(t,{kind:'com',key:k});return x})}
+ for(const k in store.pass)for(const t of plParse((store.pass[k]||{}).text))add(t,{kind:'pass',key:k});
+ for(const k in store.lemma){const n=store.lemma[k]||{};for(const t of plParse(n.text))add(t,{kind:'lemma',key:k,at:n.at})}
+ return m}
+const blGet=tk=>(blIdx||(blIdx=blBuild()))[tk]||[];
+const blW=o=>(o.kind==='lemma'?(o.at||''):o.key).split(':')[0];
+async function blHtml(tk){const L=blGet(tk);if(!L.length)return '';await ensure([...new Set(L.map(blW).filter(w=>META[w]))]);
+ const sn=s=>{s=plain(s).replace(/\[\[|\]\]/g,'');return s.length>90?s.slice(0,90)+'…':s};
+ return L.map(o=>{let h='';
+  if(o.kind==='com'){const[w,ref]=mkSplit(o.key);h=META[w]?`<span class="lnk" data-com="${esc(o.key)}">Comentario · ${esc(META[w].abbr+' '+ref)}</span>`:'Comentario';h+=` <span class="mut">${esc(sn((store.com[o.key]||{}).text))}</span>`}
+  else{const id=o.kind==='lemma'?o.at:o.key,t=id&&byId[id],tx=((store[o.kind][o.key])||{}).text||'';
+   const nom=o.kind==='lemma'?'Nota de lema «'+o.key+'»':'Nota de pasaje';
+   h=t?`<span class="lnk" data-go="${esc(id)}">${esc(nom)} · ${esc(cite(t))}</span>`:esc(nom);h+=` <span class="mut">${esc(sn(tx))}</span>`}
+  return `<div class="box">${h}</div>`}).join('')}
+async function openBl(tk,from){const anchor=from&&from.closest('.v'),was=anchor&&anchor.getBoundingClientRect().top;const [w,ref]=mkSplit(tk);
+ const body=await blHtml(tk),S=$('#side');sel=null;paint();
+ S.innerHTML=`<div style="float:right"><button data-act="close" aria-label="Cerrar">✕</button></div><h2>Enlazado desde</h2><div class="mut">${esc((META[w]?META[w].abbr:w)+' '+ref)}</div>${body}`;
+ S.classList.remove('wide');S.classList.add('open');S.scrollTop=0;document.body.classList.add('panel');paint();
+ if(anchor&&anchor.isConnected)window.scrollBy(0,anchor.getBoundingClientRect().top-was)}
+async function plGo(key){const ced=$('#ced');if(ced&&ced.isConnected)ced.dispatchEvent(new Event('input'));
+ const[w,ref]=mkSplit(key);if(!META[w])return mkToast('No encuentro esa obra');
+ const from=snapshot();await ensure([w]);const t=W[w].words.find(x=>x.r===ref);
+ if(!t)return mkToast('No encuentro ese pasaje: '+META[w].abbr+' '+ref);
+ remember(from);comKey=null;cur=w;page=pageOfIndex(W[w],t.i);await show('leer');
+ const el=[...M.querySelectorAll('.v')].find(x=>x.dataset.ref===ref);if(el){plCenter(el);curMark(el)}}
+function plPick(noSpace){return new Promise(res=>{
+ const d=document.createElement('div');d.id='plp';
+ d.innerHTML=`<div class="pc" role="dialog" aria-modal="true" aria-label="Enlazar pasaje"><b>Enlazar un pasaje</b><label>Obra<select id="plw">${workOpts()}</select></label><label>Pasaje (el número que ves al margen)<input id="plr" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="p. ej. 1.177"></label><div id="plh" class="mut"></div><div id="plq"></div><div class="bar"><button id="plok">Enlazar</button><button id="plno">Cancelar</button></div></div>`;
+ document.body.appendChild(d);
+ const S=$('#plw'),I=$('#plr'),H=$('#plh'),Q=$('#plq');
+ const lp=store.pos&&store.pos.last,w0=(lp&&META[lp.w]&&lp.w)||(META[cur]&&cur)||ORDER[0];S.value=w0;
+ const done=v=>{d.remove();document.removeEventListener('keydown',kd,true);res(v)};
+ const kd=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(null)}};document.addEventListener('keydown',kd,true);
+ const chips=[];if(lp&&META[lp.w])chips.push([lp.w,lp.ref,'Donde leías: ']);for(const k of Object.keys(store.mk).slice(0,8)){const[w,r]=mkSplit(k);if(META[w])chips.push([w,r,'🔖 '])}
+ Q.innerHTML=chips.map((c,i)=>`<button data-ch="${i}">${esc(c[2]+META[c[0]].abbr+' '+c[1])}</button>`).join('');
+ Q.onclick=e=>{const b=e.target.closest('[data-ch]');if(!b)return;const c=chips[+b.dataset.ch];S.value=c[0];I.value=c[1];hint()};
+ const hint=async()=>{H.className='mut';H.textContent='';const w=S.value;try{await ensure([w])}catch(x){return}if(S.value!==w)return;const L=W[w].words;if(L.length)H.textContent='Referencias de esta obra: de '+L[0].r+' a '+L[L.length-1].r+'.'};
+ S.onchange=hint;hint();
+ const ok=async()=>{const w=S.value,ref=I.value.trim();if(!ref){I.focus();return}
+  if(noSpace&&/[\s\]]/.test(ref)){H.className='er';H.textContent='En las notas el pasaje no puede llevar espacios. Para este pasaje usa un comentario.';return}
+  await ensure([w]);if(!W[w].words.some(t=>t.r===ref)){const L=W[w].words;H.className='er';H.textContent='No existe «'+ref+'» en esta obra. Referencias: de '+L[0].r+' a '+L[L.length-1].r+'.';I.focus();return}
+  done({key:w+':'+ref,label:META[w].abbr+' '+ref})};
+ $('#plok').onclick=ok;$('#plno').onclick=()=>done(null);d.addEventListener('mousedown',e=>{if(e.target===d)done(null)});
+ I.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok()}});I.focus()})}
+
+/* ventana de traducción */
+const TRK=KEY+'-tr';let trW=null,trT=0,trP={},trH=0,trPrev=0,trZ=1;
+try{trP=JSON.parse(localStorage.getItem(TRK+'p'))||{};trH=+localStorage.getItem(TRK+'h')||0;trZ=+localStorage.getItem(TRK+'z')||1}catch(e){}
+{const d=document.createElement('div');d.id='trp';d.setAttribute('role','region');d.setAttribute('aria-label','Traducción');
+ d.innerHTML='<div id="trh"><span id="trg" aria-hidden="true"></span><span id="trw" class="mut"></span><button id="trzm" aria-label="Disminuir la letra de la traducción" title="Disminuir la letra de la traducción">A−</button><button id="trzp" aria-label="Aumentar la letra de la traducción" title="Aumentar la letra de la traducción">A+</button><button id="trmk" aria-label="Insertar marca del pasaje que ves arriba" title="Insertar marca § del pasaje que ves arriba">§</button><button id="trdn" aria-label="Ir en la traducción al pasaje que ves arriba" title="Ir en la traducción al pasaje que ves arriba">↧</button><button id="trup" aria-label="Ir al pasaje griego de la marca" title="Ir al pasaje griego de la marca donde estás">↥</button><button id="trnm" aria-label="Notas sobre palabras de la traducción" title="Notas: pulsa una palabra de la traducción para anotarla">✎</button><button id="trbig" aria-label="Ampliar o reducir la ventana" title="Ampliar o reducir">⤢</button><button id="trx" aria-label="Cerrar la traducción" title="Cerrar">✕</button></div><textarea id="trt" lang="es" aria-label="Traducción" placeholder="Escribe o pega aquí la traducción. Con «§172a» marcas el comienzo de un pasaje; manteniendo pulsado el número de un verso del griego se abre aquí su marca."></textarea><div id="trn" hidden></div><div id="trnb" hidden><div class="hd"><b id="trnq"></b><span class="sp"></span><button id="trnd">Borrar</button><button id="trnc">Cerrar</button></div><textarea id="trnt" lang="es" aria-label="Nota sobre la palabra" placeholder="Nota sobre esta palabra…"></textarea></div>';
+ document.body.appendChild(d)}
+const trTa=()=>$('#trt'),trOpened=()=>document.body.classList.contains('trop');
+const trLim=()=>Math.max(140,innerHeight-document.querySelector('header').getBoundingClientRect().bottom-40);
+function trSetH(px,keep){px=Math.max(110,Math.min(trLim(),px));trH=px;document.documentElement.style.setProperty('--trh',px+'px');if(!keep)try{localStorage.setItem(TRK+'h',px)}catch(e){}}
+function trSavePos(){if(!trW)return;const t=trTa();trP[trW]={st:t.scrollTop,s:t.selectionStart,e:t.selectionEnd};try{localStorage.setItem(TRK+'p',JSON.stringify(trP))}catch(e){}}
+function trFlush(){clearTimeout(trT);trT=0;if(!trW)return;const v=trTa().value,o=store.tr[trW];if((o?o.text:'')===v)return;if(v.trim())store.tr[trW]={text:v};else delete store.tr[trW];stamp('tr',trW);save()}
+function trRestore(){const p=trP[trW],t=trTa();requestAnimationFrame(()=>{if(!p){t.scrollTop=0;return}try{t.setSelectionRange(p.s||0,p.e||0)}catch(e){}t.scrollTop=p.st||0})}
+function trLoad(w){if(trW){trFlush();trSavePos()}trW=w;trTa().value=(store.tr[w]||{}).text||'';trRestore();if(trnOn){trnClose();trnRender();$('#trn').scrollTop=0}}
+function trOpen(){trSetH(trH||Math.round(innerHeight*.5),true);document.body.classList.add('trop');trLoad(META[cur]?cur:ORDER[0])}
+function trClose(){trNotes(false);trFlush();trSavePos();document.body.classList.remove('trop');trW=null}
+function trToggle(){trOpened()?trClose():trOpen()}
+function trRemote(){if(!trOpened()||!trW||trT||document.activeElement===trTa())return;const v=(store.tr[trW]||{}).text||'',t=trTa();if(v!==t.value){const st=t.scrollTop;t.value=v;t.scrollTop=st}if(trnOn&&!trnCur)trnRender()}
+
+const trMarks=txt=>{const m=[];txt.replace(/§([^\s§]+)/g,(x,r,i)=>{m.push({r,i,len:x.length});return x});return m};
+function trYs(t,idxs){const d=document.createElement('div'),cs=getComputedStyle(t);for(const p of['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','paddingTop','paddingBottom','paddingLeft','paddingRight','tabSize'])d.style[p]=cs[p];
+ d.style.cssText+=';position:absolute;visibility:hidden;white-space:pre-wrap;overflow-wrap:break-word;word-wrap:break-word;top:0;left:-9999px;box-sizing:border-box;width:'+t.clientWidth+'px';
+ const v=t.value,sp=[];let a=0;for(const i of idxs){d.appendChild(document.createTextNode(v.slice(a,i)));const s=document.createElement('span');s.textContent='​';d.appendChild(s);sp.push(s);a=i}
+ document.body.appendChild(d);const ys=sp.map(s=>s.offsetTop);d.remove();return ys}
+function trShow(m){const t=trTa();requestAnimationFrame(()=>requestAnimationFrame(()=>{const y=trYs(t,[m.i])[0];try{t.setSelectionRange(m.i,m.i+m.len)}catch(e){}t.scrollTop=Math.max(0,y-24);trSavePos();if(matchMedia('(pointer:fine)').matches)t.focus({preventScroll:true})}))}
+function trGoto(ref,w){w=w||cur;if(!META[w]||!ref)return;if(!trOpened())trOpen();else if(trW!==w)trLoad(w);
+ trNotes(false);const marks=trMarks(trTa().value);if(!marks.length)return mkToast('Esta traducción aún no tiene marcas. Con el botón § insertas la del pasaje que ves arriba.');
+ let m=marks.find(x=>x.r===ref),near=false;
+ if(!m){const ord=new Map();for(const x of W[w].words)if(!ord.has(x.r))ord.set(x.r,ord.size);const tg=ord.get(ref);near=true;
+  if(tg!==undefined){let b=null,n=null;for(const x of marks){const o=ord.get(x.r);if(o===undefined)continue;if(o<=tg){if(!b||o>ord.get(b.r))b=x}else if(!n||o<ord.get(n.r))n=x}m=b||n}
+  if(!m)return mkToast('Las marcas de esta traducción no coinciden con los pasajes de la obra.')}
+ trShow(m);if(near)mkToast('Sin marca en '+ref+': voy a la más cercana, §'+m.r)}
+function trDown(){if(view!=='leer')return mkToast('Abre antes un texto griego.');const r=firstRef();if(!r)return;trGoto(r)}
+function trMark(){const w=trW;if(!w||cur!==w||view!=='leer')return mkToast('Abre antes el texto griego de esta obra.');const ref=firstRef();if(!ref)return;if(/\s/.test(ref))return mkToast('Este pasaje lleva espacios y no puede marcarse.');
+ const t=trTa(),s=t.selectionStart,e=t.selectionEnd,tag='§'+ref+' ';t.setRangeText(tag,s,e,'end');t.dispatchEvent(new Event('input'));if(matchMedia('(pointer:fine)').matches)t.focus({preventScroll:true});mkToast('Marca §'+ref+' insertada')}
+function trUp(){const w=trW;if(!w)return;const t=trTa(),marks=trMarks(t.value);if(!marks.length)return mkToast('No hay marcas en esta traducción.');
+ let m;if(document.activeElement===t){const c=t.selectionStart;m=[...marks].reverse().find(x=>x.i<=c)||marks[0]}
+ else{const ys=trYs(t,marks.map(x=>x.i));let k=-1;for(let j=0;j<ys.length;j++)if(ys[j]<=t.scrollTop+8)k=j;m=marks[Math.max(0,k)]}
+ plGo(w+':'+m.r)}
+function plCenter(el){if(!trOpened()){el.scrollIntoView({block:'center'});return}const hb=document.querySelector('header').getBoundingClientRect().bottom,free=innerHeight-trH-hb;window.scrollBy(0,el.getBoundingClientRect().top-(hb+free*.3))}
+{const t=trTa(),hd=$('#trh');let dr=false,sc=0;
+ t.addEventListener('input',()=>{clearTimeout(trT);trT=setTimeout(trFlush,600)});
+ t.addEventListener('blur',()=>{trFlush();trSavePos()});
+ t.addEventListener('scroll',()=>{clearTimeout(sc);sc=setTimeout(trSavePos,250)},{passive:true});
+ $('#trx').onclick=trClose;$('#trmk').onclick=trMark;$('#trdn').onclick=trDown;$('#trup').onclick=trUp;
+ let lp=0,lpf=false,lx=0,ly=0;const vref=e=>{const s=e.target.closest&&e.target.closest('.ref');const v=s&&s.closest('.v');return v&&v.dataset.ref};
+ document.addEventListener('pointerdown',e=>{const r=vref(e);clearTimeout(lp);if(!r)return;lpf=false;lx=e.clientX;ly=e.clientY;lp=setTimeout(()=>{lpf=true;trGoto(r)},550)},true);
+ document.addEventListener('pointermove',e=>{if(lp&&Math.hypot(e.clientX-lx,e.clientY-ly)>8){clearTimeout(lp);lp=0}},true);
+ for(const ev of['pointerup','pointercancel'])document.addEventListener(ev,()=>{clearTimeout(lp);lp=0},true);
+ document.addEventListener('click',e=>{if(lpf){lpf=false;e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener('contextmenu',e=>{const r=vref(e);if(r){e.preventDefault();trGoto(r)}});
+ $('#trbig').onclick=()=>{if(trH>=trLim()-6){trSetH(trPrev||Math.round(innerHeight*.5))}else{trPrev=trH;trSetH(trLim())}};
+ hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;dr=true;hd.setPointerCapture(e.pointerId);e.preventDefault()});
+ hd.addEventListener('pointermove',e=>{if(dr)trSetH(innerHeight-e.clientY+16,true)});
+ const up=()=>{if(dr){dr=false;trSetH(trH)}};hd.addEventListener('pointerup',up);hd.addEventListener('pointercancel',up);
+ addEventListener('resize',()=>{if(trOpened())trSetH(trH,true)});
+ addEventListener('pagehide',()=>{trFlush();trSavePos()});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){trFlush();trSavePos()}});
+ new MutationObserver(()=>{if(trOpened()&&view==='leer'&&META[cur]&&cur!==trW)trLoad(cur)}).observe(M,{childList:true})}
+
+function trZoom(d){const old=trZ;trZ=Math.min(2.2,Math.max(.7,Math.round((trZ+d*.1)*10)/10));if(trZ===old)return trZset();
+ const sc=trnOn?$('#trn'):trTa(),r=sc.scrollTop/(sc.scrollHeight||1);document.documentElement.style.setProperty('--trz',trZ);try{localStorage.setItem(TRK+'z',trZ)}catch(e){}trZset();requestAnimationFrame(()=>{sc.scrollTop=r*sc.scrollHeight})}
+function trZset(){$('#trzm').disabled=trZ<=.7;$('#trzp').disabled=trZ>=2.2}
+document.documentElement.style.setProperty('--trz',trZ);trZset();
+$('#trzm').onclick=()=>trZoom(-1);$('#trzp').onclick=()=>trZoom(1);
+/* notas sobre palabras de la traducción */
+let trnOn=false,trnCur=null,trnT=0;
+const WCH=/[\p{L}\p{M}\p{N}'’]/u;
+function trLoc(n,txt){const q=n.q||'';if(!q)return -1;const isW=c=>!!c&&WCH.test(c),pre=n.pre||'',post=n.post||'';let best=-1,bs=-Infinity,k=-1;
+ while((k=txt.indexOf(q,k+1))>=0){if(isW(txt[k-1])||isW(txt[k+q.length]))continue;
+  const a=txt.slice(Math.max(0,k-pre.length),k),b=txt.substr(k+q.length,post.length);let x=0;while(x<a.length&&x<pre.length&&a[a.length-1-x]===pre[pre.length-1-x])x++;let y=0;while(y<b.length&&y<post.length&&b[y]===post[y])y++;
+  const sc=(x+y)*100000-Math.abs(k-(n.i||0));if(sc>bs){bs=sc;best=k}}
+ return best}
+function trnRender(){const box=$('#trn'),txt=trTa().value,R=[],orf=[];
+ for(const [id,n] of Object.entries(store.trn)){if(!n||n.w!==trW||(trnCur&&trnCur.id===id))continue;const s=trLoc(n,txt);if(s<0)orf.push([id,n]);else R.push({s,e:s+n.q.length,id})}
+ if(trnCur){const n=trnCur.id?store.trn[trnCur.id]:trnCur,s=trnCur.id?trLoc(n,txt):trnCur.i;if(s>=0)R.push({s,e:s+n.q.length,id:trnCur.id||'',pend:!trnCur.id})}
+ R.sort((a,b)=>a.s-b.s);let h='',p=0;for(const r of R){if(r.s<p)continue;h+=esc(txt.slice(p,r.s))+`<mark class="tn${r.pend?' pend':''}" data-n="${esc(r.id)}">${esc(txt.slice(r.s,r.e))}</mark>`;p=r.e}
+ h+=esc(txt.slice(p));
+ if(!txt.trim())h='<span class="mut">Aún no hay traducción de esta obra. Pulsa ✎ para salir de las notas y escribirla.</span>';
+ if(orf.length)h+='<div class="orf"><b>Notas sin localizar (la palabra ya no está en el texto)</b>'+orf.map(([id,n])=>`<div data-orf="${esc(id)}">«${esc(n.q)}» · ${esc(String(n.text||'').slice(0,70))}</div>`).join('')+'</div>';
+ box.innerHTML=h}
+function trnPoint(e){let rg=null;if(document.caretRangeFromPoint)rg=document.caretRangeFromPoint(e.clientX,e.clientY);else if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(e.clientX,e.clientY);if(p){rg=document.createRange();rg.setStart(p.offsetNode,p.offset)}}
+ const box=$('#trn');if(!rg||!box.contains(rg.startContainer))return null;const r=document.createRange();r.setStart(box,0);r.setEnd(rg.startContainer,rg.startOffset);const idx=r.toString().length,txt=trTa().value;
+ let s=idx,t=idx;while(s>0&&WCH.test(txt[s-1]))s--;while(t<txt.length&&WCH.test(txt[t]))t++;if(s===t)return null;
+ return{q:txt.slice(s,t),i:s,pre:txt.slice(Math.max(0,s-16),s),post:txt.slice(t,t+16)}}
+function trnOpen(o){trnClose();let n=null;if(o.id){n=store.trn[o.id];if(!n)return;trnCur={id:o.id}}else trnCur={id:'',q:o.q,i:o.i,pre:o.pre,post:o.post};
+ $('#trnq').textContent='«'+(n?n.q:o.q)+'»';$('#trnt').value=n?n.text:'';$('#trnb').hidden=false;$('#trn').classList.add('ed');trnRender();
+ requestAnimationFrame(()=>{const b=$('#trn'),m=b.querySelector('mark[data-n="'+(trnCur&&trnCur.id||'')+'"]');if(!m)return;const mr=m.getBoundingClientRect(),br=b.getBoundingClientRect(),rt=mr.top-br.top,eh=$('#trnb').offsetHeight;if(rt<0||rt+mr.height>b.clientHeight-eh-10)b.scrollTop+=rt-30;
+  if(matchMedia('(pointer:fine)').matches)$('#trnt').focus({preventScroll:true})})}
+function trnSave(){clearTimeout(trnT);trnT=0;if(!trnCur)return;const v=$('#trnt').value;
+ if(!trnCur.id){if(!v.trim())return;const id=trW+':'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);store.trn[id]={w:trW,q:trnCur.q,pre:trnCur.pre,post:trnCur.post,i:trnCur.i,text:v};trnCur={id};stamp('trn',id);save();trnRender()}
+ else{const n=store.trn[trnCur.id];if(n&&n.text!==v){n.text=v;stamp('trn',trnCur.id);save()}}}
+function trnClose(){if(!trnCur)return;trnSave();if(trnCur&&trnCur.id){const n=store.trn[trnCur.id];if(n&&!String(n.text).trim()){delete store.trn[trnCur.id];stamp('trn',trnCur.id);save()}}
+ trnCur=null;$('#trnb').hidden=true;$('#trn').classList.remove('ed');if(trnOn)trnRender()}
+function trnDel(){if(!trnCur)return;if(trnCur.id){const n=store.trn[trnCur.id];if(n&&String(n.text).trim()&&!confirm('¿Borrar la nota sobre «'+n.q+'»?'))return;delete store.trn[trnCur.id];stamp('trn',trnCur.id);save()}
+ trnCur=null;clearTimeout(trnT);$('#trnb').hidden=true;$('#trn').classList.remove('ed');trnRender()}
+function trNotes(on){if(on===trnOn)return;const t=trTa(),b=$('#trn');
+ if(on){if(!trW)return;trFlush();const st=t.scrollTop;trnOn=true;document.body.classList.add('trnm');b.hidden=false;trnRender();b.scrollTop=st}
+ else{trnClose();const st=b.scrollTop;trnOn=false;document.body.classList.remove('trnm');b.hidden=true;t.scrollTop=st}}
+{$('#trnm').onclick=()=>trNotes(!trnOn);$('#trnc').onclick=trnClose;$('#trnd').onclick=trnDel;
+ $('#trnt').addEventListener('input',()=>{clearTimeout(trnT);trnT=setTimeout(trnSave,500)});
+ $('#trn').addEventListener('click',e=>{const o=e.target.closest('[data-orf]');if(o)return trnOpen({id:o.dataset.orf});const m=e.target.closest('mark.tn');if(m){if(m.dataset.n)trnOpen({id:m.dataset.n});return}const c=trnPoint(e);if(c)trnOpen(c)})}
+
+function bxClose(){const d=$('#bxo');if(d){d.remove();document.removeEventListener('keydown',bxKey,true)}}
+function bxKey(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();bxClose()}}
+function bxOpen(u){bxClose();const d=document.createElement('div');d.id='bxo';
+ d.innerHTML=`<div class="bxc" role="dialog" aria-modal="true" aria-label="Bailly.app"><div class="bxh"><b>Bailly.app</b><span class="sp"></span><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Abrir en el navegador ↗</a><button id="bxx" aria-label="Cerrar">✕</button></div><iframe src="${esc(u)}" title="Bailly.app" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe><p class="mut">Si la página sale en blanco, el sitio no permite mostrarse dentro de la app: usa «Abrir en el navegador».</p></div>`;
+ document.body.appendChild(d);$('#bxx').onclick=bxClose;d.addEventListener('mousedown',e=>{if(e.target===d)bxClose()});document.addEventListener('keydown',bxKey,true)}
+/* panel */
+
+let curV=null,curT=0,curOff=null;const CUREV=['pointerdown','touchstart','wheel','keydown','scroll'];
+function curClear(){if(curV){curV.classList.remove('cur');curV=null}if(curOff){for(const ev of CUREV)removeEventListener(ev,curOff,{capture:true});curOff=null}}
+function curMark(v){curClear();curV=v;v.classList.add('cur');curT=Date.now();
+ curOff=e=>{if(e.type==='scroll'&&Date.now()-curT<500)return;if(e.type==='keydown'&&Date.now()-curT<150)return;curClear()};
+ for(const ev of CUREV)addEventListener(ev,curOff,{capture:true,passive:true})}
+function closeSide(shade){const k=sel&&sel.w+':'+sel.id,s0=k&&M.querySelector('.w[data-k="'+k+'"]');let e=s0;
+ const hb=document.querySelector('header').getBoundingClientRect().bottom,vis=x=>{const r=x.getBoundingClientRect();return r.bottom>hb&&r.top<innerHeight};
+ if(!e||!vis(e))e=[...M.querySelectorAll('.v,.w[data-k]')].find(vis)||null;const was=e&&e.getBoundingClientRect().top;
+ $('#side').classList.remove('open');document.body.classList.remove('panel');sel=null;paint();
+ if(e&&e.isConnected)window.scrollBy(0,e.getBoundingClientRect().top-was);
+ const v=shade&&view==='leer'&&s0&&s0.isConnected&&s0.closest('.v');if(v)curMark(v)}
+
+function noteBox(kind,key,title){const n=store[kind][key]||{text:'',cat:CATS[0]};return `<div class="box" data-kind="${kind}" data-key="${esc(key)}"><b>${title}</b>${n.text?`<div class="note">${linkify(n.text)}</div>`:''}<details><summary class="lnk">${n.text?'Editar nota':'Añadir nota'}</summary><textarea aria-label="Nota">${esc(n.text)}</textarea><select aria-label="Categoría">${CATS.map(c=>`<option ${c===n.cat?'selected':''}>${c}</option>`).join('')}</select><button data-act="plink" type="button">Enlazar pasaje</button> <button data-act="save">Guardar</button> ${n.text?'<button data-act="del">Borrar</button>':''}</details></div>`}
+/* tamaño de letra, recordado en este dispositivo */
+const ZKEY='corpus-graecum-letra',ZMIN=70,ZMAX=200;
+let zoom=100;try{zoom=Math.min(ZMAX,Math.max(ZMIN,+localStorage.getItem(ZKEY)||100))}catch(e){}
+function applyZoom(){document.documentElement.style.fontSize=zoom+'%';const[a,b]=$('#zoom').children;a.disabled=zoom<=ZMIN;b.disabled=zoom>=ZMAX}
+$('#zoom').addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(!b)return;
+ const bottom=document.querySelector('header').getBoundingClientRect().bottom,at=window.scrollY>0&&[...M.querySelectorAll('.v,tr')].find(x=>x.getBoundingClientRect().bottom>bottom+4),off=at&&at.getBoundingClientRect().top-bottom;
+ zoom=Math.min(ZMAX,Math.max(ZMIN,zoom+10*+b.dataset.zoom));applyZoom();try{localStorage.setItem(ZKEY,zoom)}catch(x){}
+ if(at)window.scrollBy(0,at.getBoundingClientRect().top-document.querySelector('header').getBoundingClientRect().bottom-off)});
+applyZoom();
+/* volver: se guardan los nodos de la vista, con sus resultados y controles */
+const trail=[];
+function snapshot(){const open=$('#side').classList.contains('open')&&sel;
+ return {view,cur,page,searchScope,y:window.scrollY,sel:open?sel:null,nodes:[...M.childNodes],
+  label:view==='leer'?(open?cite(sel):META[cur].title):view==='buscar'?'los resultados':VIEWS[view]}}
+function paintBack(){const B=$('#back'),n=trail.length;B.hidden=!n;document.body.classList.toggle('hasback',!!n);
+ B.innerHTML=n?`<button data-back="1">‹ Volver a ${esc(trail[n-1].label)}</button>${n>1?`<button data-back="all">« Punto de partida: ${esc(trail[0].label)}</button>`:''}<button data-back="no" aria-label="Quitar los botones de volver">✕</button>`:''}
+function remember(s){trail.push(s);if(trail.length>30)trail.splice(1,1);paintBack()}
+async function goBack(how){if(how==='no'){trail.length=0;return paintBack()}
+ const s=how==='all'?trail[0]:trail[trail.length-1];if(!s)return;
+ if(how==='all')trail.length=0;else trail.pop();
+ closeSide();view=s.view;cur=s.cur;page=s.page;searchScope=s.searchScope;
+ $('#nav').innerHTML=Object.entries(VIEWS).map(([k,n])=>`<button data-view="${k}" class="${k===view?'on':''}"${navi(k,n)}</button>`).join('');
+ paintBack();
+ if(view==='notas')await R.notas();else M.replaceChildren(...s.nodes);
+ sel=s.sel;paint();window.scrollTo(0,s.y)}
+$('#back').addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(b){e.stopPropagation();goBack(b.dataset.back)}});
+
+const CLEANOK={B:1,STRONG:1,I:1,EM:1,U:1,UL:1,OL:1,LI:1,P:1,BR:1,DIV:1,HR:1,BLOCKQUOTE:1};
+function cleanHtml(s){const d=new DOMParser().parseFromString('<body>'+String(s||'')+'</body>','text/html');
+ const walk=n=>{let o='';for(const c of n.childNodes){if(c.nodeType===3)o+=c.textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  else if(c.nodeType===1){const t=c.tagName,l=t.toLowerCase(),inner=walk(c);if(t==='A'){const pl=c.getAttribute('data-pl');if(pl&&/^[A-Za-z0-9_-]+:[^<>"'&]{1,30}$/.test(pl)){o+='<a class="pl" data-pl="'+pl+'">'+inner+'</a>';continue}const hr=(c.getAttribute('href')||'').trim();o+=/^https?:\/\//i.test(hr)?'<a href="'+hr.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'" target="_blank" rel="noopener noreferrer">'+inner+'</a>':inner;continue}
+  o+=!CLEANOK[t]?inner:(t==='BR'||t==='HR')?'<'+l+'>':'<'+l+'>'+inner+'</'+l+'>'}}return o};
+ return walk(d.body)}
+const plain=s=>new DOMParser().parseFromString('<body>'+cleanHtml(s)+'</body>','text/html').body.textContent.trim();
+const comBtn=t=>{const k=t.w+':'+t.r;return `<div class="box"><button data-com="${esc(k)}">${store.com[k]?'Abrir comentario':'Comentario'} · ${esc(cite(t))}</button></div>`};
+let comKey=null;
+async function openCom(key){const i=key.indexOf(':'),w=key.slice(0,i),ref=key.slice(i+1);if(!META[w])return;await ensure([w]);closeSide();comKey=key;
+ const text=join(W[w].list.filter(t=>t.r===ref));
+ M.innerHTML=`<div class="bar"><button id="cback">‹ Volver al texto</button><span class="mut">${esc(META[w].title)} · ${esc(META[w].abbr+' '+ref)}</span><span class="mut" id="csv"></span></div>
+<div class="txt cpass" lang="grc">${esc(text)}</div>
+<div class="bar"><button data-ec="bold" aria-label="Negrita"><b>N</b></button><button data-ec="italic" aria-label="Cursiva"><i>C</i></button><button data-ec="underline" aria-label="Subrayado"><u>S</u></button><button data-ec="insertUnorderedList">• Lista</button><button data-ec="insertOrderedList">1. Lista</button><button data-ec2="pl">Enlazar pasaje</button><button data-ec="link">Enlace</button><button data-ec="unlink">Quitar enlace</button><button data-ec="removeFormat">Quitar formato</button><button id="cdel">Borrar comentario</button></div>
+<div id="ced" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Comentario" lang="es" data-ph="Escribe tu comentario…"></div>`;
+ const ed=$('#ced');ed.innerHTML=cleanHtml((store.com[key]||{}).text);window.scrollTo(0,0);
+ const keep=()=>{const html=cleanHtml(ed.innerHTML);if(plain(html))store.com[key]={text:html};else delete store.com[key];stamp('com',key);save();$('#csv').textContent='Guardado'};
+ ed.oninput=keep;ed.onclick=e=>{const a=e.target.closest('a');if(a&&/^https?:/i.test(a.href)){e.preventDefault();window.open(a.href,'_blank','noopener,noreferrer')}};
+ M.querySelectorAll('[data-ec]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{ed.focus();const c=b.dataset.ec;if(c==='link'){const u=(prompt('Dirección del enlace (empieza por https://)')||'').trim();if(!u)return;if(!/^https?:\/\//i.test(u))return alert('El enlace debe empezar por http:// o https://');const e=u.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');if(getSelection().isCollapsed)document.execCommand('insertHTML',false,'<a href="'+e+'">'+e+'</a>');else document.execCommand('createLink',false,u)}else document.execCommand(c);keep()}});
+ const back=async()=>{if(ed.isConnected&&comKey===key)keep();comKey=null;const t=W[w].words.find(x=>x.r===ref);cur=w;if(t)page=pageOfIndex(W[w],t.i);await show('leer');const el=[...M.querySelectorAll('.v')].find(x=>x.dataset.ref===ref);if(el)el.scrollIntoView({block:'center'})};
+ $('#cback').onclick=back;
+ M.insertAdjacentHTML('beforeend','<div id="cbl"></div>');blHtml(key).then(x=>{const c=$('#cbl');if(x&&c&&comKey===key)c.innerHTML='<h3>Enlazado desde</h3>'+x});
+ const pb=M.querySelector('[data-ec2]');pb.onmousedown=e=>e.preventDefault();
+ pb.onclick=async()=>{ed.focus();const sl=getSelection();let rg=sl.rangeCount&&ed.contains(sl.anchorNode)?sl.getRangeAt(0).cloneRange():null;const txt=rg&&!rg.collapsed?rg.toString():'';
+  const q=await plPick(false);if(!q||!ed.isConnected)return;ed.focus();
+  if(!rg){rg=document.createRange();rg.selectNodeContents(ed);rg.collapse(false)}sl.removeAllRanges();sl.addRange(rg);
+  document.execCommand('insertHTML',false,'<a class="pl" data-pl="'+esc(q.key)+'">'+esc(txt||q.label)+'</a>&nbsp;');ed.dispatchEvent(new Event('input'))};
+ $('#cdel').onclick=()=>{if(!store.com[key]&&!plain(ed.innerHTML)){back();return}if(!confirm('¿Borrar este comentario?'))return;ed.innerHTML='';keep();back()}}
+
+const NAVSVG={tr:'<path d="M5.5 6h13M12 6v13.5"/>',leer:'<path d="M3 5.5C6 4.3 9.5 4.5 12 6.3c2.5-1.8 6-2 9-.8V19c-3-1.2-6.5-1-9 .8-2.5-1.8-6-2-9-.8z"/><path d="M12 6.3V19.8"/>',vocab:'<path d="M5 20V11M12 20V4M19 20v-6"/>',marc:'<path d="M7 4h10v16l-5-4-5 4z"/>',buscar:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',notas:'<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/>'};
+const navi=(k,n)=>NAVSVG[k]?` data-ic="1" aria-label="${n}" title="${n}"><svg viewBox="0 0 24 24" aria-hidden="true">${NAVSVG[k]}</svg>`:`>${n}`;
+
+let mkTm=0;
+function mkToast(s){let t=$('#mktoast');if(!t){t=document.createElement('div');t.id='mktoast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=s;t.style.display='block';clearTimeout(mkTm);mkTm=setTimeout(()=>t.style.display='none',2200)}
+function mkSplit(key){const i=key.indexOf(':');return [key.slice(0,i),key.slice(i+1)]}
+function mkToggle(sp){const key=sp.dataset.mk,[w,ref]=mkSplit(key);if(!META[w])return;const lab=META[w].abbr+' '+ref;
+ if(store.mk[key]){if(store.mk[key].note&&!confirm('Este marcador tiene una nota. ¿Quitarlo y borrar la nota?'))return;delete store.mk[key];mkToast('Marcador quitado · '+lab)}
+ else{const text=join(W[w].list.filter(t=>t.r===ref)).slice(0,90);store.mk[key]={text};mkToast('Marcador añadido · '+lab)}
+ stamp('mk',key);save();
+ const on=!!store.mk[key],n=sp.querySelector('.n');
+ sp.classList.toggle('mk',on);if(n)n.textContent=on?sp.dataset.s:sp.dataset.l}
+async function mkGo(key){const[w,ref]=mkSplit(key);if(!META[w])return;const from=snapshot();await ensure([w]);remember(from);
+ const t=W[w].words.find(x=>x.r===ref);cur=w;if(t)page=pageOfIndex(W[w],t.i);await show('leer');
+ const el=[...M.querySelectorAll('.v')].find(x=>x.dataset.ref===ref);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2500)}}
+document.addEventListener('input',e=>{const t=e.target.closest&&e.target.closest('[data-mknote]');if(!t)return;const k=t.dataset.mknote,o=store.mk[k];if(!o)return;const v=t.value.slice(0,4000);if(v.trim())o.note=v;else delete o.note;stamp('mk',k);save();const box=t.closest('.mkn');box.querySelector('.mknote').textContent=o.note||'';box.querySelector('summary').textContent=o.note?'Editar nota':'Añadir nota'});
+R.marc=async()=>{const order=Object.keys(META),items=Object.entries(store.mk).filter(([k])=>META[mkSplit(k)[0]]);
+ items.sort((a,b)=>{const[wa,ra]=mkSplit(a[0]),[wb,rb]=mkSplit(b[0]);return order.indexOf(wa)-order.indexOf(wb)||ra.localeCompare(rb,undefined,{numeric:true})});
+ let h=`<div class="bar"><b>Marcadores</b><span class="mut">${items.length}</span></div>`;
+ if(!items.length)h+=`<p class="mkh">Aún no hay marcadores. En el texto, pulsa el número del verso o del párrafo (en los versos sin número, el espacio del margen derecho) para marcarlo; vuelve a pulsarlo para quitarlo.</p>`;
+ let last='';for(const[k,v]of items){const[w,ref]=mkSplit(k);if(w!==last){last=w;h+=`<h3 class="mkw">${esc(META[w].title)}</h3>`}
+  h+=`<div class="mkr"><button data-mkgo="${esc(k)}">${esc(META[w].abbr+' '+ref)}</button><span class="txt" lang="grc">${esc(v.text||'')}</span><button data-mkdel="${esc(k)}" aria-label="Quitar marcador">×</button><div class="mkn"><div class="mknote">${esc(v.note||'')}</div><details><summary class="lnk">${v.note?'Editar nota':'Añadir nota'}</summary><textarea data-mknote="${esc(k)}" aria-label="Nota del marcador">${esc(v.note||'')}</textarea></details></div></div>`}
+ M.innerHTML=h}
+
+/* posición de lectura sincronizada */
+let posT=0,posT2=0,userMoved=false,posRef=null;
+const firstRef=()=>{if(view!=='leer'||!META[cur])return null;const hb=document.querySelector('header').getBoundingClientRect().bottom;const el=[...M.querySelectorAll('.v[data-ref]')].find(x=>x.getBoundingClientRect().top>=hb-2);return el?el.dataset.ref:null};
+function posNow(){const ref=firstRef();if(ref===null)return;const o=store.pos.last;if(o&&o.w===cur&&o.ref===ref)return;
+ store.pos.last={w:cur,ref};stamp('pos','last');persist();clearTimeout(posT2);posT2=setTimeout(()=>{if(cfg&&sig(store)!==lastSig)syncSoon()},8000)}
+const posSoon=()=>{clearTimeout(posT);posT=setTimeout(posNow,1200)};
+addEventListener('scroll',posSoon,{passive:true});
+new MutationObserver(posSoon).observe(M,{childList:true});
+for(const ev of['pointerdown','keydown','wheel','touchstart'])addEventListener(ev,()=>{userMoved=true},{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearTimeout(posT);posNow();if(cfg&&sig(store)!==lastSig)syncNow()}else if(cfg&&Date.now()-lastSync>60000)userMoved=false});
+addEventListener('pagehide',()=>{clearTimeout(posT);posNow()});
+async function posBoot(){const p=store.pos.last;if(!p||!META[p.w])return;try{await ensure([p.w]);const t=W[p.w].words.find(x=>x.r===p.ref);if(!t)return;cur=p.w;page=pageOfIndex(W[p.w],t.i);posRef=p.ref}catch(e){}}
+function posScroll(){if(posRef===null)return;const el=[...M.querySelectorAll('.v')].find(x=>x.dataset.ref===posRef);posRef=null;if(el)window.scrollBy(0,el.getBoundingClientRect().top-document.querySelector('header').getBoundingClientRect().bottom-2)}
+let navA=null;
+async function navTo(v){if(view==='leer'){if(v==='leer')return;posNow();const hb=document.querySelector('header').getBoundingClientRect().bottom,e=[...M.querySelectorAll('.v[data-ref]')].find(x=>x.getBoundingClientRect().bottom>hb+4);navA=e?{w:cur,ref:e.dataset.ref,off:e.getBoundingClientRect().top-hb}:null}
+ let a=null;if(v==='leer'){a=navA;navA=null;const p=a?{w:a.w,ref:a.ref}:store.pos.last;if(p&&META[p.w]){try{await ensure([p.w]);const t=W[p.w].words.find(x=>x.r===p.ref);if(t){cur=p.w;page=pageOfIndex(W[p.w],t.i);posRef=p.ref}else a=null}catch(e){a=null}}else a=null}
+ await show(v);if(v==='leer'){if(a){const e=[...M.querySelectorAll('.v')].find(x=>x.dataset.ref===a.ref);posRef=null;if(e)window.scrollBy(0,e.getBoundingClientRect().top-document.querySelector('header').getBoundingClientRect().bottom-a.off)}else posScroll()}}
+async function posApply(){const p=store.pos.last;if(!p||!META[p.w]||userMoved||view!=='leer'||(p.w===cur&&firstRef()===p.ref))return;
+ try{await ensure([p.w]);const t=W[p.w].words.find(x=>x.r===p.ref);if(!t)return;cur=p.w;page=pageOfIndex(W[p.w],t.i);await show('leer');posRef=p.ref;posScroll();mkToast('Continúas donde lo dejaste · '+META[p.w].abbr+' '+p.ref)}catch(e){}}
+
+async function ntExport(f,fm){if(!f.length)return alert('No hay notas con ese filtro.');
+ const day=new Date().toISOString().slice(0,10),name=document.title,slug=name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),base=slug+'-notas-'+day;
+ if(fm==='json'){const o={app:name,exportado:new Date().toISOString(),lemma:{},pass:{},fix:{},com:{},mk:{}};
+  for(const r of f){const k=r[5];if(r[0]==='lema')o.lemma[k]=store.lemma[k];else if(r[0]==='pasaje')o.pass[k]=store.pass[k];else o.com[k]=store.com[k]}
+  return download(base+'.json',JSON.stringify(o,null,1),'application/json')}
+ try{await ensure([...new Set(f.filter(r=>r[0]==='comentario').map(r=>r[5].split(':')[0]))].filter(w=>META[w]))}catch(e){}
+ const out=f.map(([ty,w,n,t,first,key])=>{
+  if(ty==='comentario'){const i=key.indexOf(':'),wk=key.slice(0,i),ref=key.slice(i+1);return{ty,o:META[wk].title,cita:META[wk].abbr+' '+ref,palabra:'',cat:'',texto:W[wk]?join(W[wk].list.filter(x=>x.r===ref)):'',nota:n.text,html:n.html}}
+  if(ty==='pasaje'){const c=context(t,6);return{ty,o:META[t.w].title,cita:cite(t),palabra:t.f,cat:n.cat,texto:(c[0]+' ['+t.f+'] '+c[1]).trim(),nota:n.text}}
+  return{ty,o:t?META[t.w].title:'',cita:t?cite(t):'',palabra:w,cat:n.cat,texto:'',nota:n.text}});
+ const TN={lema:'Notas de lema',pasaje:'Notas de pasaje',comentario:'Comentarios'};
+ if(fm==='csv'){const all=[['tipo','obra','cita','palabra o lema','categoría','texto','nota']].concat(out.map(x=>[TN[x.ty],x.o,x.cita,x.palabra,x.cat,x.texto,x.nota]));return download(base+'.csv',csv(all),'text/csv')}
+ let b='';const nt=s=>s?`<div class="nt">${linkify(s,1)}</div>`:'';
+ for(const ty of['comentario','pasaje','lema']){const r=out.filter(x=>x.ty===ty);if(!r.length)continue;b+=`<h2>${TN[ty]} <small>(${r.length})</small></h2>`;let last=null;
+  for(const x of r){if(x.o!==last){last=x.o;if(x.o)b+=`<h3>${esc(x.o)}</h3>`}
+   b+=ty==='comentario'?`<div class="it"><b>${esc(x.cita)}</b><p class="g">${esc(x.texto)}</p><div class="cm">${x.html}</div></div>`
+    :ty==='pasaje'?`<div class="it"><b>${esc(x.cita)}</b> · <span class="g">${esc(x.palabra)}</span> <i>${esc(x.cat)}</i><div class="g c">${esc(x.texto)}</div>${nt(x.nota)}</div>`
+    :`<div class="it"><b class="g">${esc(x.palabra)}</b> <i>${esc(x.cat)}</i>${x.cita?' · '+esc(x.cita):''}${nt(x.nota)}</div>`}}
+ const doc=`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(name)} · notas</title><style>body{font:16px/1.55 system-ui,sans-serif;max-width:46em;margin:2em auto;padding:0 1em;color:#222}h1{font-size:1.5rem}h2{margin-top:2em;border-bottom:2px solid #a84b00;padding-bottom:.2em}h2 small{color:#777;font-weight:400}h3{margin:1.4em 0 .4em;color:#a84b00}.g{font-family:"New Athena Unicode","Gentium Plus","GFS Didot",Cambria,"Noto Serif",serif;font-size:1.1em}.it{margin:.9em 0;padding-bottom:.6em;border-bottom:1px solid #e5e0d5;break-inside:avoid}.c{color:#555}.nt{white-space:pre-wrap;margin-top:.2em}.cm ul,.cm ol{margin:.3em 0 .3em 1.4em}.cm p{margin:.3em 0}.sub{color:#777}i{color:#777}@media print{body{margin:0}}</style></head><body><h1>${esc(name)} · notas</h1><p class="sub">${day} · ${out.length} elementos</p>${b}</body></html>`;
+ download(base+'.html',doc,'text/html')}
+function openWord(t){const anchor=M.querySelector(`.w[data-k="${t.w}:${t.id}"]`),was=anchor&&anchor.getBoundingClientRect().top;sel=t;const key=t.w+':'+t.id,S=$('#side');
+ S.innerHTML=`<div style="float:right"><button data-act="close" aria-label="Cerrar">✕</button></div><h2 class="txt">${esc(t.f)}</h2><div class="mut">${esc(cite(t))}${t.s?' · '+esc(t.s):''}</div>`
+ +comBtn(t)
+ +t.a.map(a=>`<div class="box"><span class="txt"><b>${esc(a[0])}</b></span><br>${esc(morph(a[1]))}<div class="bailly" data-lem="${esc(a[0])}"><p class="mut">Cargando el diccionario…</p></div>${lemmaStats(a[0])}</div>`+noteBox('lemma',a[0],'Nota del lema '+esc(a[0]))).join('')
+ +noteBox('pass',key,'Nota de este pasaje')
+ +`<div class="box"><p class="mut">${store.fix[key]?'Análisis corregido por ti (las cifras usan el original). <button data-act="unfix">Restaurar original</button>':t.auto?'Análisis automático, sin revisar.':'Análisis con anotación manual en GLAUx.'}</p></div>`;
+ if(matchMedia('(min-width:701px)').matches)S.classList.add('wide');else S.classList.remove('wide');S.classList.add('open');S.scrollTop=0;document.body.classList.add('panel');paint();if(anchor)window.scrollBy(0,anchor.getBoundingClientRect().top-was);
+ S.querySelectorAll('.bailly[data-lem]').forEach(d=>bentry(d.dataset.lem).then(x=>{if(d.isConnected)d.innerHTML=x}))}
+document.addEventListener('click',async e=>{const el=e.target.closest('[data-bx],[data-pl],[data-bl],[data-mk],[data-mkgo],[data-mkdel],[data-com],[data-view],[data-k],[data-go],[data-lemma],[data-act],[data-page]');if(!el)return;
+ if(el.dataset.bx){e.preventDefault();return bxOpen(el.href)}
+ if(el.dataset.pl)return plGo(el.dataset.pl);
+ if(el.dataset.bl)return openBl(el.dataset.bl,el);
+ if(el.dataset.com)return openCom(el.dataset.com);
+ if(el.dataset.mk)return mkToggle(el);
+ if(el.dataset.mkgo)return mkGo(el.dataset.mkgo);
+ if(el.dataset.mkdel){const k=el.dataset.mkdel;if(store.mk[k]&&store.mk[k].note&&!confirm('Este marcador tiene una nota. ¿Quitarlo y borrar la nota?'))return;delete store.mk[k];stamp('mk',k);save();return R.marc()}
+ if(el.dataset.view==='tr')return trToggle();
+ if(el.dataset.view)return navTo(el.dataset.view);
+ if(el.dataset.page!==undefined){page=+el.dataset.page;return show('leer')}
+ if(el.dataset.k)return openWord(byId[el.dataset.k]);
+ if(el.dataset.go){const from=snapshot(),k=el.dataset.go,w=k.split(':')[0];await ensure([w]);remember(from);const t=byId[k];cur=w;page=pageOfIndex(W[w],t.i);await show('leer');const x=M.querySelector(`[data-k="${k}"]`);openWord(t);if(x)x.scrollIntoView({block:'center'});return}
+ if(el.dataset.lemma!==undefined){remember(snapshot());const l=el.dataset.lemma,inSide=!!el.closest('#side');if(inSide)searchScope=el.dataset.scope||META[sel.w].au;else if(view!=='buscar')searchScope=searchScope||META[cur].au;await show('buscar');$('#q').value=l;$('#acc').checked=true;$('#run').click();return}
+ const act=el.dataset.act;if(act==='close')return closeSide(true);
+ if(act==='plink'){const ta=el.closest('[data-kind]').querySelector('textarea'),s0=ta.selectionStart,e0=ta.selectionEnd,r0=await plPick(true);if(!r0)return;ta.focus();ta.setRangeText('[['+r0.label+']]',s0,e0,'end');return}
+ if(act==='bailly'){const d=el.nextElementSibling;if(d.innerHTML){d.innerHTML='';$('#side').classList.remove('wide')}else{d.innerHTML='<p class="mut">Cargando…</p>';$('#side').classList.add('wide');bentry(el.dataset.lem).then(h=>d.innerHTML=h)}return}
+ const t=sel,key=t.w+':'+t.id,box=el.closest('[data-kind]');
+ if(act==='save'){const text=box.querySelector('textarea').value.trim();if(text){const old=store[box.dataset.kind][box.dataset.key],note={text,cat:box.querySelector('select').value};if(box.dataset.kind==='lemma')note.at=(old&&old.at)||key;store[box.dataset.kind][box.dataset.key]=note}else delete store[box.dataset.kind][box.dataset.key]}
+ if(act==='del'){if(!confirm('¿Borrar esta nota?'))return;delete store[box.dataset.kind][box.dataset.key]}
+ if(act==='unfix')delete store.fix[key];
+ if(box&&(act==='save'||act==='del'))stamp(box.dataset.kind,box.dataset.key);if(act==='unfix')stamp('fix',key);
+ save();applyFixes();openWord(t);if(view==='notas')R.notas()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSide(true)});
+function gate(msg){return new Promise(ok=>{let g=$('#gate');if(!g){g=document.createElement('div');g.id='gate';document.body.appendChild(g)}
+ g.innerHTML=`<form><h2>Acceso a los datos</h2><p class="mut">Los textos y las notas están en un repositorio privado de GitHub. Escribe su nombre y pega el token de acceso. Solo se guardan en este navegador.</p>${msg?`<p class="err">${esc(msg)}</p>`:''}<label>Repositorio<input name="repo" placeholder="usuario/datos-clasicos" autocomplete="off" autocapitalize="off" spellcheck="false" required></label><label>Token<input name="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required></label><button>Entrar</button></form>`;
+ const f=g.firstChild;try{f.repo.value=localStorage.getItem(GHK+'-repo')||''}catch(e){}
+ f.onsubmit=e=>{e.preventDefault();const repo=f.repo.value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,'');cfg={repo,token:f.tok.value.trim()};try{localStorage.setItem(GHK,JSON.stringify(cfg));localStorage.setItem(GHK+'-repo',repo)}catch(x){}g.remove();ok()}})}
+(async()=>{let msg='';
+ for(;;){if(!cfg)await gate(msg);
+  try{setFreq(await getPack('freq'));break}
+  catch(e){if(e.status===401||e.status===403||e.status===404){cfg=null;try{localStorage.removeItem(GHK)}catch(x){}msg=e.status===404?'No se encuentra el repositorio o la carpeta de datos. Comprueba el nombre del repositorio y que el token tenga acceso a él.':'El token no es válido, ha caducado o no tiene permiso de lectura.';continue}
+   M.innerHTML='<p>No se pudieron cargar los datos. La primera vez en cada dispositivo hace falta conexión.</p><p class="mut">Detalle técnico: '+esc(e.name+': '+(e.message||'')+' · DecompressionStream '+(typeof DecompressionStream)+' · '+location.origin)+'</p><pre id="dx" class="mut" style="white-space:pre-wrap">Probando conexión…</pre><p><button id="again">Reintentar</button> <button id="forget0">Olvidar el acceso</button></p>';$('#again').onclick=()=>location.reload();
+ (async()=>{const out=[],H={'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github.raw+json'};
+  const t=async(n,u,o)=>{try{const r=await fetch(u,o);out.push(n+': '+r.status+' '+(r.headers.get('content-type')||'')+' '+((await r.arrayBuffer()).byteLength)+' B')}catch(x){out.push(n+': ERROR '+x.name+': '+x.message)}};
+  await t('1 sin cabeceras','https://api.github.com/zen');
+  await t('2 con Authorization','https://api.github.com/rate_limit',{headers:{'Authorization':'Bearer '+cfg.token}});
+  await t('3 archivo de datos','https://api.github.com/repos/'+cfg.repo+'/contents/'+GHDIR+'/datos/freq.gz',{headers:H});
+  await t('4 igual con cache/credentials','https://api.github.com/repos/'+cfg.repo+'/contents/'+GHDIR+'/datos/freq.gz',{headers:H,cache:'no-store',credentials:'omit'});
+  out.push('CSP: '+(window.__csp&&window.__csp.length?window.__csp.join(' | '):'sin avisos'));
+  const d=$('#dx');if(d)d.textContent=out.join('\n')})();$('#forget0').onclick=()=>{try{localStorage.removeItem(GHK)}catch(x){}location.reload()};return}}
+ cprune();await posBoot();await show('leer');posScroll();userMoved=false;syncNow()})();
+</script>
+</body>
+</html>
